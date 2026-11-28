@@ -1,9 +1,9 @@
 {
-  "version": "3.18.0",
-  "date": "2026-11-28",
+  "version": "3.18.1",
+  "date": "2026-11-29",
   "size": "43 MB",
-  "sha256": "fcbfa1bd85934cb5fdd1b6bcd3ded8a2db2d74f9b11d10bb3eb87b4a0eb4189d",
-  "zipSha256": "0e3cfb8ac210f2e2a5ba846467c85bdd042fff4aa85d3a083197471ebbb995bb",
-  "debSha256": "44cdd63e7531b9b4e8eea0af87933517c734d197ee4a7ad16cacbe0483b28d26",
-  "notes": "# Clavis Encrypt 3.18.0\n\n## 🆕 A fresh new look\n\n- Clavis now looks like its website: warm paper colours, a navy menu and serif page titles. Dark mode is a deep navy.\n- Each screen has one blue button for its main action, so it is clear what to press next.\n- Small animations confirm what happened: the **Encrypt / Decrypt / Verify** switch slides, each file's lock snaps shut when it is encrypted, the progress bar ends in a green check, and a new link in **Secure Notes** glows for a moment. Moving between pages in the menu stays instant.\n- Prefer no animations? Turn on **Settings → Appearance → Reduce motion**. Until you change it, Clavis follows your system's animation setting.\n- Easier to read: stronger contrast for links, warnings and hints, and a clearer keyboard focus ring.\n\n## Install / upgrade\n\n- **Windows, already installed:** the app updates itself (Settings → Updates → Check now), or download it from https://clavisenc.com/download.html.\n- **Microsoft Store:** the Store updates it automatically.\n- **Linux:** install the new `.deb` from https://clavisenc.com/download.html.\n\nYour vaults and settings are kept.\n"
+  "sha256": "4e58fc3b99955fd742ef65f3021d143b3066c6e332cee80313116f4d4e3995c2",
+  "zipSha256": "7e6016005d9724cfe3a6635021e59d6828b4f007c1e49cc4d28212efc6db06e5",
+  "debSha256": "3f5a6186f57380a08d8d4371dba23ebdc96fdc0c421e100176c5c2187851bac2",
+  "notes": "# Clavis Encrypt 3.18.1\n\n## 🛠 Fixes\n\n- Fixes buttons that showed as plain text in 3.18.0 (for example **Cancel** and **Continue** in **Select Vault**).\n- **Secure Notes:** pressing **Save** now shows your note ready to read, with its linked files and people, instead of the raw editing text.\n- The Encrypt / Decrypt / Verify switch no longer flashes an outline before it slides.\n\n## 🆕 New in 3.18 (if you're coming from 3.17)\n\n- A fresh new look: warm paper colours, a navy menu and serif page titles. Dark mode is a deep navy.\n- Each screen has one blue button for its main action, so it's clear what to press next.\n- Small animations confirm what happened: the **Encrypt / Decrypt / Verify** switch slides, each file's lock snaps shut, and the progress bar ends in a green check. Prefer none? Turn on **Settings → Appearance → Reduce motion**.\n- Clavis opens with the cursor in the **Source** box, ready for a file.\n\n## Install / upgrade\n\n- **Windows, already installed:** the app updates itself (Settings → Updates → Check now), or download it from https://clavisenc.com/download.html.\n- **Microsoft Store:** the Store updates it automatically.\n- **Linux:** install the new `.deb` from https://clavisenc.com/download.html.\n\nYour vaults and settings are kept.\n"
 }
