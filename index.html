@@ -230,13 +230,25 @@ html.has-offer section[id] { scroll-margin-top: calc(84px + var(--offer-h, 38px)
 .hero h1 em { font-style: italic; font-weight: 380; letter-spacing: -.01em; color: rgba(var(--ink-rgb), .8); }
 .hero .sub { margin: 20px auto 0; max-width: 52ch; font-size: 19.5px; line-height: 1.55; color: var(--ink-2); text-wrap: balance; }
 .hero .sub b { font-weight: 600; color: var(--ink); }
-.hero-cta { margin-top: 30px; }
-.hero-cta .reassure { margin: 16px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink); }
-/* the free trial, under the main button and its "Free forever" line (desktop and phones); the gap above the app picture is tightened so it moves down only a little */
-.hero-cta .trial-line { margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; }
-.hero-cta .facts { margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.hero-cta { margin-top: 32px; }
+/* one row: the download (solid) and the 7-day trial (soft glass pill, same height) */
+.hero-cta .cta-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+.btn-soft { display: inline-flex; align-items: center; justify-content: center; height: 56px; padding: 0 30px; border-radius: 999px; white-space: nowrap; text-decoration: none;
+  font: 500 17px/1 var(--sans); letter-spacing: -.005em; color: var(--ink);
+  background: rgba(255, 252, 248, .58); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .14), 0 1px 2px rgba(var(--ink-rgb), .06);
+  transition: background var(--t-ui) var(--ease-ui), box-shadow var(--t-ui) var(--ease-ui), transform var(--t-fast) var(--ease-ui); }
+.btn-soft:hover { background: rgba(255, 255, 255, .9); transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .26), 0 10px 22px -12px rgba(35, 47, 75, .35); }
+.btn-soft:active { transform: scale(.98); }
+/* what you get, as three quiet ticks instead of a dotted sentence */
+.hero-cta .assure { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.hero-cta .assure li { display: inline-flex; align-items: center; gap: 7px; }
+.hero-cta .assure li::before { content: ""; flex: none; width: 15px; height: 15px; background: rgba(var(--ink-rgb), .55);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.hero-cta .facts { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
 .hero-cta .facts a { color: var(--ink); }
-.hero-cta .reassure, .hero-cta .facts, .closing .cta-inline p { text-wrap: balance; }
+.hero-cta .facts, .closing .cta-inline p { text-wrap: balance; }
 
 /* ---------- live app window: a faithful redraw of the real Clavis window, set in a glass frame (Sunlit) ---------- */
 .stage { position: relative; width: min(856px, 100%); margin: 36px auto 0; }
@@ -790,8 +802,9 @@ footer { position: relative; z-index: 2; margin-top: -48px; padding: 72px 0 0; o
   .hero .sub { margin-top: 16px; }
   .hero-cta { margin-top: 26px; }
   .hero-cta .btn-primary, .cta-inline .btn-primary { width: 100%; height: 54px; font-size: 17px; }
-  .hero-cta .reassure { font-size: 14px; }
-  .hero-cta .trial-line { margin-top: 6px; }
+  .hero-cta .cta-row { flex-direction: column; gap: 10px; }
+  .hero-cta .btn-soft { width: 100%; height: 54px; font-size: 16.5px; padding: 0 20px; }
+  .hero-cta .assure { margin-top: 18px; gap: 4px 16px; font-size: 14px; }
   .stage { margin-top: 28px; }
   .stage-foot { flex-direction: column; align-items: center; text-align: center; gap: 10px; }
   .reducers { flex-direction: column; align-items: center; text-align: center; }
@@ -967,12 +980,18 @@ footer { position: relative; z-index: 2; margin-top: -48px; padding: 72px 0 0; o
   <p class="sub">Clavis locks the files you choose with a password only you know, <b>right on your own PC, even offline.</b></p>
 
   <div class="hero-cta" id="hero-cta">
-    <a class="btn-primary desk" href="download.html">Download free for Windows
-      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10M3.5 7.5 8 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="btn-primary phone" href="download.html#signup">Email me the download link</a>
-    <p class="reassure">Free forever <span class="nw">· No account, <span class="desk">no email, </span>no card</span> <span class="nw brk"><span class="sep">· </span>Same encryption as the paid plans</span></p>
-    <p class="trial-line"><a class="tlink" href="trial.html?ref=home-hero" data-goatcounter-click="home-trial" data-goatcounter-title="Home: try Pro or Premium free for 7 days">or try Pro or Premium free for 7 days<span aria-hidden="true"> →</span></a></p>
-    <p class="facts desk">Windows&nbsp;10 and&nbsp;11 · <span class="nw">64-bit</span> · <span data-release="size" class="nw">43 MB</span><span class="brk"><span class="sep"> · </span>version <span data-release="version">3.18.1</span></span><span class="brk"><span class="sep"> · </span><span class="nw">also in the <a href="https://apps.microsoft.com/detail/9PCWJ9HG0TNN">Microsoft Store</a></span> <span class="nw">and for <a href="download.html#linux">Linux</a></span></span></p>
+    <div class="cta-row">
+      <a class="btn-primary desk" href="download.html">Download free for Windows
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10M3.5 7.5 8 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn-primary phone" href="download.html#signup">Email me the download link</a>
+      <a class="btn-soft" href="trial.html?ref=home-hero" data-goatcounter-click="home-trial" data-goatcounter-title="Home: try Pro or Premium free for 7 days">Try Pro or Premium free for 7 days</a>
+    </div>
+    <ul class="assure">
+      <li>Free forever</li>
+      <li><span>No account<span class="desk">, no email</span> or card</span></li>
+      <li>Same encryption as the paid plans</li>
+    </ul>
+    <p class="facts desk">Windows&nbsp;10 and&nbsp;11 · <span class="nw">64-bit</span> · <span data-release="size" class="nw">43 MB</span> · <span class="nw">version <span data-release="version">3.18.1</span></span><span class="brk"><span class="sep"> · </span><span class="nw">also on the <a href="https://apps.microsoft.com/detail/9PCWJ9HG0TNN">Microsoft Store</a></span> <span class="nw">and <a href="download.html#linux">Linux</a></span></span></p>
     <p class="facts phone">Clavis runs on Windows and <a href="download.html#linux">Linux</a> PCs <span class="brk"><span class="sep">· </span><button class="copy" type="button" data-copy-url="https://clavisenc.com/download.html">Copy link</button> · <a href="download.html">Download anyway</a></span></p>
   </div>
 
@@ -1394,7 +1413,6 @@ footer { position: relative; z-index: 2; margin-top: -48px; padding: 72px 0 0; o
       <span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.3 5.3 10.5 12 3.8" fill="none" stroke="#4E6146" stroke-width="1.7" stroke-linecap="round"/></svg><span><a href="trial.html?ref=index">Get a free 7-day trial key</a> first</span></span>
       <span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.3 5.3 10.5 12 3.8" fill="none" stroke="#4E6146" stroke-width="1.7" stroke-linecap="round"/></svg>Move from Pro to Premium by paying only the difference</span>
     </div>
-    <p class="offer rv" data-until="2026-11-30">Launch offer: <span class="token">LAUNCH20</span> takes 20% off Pro and Premium until 30 November 2026. <a href="pricing.html">Use it on the pricing page →</a></p>
     <p class="teams rv">Buying for a team? 15% off <span class="nw">3–9 licences</span>, 25% off <span class="nw">10–24</span>. <a href="teams.html">Team prices →</a></p>
   </div>
 </section>
