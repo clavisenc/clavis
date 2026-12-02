@@ -116,13 +116,13 @@ gpg --verify setup.exe.sig setup.exe</code></pre>
               <tr><td>Hides the file name</td><td>Only if you choose a meaningless name with <code>-o</code> (gpg keeps the real name inside, encrypted)</td><td>Same</td><td>Yes, the real name is stored inside</td></tr>
               <tr><td>Share without sharing a password</td><td>No</td><td>Yes, with people who use OpenPGP software</td><td>Yes, by Clavis ID (Premium; both people use Clavis)</td></tr>
               <tr><td>Forgotten passphrase or lost key</td><td>File is lost</td><td>File is lost</td><td>Recovery key, if you kept it; otherwise lost</td></tr>
-              <tr><td>Cost</td><td>Free</td><td>Free</td><td>Free for files; command line in Premium ($29 once)</td></tr>
+              <tr><td>Cost</td><td>Free</td><td>Free</td><td>Free for files; command line in Premium ($34 once)</td></tr>
             </tbody>
           </table>
         </div>
 
         <h2>Where Clavis Encrypt fits</h2>
-        <p>GPG is free and uses a published standard, OpenPGP, which makes it the better choice when you exchange files with people who already use it. If you mainly want to lock your own files with a password and not manage keys, <a href="./">Clavis Encrypt</a> is simpler: choose a file (or several) and press <strong>Encrypt</strong>. It uses AES-256-GCM with Argon2id, hides the real file name inside the <code>.enc</code> file, and gives you a recovery key in case you forget your password. That's free on Windows 10 and 11 and Linux. Premium ($29 once) adds sharing by Clavis ID and the <a href="help-command-line.html">clavis-cli command line</a>, which comes only with the downloads from clavisenc.com. Clavis is closed source and hasn't been independently audited; its <a href="format.html">file format is public</a>, with an open-source decryptor.</p>
+        <p>GPG is free and uses a published standard, OpenPGP, which makes it the better choice when you exchange files with people who already use it. If you mainly want to lock your own files with a password and not manage keys, <a href="./">Clavis Encrypt</a> is simpler: choose a file (or several) and press <strong>Encrypt</strong>. It uses AES-256-GCM with Argon2id, hides the real file name inside the <code>.enc</code> file, and gives you a recovery key in case you forget your password. That's free on Windows 10 and 11 and Linux. Premium ($34 once) adds sharing by Clavis ID and the <a href="help-command-line.html">clavis-cli command line</a>, which comes only with the downloads from clavisenc.com. Clavis is closed source and hasn't been independently audited; its <a href="format.html">file format is public</a>, with an open-source decryptor.</p>
 
         <h2>Questions</h2>
         <div class="faq">
@@ -161,7 +161,7 @@ gpg --verify setup.exe.sig setup.exe</code></pre>
         <p class="related">Related: <a href="blog-openssl-encrypt-file-windows.html">encrypting a file with OpenSSL</a>, <a href="blog-encrypt-files-before-emailing.html">encrypting files before emailing them</a> and <a href="blog-share-encrypted-files-without-password.html">sharing encrypted files without sending a password</a>.</p>
 
         <div class="post-cta">
-          <a class="btn btn-primary" href="pricing.html?ref=blog-gpg#premium">Get Clavis Premium — $29 once</a>
+          <a class="btn btn-primary" href="pricing.html?ref=blog-gpg#premium">Get Clavis Premium — $34 once</a>
           <a class="btn btn-ghost" href="download.html?ref=blog-gpg#dl-btn">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>
             Try the free installer first

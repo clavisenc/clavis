@@ -134,13 +134,13 @@ openssl enc -d -aes-256-cbc -pbkdf2 -in archive.zip.enc -out archive.zip -pass f
               <tr><td>Detects changes to the file</td><td>No</td><td>Yes, with <code>-aes-256-gcm</code></td><td>Yes, on every decrypt</td></tr>
               <tr><td>Hides the file name</td><td>Only if you pick a meaningless output name</td><td>Same</td><td>Yes, the real name is stored inside the encrypted file</td></tr>
               <tr><td>Forgotten password or lost key</td><td>File is lost</td><td>File is lost</td><td>Recovery key, if you kept it; otherwise lost</td></tr>
-              <tr><td>Command line and cost</td><td>Free</td><td>Free</td><td>App free for files; <code>clavis-cli</code> in Premium ($29 once)</td></tr>
+              <tr><td>Command line and cost</td><td>Free</td><td>Free</td><td>App free for files; <code>clavis-cli</code> in Premium ($34 once)</td></tr>
             </tbody>
           </table>
         </div>
 
         <h2>If you'd rather not manage the options</h2>
-        <p><a href="./">Clavis Encrypt</a> makes these choices for you: AES-256-GCM with a key derived from your password by Argon2id, a tamper check on every decrypt, and the real file name hidden inside the <code>.enc</code> file. Encrypting files in the app is free on Windows and Linux. For scripts, <code>clavis-cli</code> comes with Clavis Premium ($29 once, tax included) in the downloads from clavisenc.com, not the Microsoft Store version; it never takes a password as an argument. See <a href="blog-encrypt-files-command-line-windows.html">encrypting files from the command line</a> and the <a href="help-command-line.html">clavis-cli reference</a>. Clavis is closed source and hasn't been independently audited; its <a href="format.html">file format is public</a>, with an open-source decryptor.</p>
+        <p><a href="./">Clavis Encrypt</a> makes these choices for you: AES-256-GCM with a key derived from your password by Argon2id, a tamper check on every decrypt, and the real file name hidden inside the <code>.enc</code> file. Encrypting files in the app is free on Windows and Linux. For scripts, <code>clavis-cli</code> comes with Clavis Premium ($34 once, tax included) in the downloads from clavisenc.com, not the Microsoft Store version; it never takes a password as an argument. See <a href="blog-encrypt-files-command-line-windows.html">encrypting files from the command line</a> and the <a href="help-command-line.html">clavis-cli reference</a>. Clavis is closed source and hasn't been independently audited; its <a href="format.html">file format is public</a>, with an open-source decryptor.</p>
 
         <h2>Questions</h2>
         <div class="faq">
@@ -176,7 +176,7 @@ openssl enc -d -aes-256-cbc -pbkdf2 -in archive.zip.enc -out archive.zip -pass f
         <p class="related">Related: <a href="blog-gpg-encrypt-file-windows.html">encrypting a file with GPG on Windows</a>, <a href="blog-encrypt-file-powershell.html">encrypting a file with PowerShell</a> and <a href="blog-7zip-command-line-password.html">7-Zip from the command line with a password</a>.</p>
 
         <div class="post-cta">
-          <a class="btn btn-primary" href="pricing.html?ref=blog-openssl#premium">Get Clavis Premium — $29 once</a>
+          <a class="btn btn-primary" href="pricing.html?ref=blog-openssl#premium">Get Clavis Premium — $34 once</a>
           <a class="btn btn-ghost" href="download.html?ref=blog-openssl#dl-btn">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>
             Try the free installer first

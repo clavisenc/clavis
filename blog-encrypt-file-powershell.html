@@ -100,7 +100,7 @@ $cred = Import-Clixml "$env:LOCALAPPDATA\backup.cred"</code></pre></figure>
         <p><code>-p</code> with nothing after it makes 7-Zip ask for the password, so it never lands in your history. <code>-mhe=on</code> encrypts the file names too (.7z only). The <code>&amp;</code> is PowerShell's call operator, which runs a command stored in a variable. The .7z uses AES-256. Details, quoting and extracting: <a href="blog-7zip-command-line-password.html">7-Zip command line password guide</a>.</p>
 
         <h2>5. clavis-cli from PowerShell (Clavis Encrypt Premium)</h2>
-        <p><code>clavis-cli</code> is the command line of <a href="./">Clavis Encrypt</a>, part of Premium ($29 once, tax included). It comes with the download from clavisenc.com, whose Windows installer adds it to PATH; the Microsoft Store version has no command line. It uses your Clavis vault password, the same AES-256-GCM encryption as the app, and gives each file a random name with the real one stored inside. Clavis is closed source and hasn't been independently audited; its <a href="format.html">file format is public</a>, with an open-source decryptor. Open a new PowerShell window after installing; if <code>clavis-cli</code> isn't recognized, run the latest installer from the <a href="download.html">download page</a> once.</p>
+        <p><code>clavis-cli</code> is the command line of <a href="./">Clavis Encrypt</a>, part of Premium ($34 once, tax included). It comes with the download from clavisenc.com, whose Windows installer adds it to PATH; the Microsoft Store version has no command line. It uses your Clavis vault password, the same AES-256-GCM encryption as the app, and gives each file a random name with the real one stored inside. Clavis is closed source and hasn't been independently audited; its <a href="format.html">file format is public</a>, with an open-source decryptor. Open a new PowerShell window after installing; if <code>clavis-cli</code> isn't recognized, run the latest installer from the <a href="download.html">download page</a> once.</p>
         <figure class="term" aria-label="clavis-cli in PowerShell"><div class="term-bar"><i></i><i></i><i></i><span>PowerShell</span></div><pre><code>clavis-cli encrypt --keep "$env:USERPROFILE\Documents\Reports"
 clavis-cli verify "$env:USERPROFILE\Documents\Reports"
 clavis-cli list "$env:USERPROFILE\Documents\Reports"</code></pre></figure>
@@ -183,7 +183,7 @@ if ($LASTEXITCODE -ne 0) { throw "clavis-cli stopped with exit code $LASTEXITCOD
         <p class="related">Related: <a href="blog-password-protect-zip-file-windows-11.html">password-protecting a zip file in Windows 11</a>, <a href="blog-openssl-encrypt-file-windows.html">encrypting a file with OpenSSL on Windows</a> and <a href="blog-gpg-encrypt-file-windows.html">encrypting a file with GPG on Windows</a>.</p>
 
         <div class="post-cta">
-          <a class="btn btn-primary" href="pricing.html?ref=blog-powershell#premium">Get Clavis Premium — $29 once</a>
+          <a class="btn btn-primary" href="pricing.html?ref=blog-powershell#premium">Get Clavis Premium — $34 once</a>
           <a class="btn btn-ghost" href="download.html?ref=blog-powershell#dl-btn">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>
             Try the free installer first
