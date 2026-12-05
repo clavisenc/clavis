@@ -4,8 +4,9 @@
    Links in our emails to businesses carry a short code made for that business, e.g.
    teams.html?ref=email-partner&f=k7q2m (privacy.html#email-links). This block:
    - takes f off the address bar at once, valid or not, and on the trial page also the app's
-     ?code=K7Q2-M9XD, which it hands to trial.js in memory (window.clavisTrialCode). GoatCounter's
-     count.js sends the address bar's query with every hit, so neither code reaches it that way;
+     ?code=K7Q2-M9XD or #code=K7Q2-M9XD (3.18.2+ opens trial.html?ref=app-sidebar#code=…: a browser never
+     sends the part after # to any server), which it hands to trial.js in memory (window.clavisTrialCode).
+     GoatCounter's count.js sends the address bar's query with every hit, so neither code reaches it that way;
    - keeps a valid code only in this closure: no cookies, no localStorage or sessionStorage, no
      window.name, so it lasts one page view. A click on a link to another of our pages gets f added
      at that moment, and the next page takes it off again, so one visit stays one firm's visit;
@@ -30,8 +31,11 @@
   const params = new URLSearchParams(location.search);
   const strip = /\/trial(\.html)?$/.test(location.pathname) ? ["f", "code"] : ["f"];
   if (strip[1] && params.has("code")) window.clavisTrialCode = params.get("code");
-  if (strip.some(n => params.has(n))) {
-    try { history.replaceState(history.state, "", location.pathname + without(location.search, strip) + location.hash); } catch (e) { /* keep going */ }
+  // The app's #code=: used when it looks like a PC code and ?code= gave none; taken off either way (#tips-… stays).
+  const hashCode = strip[1] ? /^#code=(.*)$/.exec(location.hash) : null;
+  if (hashCode && /^[0-9A-Za-z-]{8,12}$/.test(hashCode[1]) && typeof window.clavisTrialCode !== "string") window.clavisTrialCode = hashCode[1];
+  if (strip.some(n => params.has(n)) || hashCode) {
+    try { history.replaceState(history.state, "", location.pathname + without(location.search, strip) + (hashCode ? "" : location.hash)); } catch (e) { /* keep going */ }
   }
 
   const host = location.hostname;

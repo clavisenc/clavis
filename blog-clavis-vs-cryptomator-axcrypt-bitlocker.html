@@ -71,14 +71,14 @@ Here's an honest comparison, starting with the question people ask most (AxCrypt
 <tr><td>Encryption (vendor's description)</td><td>AES with 256-bit keys</td><td>AES-256</td></tr>
 <tr><td>Best for</td><td>Working inside an encrypted folder that syncs to the cloud</td><td>Encrypting and sharing files with other AxCrypt users</td></tr>
 </tbody></table></div>
-<p><strong>Where Clavis differs from both:</strong> no account and no subscription (Free costs nothing; Pro and Premium will be one-time purchases of $24 and $34), encrypted files get random names, and everything runs on your PC. It's Windows and Linux only, and the app is closed source. More below.</p>
+<p><strong>Where Clavis differs from both:</strong> no account and no subscription (Free costs nothing; Pro and Premium will be one-time purchases of $24 and $34), encrypted files get random names by default, and everything runs on your PC. It's Windows and Linux only, and the app is closed source. More below.</p>
 
 <h2>All four, side by side</h2>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>BitLocker</th><th>Cryptomator</th><th>AxCrypt</th><th>Clavis</th></tr></thead>
 <tbody>
 <tr><td>Protects</td><td>Whole drive, when the PC is off</td><td>A vault folder (often in the cloud)</td><td>Individual files</td><td>Individual files; whole folders in Pro</td></tr>
-<tr><td>Works by</td><td>Encrypting the disk</td><td>Mounting the vault as a drive</td><td>Encrypting files in place</td><td>Encrypting files in place (random names)</td></tr>
+<tr><td>Works by</td><td>Encrypting the disk</td><td>Mounting the vault as a drive</td><td>Encrypting files in place</td><td>Encrypting files in place (random names by default)</td></tr>
 <tr><td>Platforms</td><td>Windows Pro, Enterprise, Education (Home has "device encryption")</td><td>Windows, macOS, Linux, iOS, Android</td><td>Windows, macOS, Linux; mobile on Premium</td><td>Windows, Linux; <code>.enc</code> files also open in any browser</td></tr>
 <tr><td>Source</td><td>Closed</td><td>Open source</td><td>Partly open (vendor)</td><td>Closed app; public file format with an open-source decryptor</td></tr>
 <tr><td>Account needed</td><td>No (device encryption uses a Microsoft account for the recovery key)</td><td>No</td><td>Yes</td><td>No</td></tr>
@@ -102,7 +102,7 @@ or sending one to someone.</p>
 unlimited encryption is part of its Premium and Business subscriptions.</p>
 
 <h2>Clavis: file encryption without an account or subscription</h2>
-<p><a href="./">Clavis Encrypt</a> encrypts files in place with AES-256-GCM and Argon2id, gives encrypted files random names, and works from
+<p><a href="./">Clavis Encrypt</a> encrypts files in place with AES-256-GCM and Argon2id, gives encrypted files random names by default, and works from
 the Explorer right-click menu. No account, nothing uploaded. <strong>Free</strong> encrypts one file or several at once, unlocks with Windows Hello,
 sends a file with a one-time password that opens in any browser,
 and <a href="blog-shred-files-windows-11-what-actually-works.html">shreds files you no longer need</a> (best effort on SSDs and flash). <strong>Pro</strong> ($24 once) adds whole folders, watch folders,
@@ -165,11 +165,11 @@ for that, alongside it.</p>
         <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
         <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
-      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.1</span></span></div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
     </div>
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=af6ef966a9" defer></script>
+  <script src="assets/js/site.js?v=0416e5c301" defer></script>
 </body>
 </html>

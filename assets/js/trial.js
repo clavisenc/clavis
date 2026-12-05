@@ -11,10 +11,12 @@
   const button = form.querySelector("button[type=submit]");
   const label = button.textContent;
 
-  // The app can open this page with the code filled in: trial.html?code=K7Q2-M9XD. site.js takes it off the
-  // address bar before analytics loads and hands it over here; location.search is read only if site.js didn't run.
+  // The app can open this page with the code filled in: trial.html?code=K7Q2-M9XD, or (3.18.2+) #code=K7Q2-M9XD,
+  // which no server ever sees. site.js takes it off the address bar before analytics loads and hands it over here;
+  // the address is read only if site.js didn't run.
   const params = new URLSearchParams(location.search);
-  const given = typeof window.clavisTrialCode === "string" ? window.clavisTrialCode : params.get("code");
+  const hashCode = /^#code=([0-9A-Za-z-]{8,12})$/.exec(location.hash);
+  const given = typeof window.clavisTrialCode === "string" ? window.clavisTrialCode : params.get("code") || (hashCode ? hashCode[1] : null);
   if (given && /^[0-9A-Za-z-]{8,12}$/.test(given)) code.value = given.toUpperCase();
 
   // The pricing cards say which plan: trial.html?plan=pro or ?plan=premium (Premium stays the default)

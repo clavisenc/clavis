@@ -100,7 +100,7 @@ $cred = Import-Clixml "$env:LOCALAPPDATA\backup.cred"</code></pre></figure>
         <p><code>-p</code> with nothing after it makes 7-Zip ask for the password, so it never lands in your history. <code>-mhe=on</code> encrypts the file names too (.7z only). The <code>&amp;</code> is PowerShell's call operator, which runs a command stored in a variable. The .7z uses AES-256. Details, quoting and extracting: <a href="blog-7zip-command-line-password.html">7-Zip command line password guide</a>.</p>
 
         <h2>5. clavis-cli from PowerShell (Clavis Encrypt Premium)</h2>
-        <p><code>clavis-cli</code> is the command line of <a href="./">Clavis Encrypt</a>, part of Premium ($34 once, tax included). It comes with the download from clavisenc.com, whose Windows installer adds it to PATH; the Microsoft Store version has no command line. It uses your Clavis vault password, the same AES-256-GCM encryption as the app, and gives each file a random name with the real one stored inside. Clavis is closed source and hasn't been independently audited; its <a href="format.html">file format is public</a>, with an open-source decryptor. Open a new PowerShell window after installing; if <code>clavis-cli</code> isn't recognized, run the latest installer from the <a href="download.html">download page</a> once.</p>
+        <p><code>clavis-cli</code> is the command line of <a href="./">Clavis Encrypt</a>, part of Premium ($34 once, tax included). It comes with the download from clavisenc.com, whose Windows installer adds it to PATH; the Microsoft Store version has no command line. It uses your Clavis vault password, the same AES-256-GCM encryption as the app, and gives each file a random name with the real one stored inside (by default; <code>--keep-name</code> keeps the real name). Clavis is closed source and hasn't been independently audited; its <a href="format.html">file format is public</a>, with an open-source decryptor. Open a new PowerShell window after installing; if <code>clavis-cli</code> isn't recognized, run the latest installer from the <a href="download.html">download page</a> once.</p>
         <figure class="term" aria-label="clavis-cli in PowerShell"><div class="term-bar"><i></i><i></i><i></i><span>PowerShell</span></div><pre><code>clavis-cli encrypt --keep "$env:USERPROFILE\Documents\Reports"
 clavis-cli verify "$env:USERPROFILE\Documents\Reports"
 clavis-cli list "$env:USERPROFILE\Documents\Reports"</code></pre></figure>
@@ -204,11 +204,11 @@ if ($LASTEXITCODE -ne 0) { throw "clavis-cli stopped with exit code $LASTEXITCOD
         <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
         <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
-      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.1</span></span></div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
     </div>
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=af6ef966a9" defer></script>
+  <script src="assets/js/site.js?v=0416e5c301" defer></script>
 </body>
 </html>

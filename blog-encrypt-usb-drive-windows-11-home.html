@@ -87,7 +87,7 @@
             </tbody>
           </table>
         </div>
-        <p>File names: 7-Zip hides them only if you tick <strong>Encrypt file names</strong>, and Clavis gives each file a random name. VeraCrypt and BitLocker To Go encrypt the whole volume, names included.</p>
+        <p>File names: 7-Zip hides them only if you tick <strong>Encrypt file names</strong>, and Clavis gives each file a random name by default. VeraCrypt and BitLocker To Go encrypt the whole volume, names included.</p>
 
         <h2>Option 1: a password-protected 7-Zip archive</h2>
         <p>The free <a href="https://www.7-zip.org/" rel="noopener">7-Zip</a> offers “strong AES-256 encryption in 7z and ZIP formats”. It works on every edition of Windows.</p>
@@ -131,7 +131,7 @@
           <li>Select one file or several and right-click → <strong>Show more options → Clavis → Encrypt</strong> (on Windows 10, <strong>Clavis</strong> is right in the menu). The right-click menu exists only in the direct-download installer. In the Microsoft Store version, drag the files onto the Clavis window instead, choose <strong>Encrypt</strong> and press <strong>Encrypt now</strong>.</li>
           <li>Clavis lists what it's about to encrypt. Check the list and confirm.</li>
         </ol>
-        <p>Each file becomes a <code>.enc</code> file with a random name; the real name is stored inside, encrypted. Clavis Free encrypts one file or several at once; <a href="pricing.html">Clavis Pro</a> ($24 once) also encrypts a whole folder in one go.</p>
+        <p>Each file becomes a <code>.enc</code> file with a random name (by default); the real name is stored inside, encrypted. Clavis Free encrypts one file or several at once; <a href="pricing.html">Clavis Pro</a> ($24 once) also encrypts a whole folder in one go.</p>
         <ul>
           <li><strong>FAT32 sticks.</strong> Many sticks use FAT32, which can't hold a file of 4 GB or more (Microsoft lists its maximum file size as 4 GiB). Clavis tells you before it writes anything.</li>
           <li><strong>Encrypt on the PC first.</strong> Clavis overwrites and deletes the original after encrypting it, but on flash that's best effort: the stick can keep old copies where no app can reach (<a href="blog-shred-files-windows-11-what-actually-works.html">what deleting from a USB stick really does</a>). The safest habit is to encrypt files on your PC, then copy the <code>.enc</code> files to the stick.</li>
@@ -265,11 +265,11 @@
         <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
         <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
-      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.1</span></span></div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
     </div>
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=af6ef966a9" defer></script>
+  <script src="assets/js/site.js?v=0416e5c301" defer></script>
 </body>
 </html>

@@ -141,7 +141,7 @@
         <p>NIST makes the same point about cryptographic erase: destroying the key instead of the data. It treats this as a purge method, notes that modern SSDs encrypt internally, and calls it "often the only viable purge method" for cloud storage. But it counts only if "no sensitive data can have been stored ... in plaintext prior to the encryption keys being established". In everyday terms: encrypt early, not after the file has sat around unencrypted for a year.</p>
         <ol>
           <li><strong>Turn on BitLocker or Device Encryption</strong> if your PC has it (Settings → Privacy &amp; security → Device encryption on Windows 11 Home). Then everything the drive writes, including the pieces an SSD keeps behind your back, is encrypted. See <a href="blog-bitlocker-vs-device-encryption-windows-11-home.html">BitLocker vs Device encryption</a>.</li>
-          <li><strong>Encrypt sensitive files as soon as they arrive:</strong> the ID or tax PDF you just downloaded, the bank statement, the payslip. With Clavis, right-click → <strong>Clavis → Encrypt</strong> turns it into a <code>.enc</code> file with a random name, which stays encrypted in OneDrive, on a USB stick or in an email.</li>
+          <li><strong>Encrypt sensitive files as soon as they arrive:</strong> the ID or tax PDF you just downloaded, the bank statement, the payslip. With Clavis, right-click → <strong>Clavis → Encrypt</strong> turns it into a <code>.enc</code> file, with a random name by default, which stays encrypted in OneDrive, on a USB stick or in an email.</li>
           <li><strong>Then clean up the copies.</strong> Encrypting replaces the file you chose, but copies saved elsewhere earlier stay as they were. After encrypting, <strong>Clean up other copies…</strong> walks you through the usual places: Downloads and Desktop, the Recycle Bin, email and chat apps, your cloud, USB and backup drives, File History and restore points, and Windows' picture previews (Disk Cleanup → Thumbnails). It only opens those places; it doesn't search or delete anything.</li>
         </ol>
         <p>Before a repair or a hand-over, our <a href="blog-protect-files-before-laptop-repair.html">laptop repair checklist</a> covers the rest. Still on Windows 10? See <a href="blog-encrypt-files-windows-10.html">how to encrypt files on Windows 10</a>.</p>
@@ -204,11 +204,11 @@
         <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
         <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
-      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.1</span></span></div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
     </div>
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=af6ef966a9" defer></script>
+  <script src="assets/js/site.js?v=0416e5c301" defer></script>
 </body>
 </html>

@@ -75,7 +75,7 @@
               <tr><td>7-Zip archive (7z, AES-256)</td><td>Yes</td><td>Yes</td><td>A copy of the folder, in one archive file</td><td>Yes, until you extract it</td><td>Yes, the archive file</td><td>No way back in</td></tr>
               <tr><td>OneDrive Personal Vault</td><td>Yes, with a personal Microsoft account</td><td>No: PIN, fingerprint, face or a code</td><td>Files in one OneDrive folder; Microsoft's FAQ says up to 3 without a Microsoft 365 subscription</td><td>Yes, it locks itself after inactivity</td><td>No: sharing is blocked, and a file moved out is an ordinary file</td><td>Depends on your Microsoft account's sign-in</td></tr>
               <tr><td>VeraCrypt container</td><td>Yes (admin rights to install)</td><td>Yes</td><td>A container file you mount as a drive</td><td>Yes, while it's not mounted</td><td>The container stays encrypted; files copied out of it don't</td><td>No way back in</td></tr>
-              <tr><td>Clavis Encrypt</td><td>Yes (no admin rights)</td><td>Yes, plus optional Windows Hello</td><td>Each file, with a random name; whole folders in Clavis Pro ($24 once)</td><td>Yes, each file until you decrypt it</td><td>Yes, each <code>.enc</code> file</td><td>One-time recovery key</td></tr>
+              <tr><td>Clavis Encrypt</td><td>Yes (no admin rights)</td><td>Yes, plus optional Windows Hello</td><td>Each file, with a random name by default; whole folders in Clavis Pro ($24 once)</td><td>Yes, each file until you decrypt it</td><td>Yes, each <code>.enc</code> file</td><td>One-time recovery key</td></tr>
               <tr><td>EFS (Encrypt contents to secure data)</td><td>No: Pro, Enterprise, Education</td><td>No: your Windows sign-in</td><td>Files in a folder, on NTFS drives only</td><td>No: open to anyone signed in as you</td><td>Mostly no: it works only on NTFS drives, so copies on most USB sticks, in email or in cloud storage aren't encrypted</td><td>Restore from a key backup made with <code>cipher /x</code></td></tr>
               <tr><td>Locker.bat or a hidden folder</td><td>Yes</td><td>No: the password sits in plain text in the <code>.bat</code> file</td><td>Nothing: it renames or hides the folder</td><td>No</td><td>No</td><td>Open the <code>.bat</code> in Notepad and read it</td></tr>
               <tr><td>BitLocker / device encryption</td><td>Device encryption on supported PCs; BitLocker no</td><td>No folder password</td><td>The whole drive</td><td>No: every folder is open once you sign in</td><td>No</td><td>Recovery key</td></tr>
@@ -114,7 +114,7 @@
         <p><a href="https://veracrypt.io/" rel="noopener">VeraCrypt</a> creates an encrypted file that you mount as a drive letter; anything you put in it is encrypted. It's free, open source and strong, and works on Home. The catches: installing it needs administrator rights, you choose the container's size up front, you mount and unmount it each time (while it's mounted, it's open), and a lost password can't be recovered.</p>
 
         <h2>4. Clavis Encrypt (Home, no admin rights)</h2>
-        <p><a href="./">Clavis Encrypt</a> is our app. It encrypts the files in a folder where they are, with AES-256-GCM, and gives each encrypted file a random name, so even file names give nothing away. It doesn't hide or “lock” the folder itself: the folder stays where it is, but every file in it becomes an <code>.enc</code> file that opens only with your password. No account, nothing uploaded.</p>
+        <p><a href="./">Clavis Encrypt</a> is our app. It encrypts the files in a folder where they are, with AES-256-GCM, and by default gives each encrypted file a random name, so even file names give nothing away. It doesn't hide or “lock” the folder itself: the folder stays where it is, but every file in it becomes an <code>.enc</code> file that opens only with your password. No account, nothing uploaded.</p>
         <ol>
           <li><a href="download.html">Install Clavis</a> (Windows 10 or 11, no administrator prompt) and create your vault. Write down or print the <a href="help-recovery-key.html">recovery key</a> it shows you before you encrypt anything: it's your way back in if you forget your password.</li>
           <li><strong>Free:</strong> open the folder, select its files (<kbd>Ctrl</kbd>+<kbd>A</kbd>), right-click → <strong>Show more options → Clavis → Encrypt</strong>. Clavis lists them and asks you to confirm once. Free encrypts files, not folders: if there are subfolders, leave them out of the selection and encrypt their files from inside each one, or use Clavis Pro to do them all in one step. The right-click menu comes with the direct-download installer; in the Microsoft Store version, drag the files onto the Clavis window instead.</li>
@@ -238,11 +238,11 @@
         <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
         <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
-      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.1</span></span></div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
     </div>
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=af6ef966a9" defer></script>
+  <script src="assets/js/site.js?v=0416e5c301" defer></script>
 </body>
 </html>

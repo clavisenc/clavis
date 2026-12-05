@@ -74,7 +74,8 @@ ok         Reports\89c7af5f-df0c-42e1-8a4b-a38c825b7b77.enc  (Q3 sales.xlsx, 7.3
 ok         Reports\e9c09fcd-2129-4319-a6a1-14ea7efbcf04.enc  (Board minutes.docx, 8.8 KB)
 2 files.</pre></figure>
 <p><code>encrypt</code> takes files and folders and securely deletes the originals (add <code>--keep</code> to keep them, <code>--out DIR</code> to write
-elsewhere). <code>list</code> shows the real names behind the random <code>.enc</code> names, and <code>verify</code> checks every file is intact.
+elsewhere). Each encrypted file gets a random name by default; <code>--keep-name</code> keeps the real one (<code>Q3 sales.xlsx.enc</code>).
+<code>list</code> shows the real names behind the random <code>.enc</code> names, and <code>verify</code> checks every file is intact.
 Wildcards such as <code>*.xlsx</code> work even in cmd.exe.</p>
 
 <h2>Passwords in scripts — the safe way</h2>
@@ -122,11 +123,11 @@ Windows with the same vault, and vice versa.</p>
         <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
         <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
-      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.1</span></span></div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
     </div>
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=af6ef966a9" defer></script>
+  <script src="assets/js/site.js?v=0416e5c301" defer></script>
 </body>
 </html>

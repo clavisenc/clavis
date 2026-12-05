@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clavis settings explained — Clavis Encrypt Help</title>
-  <meta name="description" content="Every Clavis setting in one place: licence, session timeout and auto-lock, Argon2id tuning, recovery key, backup, cloud folder, language and updates.">
+  <meta name="description" content="Every Clavis setting, tab by tab: language, right-click menu, compression, cloud folder, Reduce motion, encrypted file names, auto-lock, Argon2id tuning, Windows Hello, recovery key, backup, licence and updates.">
   <meta name="theme-color" content="#F6F1E9">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Clavis settings explained — Clavis Encrypt Help">
-  <meta property="og:description" content="Every Clavis setting in one place: licence, session timeout and auto-lock, Argon2id tuning, recovery key, backup, cloud folder, language and updates.">
+  <meta property="og:description" content="Every Clavis setting, tab by tab: language, right-click menu, compression, cloud folder, Reduce motion, encrypted file names, auto-lock, Argon2id tuning, Windows Hello, recovery key, backup, licence and updates.">
   <meta property="og:image" content="https://clavisenc.com/assets/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://clavisenc.com/help-settings.html">
@@ -23,7 +23,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-roman-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-normal-latin.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css?v=1a24b5e36d">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://clavisenc.com/help-settings.html#article","headline":"Clavis settings explained","description":"Every Clavis setting in one place: licence, session timeout and auto-lock, Argon2id tuning, recovery key, backup, cloud folder, language and updates.","datePublished":"2026-10-01","dateModified":"2026-11-28","inLanguage":"en","author":{"@type":"Organization","@id":"https://clavisenc.com/#author","name":"Clavis Encryption","url":"https://clavisenc.com/about.html"},"publisher":{"@id":"https://clavisenc.com/#author"},"mainEntityOfPage":"https://clavisenc.com/help-settings.html","image":["https://clavisenc.com/assets/img/help/settings-security.webp","https://clavisenc.com/assets/img/help/settings-appearance.webp","https://clavisenc.com/assets/img/help/settings-updates.webp"],"isPartOf":{"@id":"https://clavisenc.com/#website"},"about":{"@id":"https://clavisenc.com/#software"},"proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clavisenc.com/"},{"@type":"ListItem","position":2,"name":"Help","item":"https://clavisenc.com/help.html"},{"@type":"ListItem","position":3,"name":"Clavis settings explained","item":"https://clavisenc.com/help-settings.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://clavisenc.com/help-settings.html#article","headline":"Clavis settings explained","description":"Every Clavis setting, tab by tab: language, right-click menu, compression, cloud folder, Reduce motion, encrypted file names, auto-lock, Argon2id tuning, Windows Hello, recovery key, backup, licence and updates.","datePublished":"2026-10-01","dateModified":"2026-12-05","inLanguage":"en","author":{"@type":"Organization","@id":"https://clavisenc.com/#author","name":"Clavis Encryption","url":"https://clavisenc.com/about.html"},"publisher":{"@id":"https://clavisenc.com/#author"},"mainEntityOfPage":"https://clavisenc.com/help-settings.html","image":["https://clavisenc.com/assets/img/help/settings.webp","https://clavisenc.com/assets/img/help/settings-appearance.webp","https://clavisenc.com/assets/img/help/settings-security.webp","https://clavisenc.com/assets/img/help/settings-backup-recovery.webp","https://clavisenc.com/assets/img/help/settings-updates.webp"],"isPartOf":{"@id":"https://clavisenc.com/#website"},"about":{"@id":"https://clavisenc.com/#software"},"proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clavisenc.com/"},{"@type":"ListItem","position":2,"name":"Help","item":"https://clavisenc.com/help.html"},{"@type":"ListItem","position":3,"name":"Clavis settings explained","item":"https://clavisenc.com/help-settings.html"}]}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -51,22 +51,60 @@
       </header>
       <div class="sheet">
       <div class="wrap post help-article">
-<p>Open <strong>Settings</strong> from the sidebar. Changes take effect when you press <strong>Save</strong>.</p>
-<h2>Security and auto-lock</h2>
+<p>Open <strong>Settings</strong> at the bottom of the menu, or press <kbd>Ctrl</kbd>+<kbd>,</kbd>. It has six tabs:
+<strong>General</strong>, <strong>Appearance</strong>, <strong>Security</strong>, <strong>Backup &amp; recovery</strong>,
+<strong>License</strong> and <strong>Updates</strong>. Click a tab, or move between them with <kbd>Ctrl</kbd>+<kbd>Tab</kbd> and
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> (or the arrow keys when a tab has the focus).</p>
+<p>Changes on every tab take effect together when you press <strong>Save</strong>, so you can change things on several tabs first.
+<strong>Cancel</strong> or <kbd>Esc</kbd> leaves them as they were. A few things happen at once, because they open a window of
+their own: the language, the cloud folder, Windows Hello, clearing the Find Sensitive Files list, the recovery key, backups and the licence.</p>
+<h2>General</h2>
 <figure class="help-shot">
-  <img src="assets/img/help/settings-security.webp" width="879" height="632" alt="Security and auto-lock settings" loading="lazy">
-  <ol class="help-steps"><li>Lock the vault after this many idle minutes</li><li>Size Argon2id to this PC&#x27;s speed</li><li>Lock when the PC sleeps or you lock Windows</li></ol>
+  <img src="assets/img/help/settings.webp" width="826" height="795" alt="The General tab: language, right-click menu, compression level and cloud folder" loading="lazy">
+  <ol class="help-steps"><li>The General tab</li><li>Language: English, Français, Deutsch, தமிழ், हिन्दी</li><li>Clavis in the Explorer right-click menu</li><li>Compression: smaller files or quicker runs</li><li>Pick your OneDrive / Google Drive / Dropbox folder</li></ol>
 </figure>
 <ul>
-  <li><strong>Session timeout</strong> — Clavis locks the vault after this many minutes without activity.</li>
-  <li><strong>Argon2id</strong> — how hard Clavis makes each password guess. <strong>Tune for this PC</strong> picks the strongest
-      setting that still unlocks quickly on your computer. It applies to files you encrypt from now on.</li>
+  <li><strong>Language</strong>: English, Français, Deutsch, தமிழ் or हिन्दी, used after a restart. See
+      <a href="help-language.html">Change the language</a>.</li>
+  <li><strong>Right-click menu</strong> (Windows): adds or removes the <a href="help-explorer-menu.html">Clavis menu in File Explorer</a>.</li>
+  <li><strong>Compression level</strong> trades speed for smaller files. Already-compressed files like photos, videos and ZIPs barely shrink.</li>
+  <li><strong>Cloud folder</strong>: where <a href="help-encrypt-to-cloud.html">Encrypt to cloud folder</a> puts encrypted copies (Premium).</li>
+</ul>
+<h2>Appearance</h2>
+<figure class="help-shot">
+  <img src="assets/img/help/settings-appearance.webp" width="826" height="795" alt="The Appearance tab with Reduce motion" loading="lazy">
+  <ol class="help-steps"><li>The Appearance tab</li><li>Reduce motion: turns off the small animations</li></ol>
+</figure>
+<p><strong>Reduce motion</strong> turns off the small animations, such as the sliding switch and the lock that snaps shut. Until you change it,
+Clavis follows your system's animation setting. <strong>Dark mode</strong> is switched at the bottom of the menu, any time.</p>
+<h2>Security</h2>
+<figure class="help-shot">
+  <img src="assets/img/help/settings-security.webp" width="826" height="1084" alt="The Security tab: encrypted file names, auto-lock and password protection strength" loading="lazy">
+  <ol class="help-steps"><li>The Security tab</li><li>Hide the real names of encrypted files (the default), or keep them</li><li>Lock the vault after this many idle minutes</li><li>Lock when the PC sleeps or you lock Windows</li><li>Size Argon2id to this PC&#x27;s speed</li></ol>
+</figure>
+<ul>
+  <li><strong>Encrypted file names</strong>: hide the real names (the default) or keep them; see below.</li>
+  <li><strong>Session timeout</strong>: Clavis locks the vault after this many minutes without activity.</li>
   <li><strong>Lock on system sleep</strong> and <strong>lock on session deactivate</strong> (locking Windows or switching user)
       lock the vault straight away.</li>
+  <li><strong>Password protection strength</strong> (Argon2id): how hard Clavis makes each password guess. <strong>Tune for this PC</strong>
+      picks the strongest setting that still unlocks quickly on your computer. It applies to files you encrypt from now on.</li>
+  <li><strong>Find Sensitive Files: never suggest</strong>: <strong>Clear list</strong> lets
+      <a href="help-find-sensitive-files.html">Find Sensitive Files</a> suggest the files you set aside again.</li>
+  <li><strong>Windows Hello</strong>: unlock with your face, fingerprint or PIN; see below.</li>
 </ul>
+<h2>Encrypted file names</h2>
+<p>On the <strong>Security</strong> tab, choose how encrypted files are named. <strong>Hide the real name</strong> (recommended, the default)
+gives each file a random name like <code>3f9c2b…e1.enc</code>. <strong>Keep the real name</strong> names it <code>report.pdf.enc</code>,
+which is easier to find, but anyone who can see the folder can read the names. Either way the real name is also stored inside the
+file and comes back when you decrypt. It's free, and it applies to files you encrypt from then on (in the main window, watch folders,
+Encrypt to Cloud, <a href="help-sharing.html">Encrypt for someone</a>, Find Sensitive Files and
+<a href="help-command-line.html">clavis-cli</a>); files already encrypted keep their names.
+When <code>report.pdf.enc</code> is already there, the new file is <code>report.pdf (2).enc</code>, so nothing is overwritten; a name
+that is too long for the folder gets a random name instead. Files in <a href="help-team-folders.html">team folders</a> always get random names.</p>
 <h2>Unlock with Windows Hello</h2>
-<p>Tick <strong>Unlock with Windows Hello</strong>, confirm your vault password, then confirm twice with your face, fingerprint or PIN.
-From then on Clavis asks Windows Hello first when you unlock; cancel it to type your password instead. It's free.</p>
+<p>On the <strong>Security</strong> tab, tick <strong>Unlock with Windows Hello</strong>, confirm your vault password, then confirm twice
+with your face, fingerprint or PIN. From then on Clavis asks Windows Hello first when you unlock; cancel it to type your password instead. It's free.</p>
 <ul>
   <li>Your password is stored sealed with a key that only Windows Hello can recreate after you verify yourself, so the file alone
       (copied, or read by other software) doesn't reveal it.</li>
@@ -74,28 +112,23 @@ From then on Clavis asks Windows Hello first when you unlock; cancel it to type 
       <a href="help-key-file.html">key file</a>, so Windows Hello never skips your second factor.</li>
   <li>Windows Hello needs a PIN, face or fingerprint set up in Windows Settings → Accounts → Sign-in options.</li>
 </ul>
-<h2>Licence</h2>
-<p>Shows your plan. See <a href="help-license.html">Activate Pro or Premium</a>.</p>
-<h2>Recovery key, backup and cloud folder</h2>
-<p>See <a href="help-recovery-key.html">Recovery key</a>, <a href="help-backup-restore.html">Backup &amp; restore</a> and
-<a href="help-encrypt-to-cloud.html">Encrypt to cloud</a>.</p>
-<h2>Language</h2>
-<p>See <a href="help-language.html">Change the language</a>.</p>
-<h2>Appearance</h2>
+<h2>Backup &amp; recovery</h2>
 <figure class="help-shot">
-  <img src="assets/img/help/settings-appearance.webp" width="880" height="328" alt="The Appearance section with Reduce motion" loading="lazy">
-  <ol class="help-steps"><li>Reduce motion: turns off the small animations</li></ol>
+  <img src="assets/img/help/settings-backup-recovery.webp" width="826" height="795" alt="The Backup &amp; recovery tab: recovery key and vault backup" loading="lazy">
+  <ol class="help-steps"><li>The Backup &amp; recovery tab</li><li>Recovery key status (post-quantum)</li><li>Make a new recovery key (the old one stops working)</li><li>One-file vault backup (Premium)</li><li>Restore a backup (free)</li></ol>
 </figure>
-<p><strong>Reduce motion</strong> (under <strong>Appearance</strong>) turns off the small animations, such as the sliding switch and the lock that snaps shut. Until you change it, Clavis follows your system's animation setting.</p>
-<h2>Updates and Explorer</h2>
+<p>The <strong>recovery key</strong> unlocks this vault if you forget the password: see <a href="help-recovery-key.html">Recovery key</a>.
+A <strong>vault backup</strong> is one encrypted file for moving the vault to a new PC: see <a href="help-backup-restore.html">Backup &amp; restore</a>.</p>
+<h2>License</h2>
+<p>Shows your plan. On Clavis Free it also has the key field, a free 7-day trial and This PC's code. See
+<a href="help-license.html">Activate Pro or Premium</a>.</p>
+<h2>Updates</h2>
 <figure class="help-shot">
-  <img src="assets/img/help/settings-updates.webp" width="879" height="497" alt="Updates and Explorer settings" loading="lazy">
-  <ol class="help-steps"><li>Check for a new version</li><li>Clavis in the Explorer right-click menu</li></ol>
+  <img src="assets/img/help/settings-updates.webp" width="826" height="795" alt="The Updates tab" loading="lazy">
+  <ol class="help-steps"><li>The Updates tab</li><li>Clavis checks once a day by itself</li><li>Or check for a new version now</li></ol>
 </figure>
 <p>Clavis checks for updates once a day (untick to turn that off) and every update is signature-checked before it's installed.
-The Explorer option adds or removes the <a href="help-explorer-menu.html">right-click menu</a>.</p>
-<h2>Performance</h2>
-<p><strong>Compression level</strong> trades speed for smaller files. Already-compressed files like photos, videos and ZIPs barely shrink.</p>
+<strong>Check now</strong> looks straight away. Copies from the Microsoft Store or on a USB stick are updated another way, and say so here.</p>
         <nav class="help-pager" aria-label="More help"><a href="help-command-line.html"><span>← Previous</span>Encrypt from the command line (clavis-cli)</a><a class="next" href="help-license.html"><span>Next →</span>Activate Clavis Pro or Premium</a></nav>
         <p class="help-more">Can't find what you need? <a href="help.html">All help articles</a> · <a href="mailto:hello@clavisenc.com">Email us</a></p>
       </div>
@@ -112,11 +145,11 @@ The Explorer option adds or removes the <a href="help-explorer-menu.html">right-
         <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
         <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
-      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.1</span></span></div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
     </div>
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=af6ef966a9" defer></script>
+  <script src="assets/js/site.js?v=0416e5c301" defer></script>
 </body>
 </html>

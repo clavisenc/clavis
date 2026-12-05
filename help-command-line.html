@@ -23,7 +23,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-roman-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-normal-latin.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css?v=1a24b5e36d">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://clavisenc.com/help-command-line.html#article","headline":"Encrypt from the command line (clavis-cli)","description":"Use clavis-cli to encrypt, decrypt, verify and list files from PowerShell, cmd or a Linux shell — for scripts and scheduled backups.","datePublished":"2026-10-01","dateModified":"2026-10-22","inLanguage":"en","author":{"@type":"Organization","@id":"https://clavisenc.com/#author","name":"Clavis Encryption","url":"https://clavisenc.com/about.html"},"publisher":{"@id":"https://clavisenc.com/#author"},"mainEntityOfPage":"https://clavisenc.com/help-command-line.html","image":"https://clavisenc.com/assets/img/og.png","isPartOf":{"@id":"https://clavisenc.com/#website"},"about":{"@id":"https://clavisenc.com/#software"},"proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clavisenc.com/"},{"@type":"ListItem","position":2,"name":"Help","item":"https://clavisenc.com/help.html"},{"@type":"ListItem","position":3,"name":"Encrypt from the command line (clavis-cli)","item":"https://clavisenc.com/help-command-line.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://clavisenc.com/help-command-line.html#article","headline":"Encrypt from the command line (clavis-cli)","description":"Use clavis-cli to encrypt, decrypt, verify and list files from PowerShell, cmd or a Linux shell — for scripts and scheduled backups.","datePublished":"2026-10-01","dateModified":"2026-11-29","inLanguage":"en","author":{"@type":"Organization","@id":"https://clavisenc.com/#author","name":"Clavis Encryption","url":"https://clavisenc.com/about.html"},"publisher":{"@id":"https://clavisenc.com/#author"},"mainEntityOfPage":"https://clavisenc.com/help-command-line.html","image":"https://clavisenc.com/assets/img/og.png","isPartOf":{"@id":"https://clavisenc.com/#website"},"about":{"@id":"https://clavisenc.com/#software"},"proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clavisenc.com/"},{"@type":"ListItem","position":2,"name":"Help","item":"https://clavisenc.com/help.html"},{"@type":"ListItem","position":3,"name":"Encrypt from the command line (clavis-cli)","item":"https://clavisenc.com/help-command-line.html"}]}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -82,6 +82,8 @@ ok         Reports\79ce6ba9-89a8-465d-bbea-2afce5bac6bd.enc  (Q3 sales.xlsx, 7.3
 </tbody></table></div>
 <p>Options: <code>--vault NAME</code> · <code>--key-file PATH</code> · <code>--keep</code> (keep the originals) · <code>--out DIR</code> ·
 <code>--password-stdin</code> · <code>--quiet</code>. Wildcards like <code>*.docx</code> work in cmd.exe too.</p>
+<p>Encrypted files are named as set in the app (<strong>Settings → Security → Encrypted file names</strong>): a random name by default.
+<code>--keep-name</code> keeps the real name (<code>report.pdf.enc</code>) and <code>--hide-name</code> gives a random name, for that run only.</p>
 <h2>Passwords in scripts</h2>
 <p>clavis-cli asks for the password on the console, hidden. For scripts, pipe it in with <code>--password-stdin</code>.
 It never accepts a password as an argument: arguments are visible to other programs and end up in your shell history.</p>
@@ -104,11 +106,11 @@ It never accepts a password as an argument: arguments are visible to other progr
         <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
         <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
-      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.1</span></span></div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
     </div>
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=af6ef966a9" defer></script>
+  <script src="assets/js/site.js?v=0416e5c301" defer></script>
 </body>
 </html>

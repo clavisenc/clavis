@@ -113,7 +113,7 @@ gpg --verify setup.exe.sig setup.exe</code></pre>
             <tbody>
               <tr><td>Unlocks with</td><td>The passphrase</td><td>A recipient's secret key and its passphrase</td><td>Your vault password, or the recovery key</td></tr>
               <tr><td>Detects changes to the file</td><td>Yes, the manual describes integrity protection (MDC or OCB)</td><td>Yes, same</td><td>Yes, on every decrypt</td></tr>
-              <tr><td>Hides the file name</td><td>Only if you choose a meaningless name with <code>-o</code> (gpg keeps the real name inside, encrypted)</td><td>Same</td><td>Yes, the real name is stored inside</td></tr>
+              <tr><td>Hides the file name</td><td>Only if you choose a meaningless name with <code>-o</code> (gpg keeps the real name inside, encrypted)</td><td>Same</td><td>Yes by default, the real name is stored inside</td></tr>
               <tr><td>Share without sharing a password</td><td>No</td><td>Yes, with people who use OpenPGP software</td><td>Yes, by Clavis ID (Premium; both people use Clavis)</td></tr>
               <tr><td>Forgotten passphrase or lost key</td><td>File is lost</td><td>File is lost</td><td>Recovery key, if you kept it; otherwise lost</td></tr>
               <tr><td>Cost</td><td>Free</td><td>Free</td><td>Free for files; command line in Premium ($34 once)</td></tr>
@@ -122,7 +122,7 @@ gpg --verify setup.exe.sig setup.exe</code></pre>
         </div>
 
         <h2>Where Clavis Encrypt fits</h2>
-        <p>GPG is free and uses a published standard, OpenPGP, which makes it the better choice when you exchange files with people who already use it. If you mainly want to lock your own files with a password and not manage keys, <a href="./">Clavis Encrypt</a> is simpler: choose a file (or several) and press <strong>Encrypt</strong>. It uses AES-256-GCM with Argon2id, hides the real file name inside the <code>.enc</code> file, and gives you a recovery key in case you forget your password. That's free on Windows 10 and 11 and Linux. Premium ($34 once) adds sharing by Clavis ID and the <a href="help-command-line.html">clavis-cli command line</a>, which comes only with the downloads from clavisenc.com. Clavis is closed source and hasn't been independently audited; its <a href="format.html">file format is public</a>, with an open-source decryptor.</p>
+        <p>GPG is free and uses a published standard, OpenPGP, which makes it the better choice when you exchange files with people who already use it. If you mainly want to lock your own files with a password and not manage keys, <a href="./">Clavis Encrypt</a> is simpler: choose a file (or several) and press <strong>Encrypt</strong>. It uses AES-256-GCM with Argon2id, by default hides the real file name inside the <code>.enc</code> file, and gives you a recovery key in case you forget your password. That's free on Windows 10 and 11 and Linux. Premium ($34 once) adds sharing by Clavis ID and the <a href="help-command-line.html">clavis-cli command line</a>, which comes only with the downloads from clavisenc.com. Clavis is closed source and hasn't been independently audited; its <a href="format.html">file format is public</a>, with an open-source decryptor.</p>
 
         <h2>Questions</h2>
         <div class="faq">
@@ -182,11 +182,11 @@ gpg --verify setup.exe.sig setup.exe</code></pre>
         <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
         <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
-      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.1</span></span></div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
     </div>
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=af6ef966a9" defer></script>
+  <script src="assets/js/site.js?v=0416e5c301" defer></script>
 </body>
 </html>

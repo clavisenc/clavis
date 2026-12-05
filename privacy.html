@@ -45,7 +45,7 @@
       <header class="phead">
         <div class="phead-in">
           <h1>Privacy Policy</h1>
-          <p class="post-meta">Last updated: November 26, 2026</p>
+          <p class="post-meta">Last updated: December 5, 2026</p>
         </div>
       </header>
       <div class="sheet">
@@ -55,6 +55,7 @@
             <li><a href="#your-files-and-passwords">Your files and passwords</a></li>
             <li><a href="#when-the-app-goes-online">When the app goes online</a></li>
             <li><a href="#license-activation">License activation</a></li>
+            <li><a href="#feedback">Feedback from the app</a></li>
             <li><a href="#trial-keys">Free trial keys</a></li>
             <li><a href="#this-website">This website</a></li>
             <li><a href="#uninstall">When you uninstall</a></li>
@@ -68,21 +69,27 @@
         </nav>
         <div class="post legal-body">
 
-        <p><b>The short version:</b> Clavis runs entirely on your computer. It does not collect, transmit or store your files, your passwords, your recovery keys, your activity or your personal data. There is no account. Apart from buying a licence (see <a href="#payments">Payments</a>), the only personal detail we may ask for is your email address, and giving it is optional (for example, after a download from our website has started). What follows is the detail.</p>
+        <p><b>The short version:</b> Clavis runs entirely on your computer. It does not collect, transmit or store your files, your passwords, your recovery keys, your activity or your personal data, except what you choose to send in a bug report (see <a href="#feedback">Feedback from the app</a>). There is no account. Apart from buying a licence (see <a href="#payments">Payments</a>), the only personal detail we may ask for is your email address, and giving it is optional (for example, after a download from our website has started, or with feedback you send from the app). What follows is the detail.</p>
 
         <h2 id="your-files-and-passwords">Your files and passwords</h2>
         <p>Encryption and decryption happen locally on your PC. Your files never leave your computer, and your password and recovery key are never transmitted or stored anywhere by us — we never see them and cannot recover them.</p>
 
         <h2 id="when-the-app-goes-online">When the app goes online</h2>
-        <p>Clavis contacts the internet on its own only to <b>check for updates</b> and, on Pro or Premium, to confirm your licence (see License activation below). For updates, it requests a small update manifest and, if you choose to update, the update files, from our public GitHub release repository. As with any web request, the server and its content-delivery network can see your IP address and the request; no personal data or file content is sent. You can turn automatic update checks off in Settings.</p>
-        <p><b>Clavis Encrypt collects nothing about how you use it.</b> There is no usage tracking, no analytics, no crash reporting and no advertising ID in the app. The Activity list (what you encrypted and when) is stored only on your own PC and is never sent anywhere. Apart from the update check above and the licence check below, the app does not connect to the internet at all.</p>
+        <p>Clavis contacts the internet on its own only to <b>check for updates</b> and, on Pro or Premium, to confirm your licence (see License activation below). For updates, it requests a small update manifest and, if you choose to update, the update files, from our public GitHub release repository. As with any web request, the server and its content-delivery network can see your IP address and the request; no personal data or file content is sent. You can turn automatic update checks off in Settings. It also sends feedback, but only when you write a message in its Feedback window and press Send (see <a href="#feedback">Feedback from the app</a>).</p>
+        <p><b>Clavis Encrypt collects nothing about how you use it</b>, apart from the cleaned log you can attach to a bug report. There is no usage tracking, no analytics, no automatic crash reporting and no advertising ID in the app. The Activity list (what you encrypted and when) is stored only on your own PC and is never sent anywhere; the app's log, which also records when things happened, leaves your PC only if you send it with a bug report. Apart from the update check, the licence check and feedback you choose to send, the app does not connect to the internet at all.</p>
 
         <h2 id="license-activation">License activation</h2>
         <p>When you activate Clavis Pro or Premium with a key bought from our store, Clavis sends that key to our payment provider, Dodo Payments, to confirm it's genuine and belongs to Clavis Pro or Premium. The activation is recorded under a neutral label ("Clavis for Windows") — no computer name, user name or anything about your files. After that, Pro works offline and needs no account.</p>
         <p>Each time Clavis starts while you're online, it re-confirms the key with Dodo Payments; if you're offline nothing happens and your plan keeps working. Choosing <b>Remove license</b> tells Dodo Payments to free that device slot; if you're offline at that moment, Clavis frees it the next time it starts online. License keys issued directly by us are verified entirely offline and never sent anywhere.</p>
 
+        <h2 id="feedback">Feedback from the app</h2>
+        <p>Clavis Encrypt has a Feedback window (at the bottom of its menu). Nothing is sent until you press <b>Send</b>. Then Clavis sends your message, the kind you chose (bug, idea or other), your email address if you typed one, the Clavis version, the app's language and whether it runs on Windows or Linux. With a bug report it also sends the newest part of the app's own log (at most 300 lines), cleaned on your PC first so that file and folder names, paths, your user name, email addresses and codes are replaced with placeholders (our service removes any paths, file names and email addresses it still finds before storing it); that box is ticked for bugs, you can untick it, and "See what's in it" shows exactly what would go. The log keeps the date and time of what the app did, for example when files were encrypted or decrypted and how many, and when a vault was unlocked or an unlock failed, with the names replaced. Nothing else: no files or file names, no PC code, no licence key.</p>
+        <p>It goes to our feedback service, which runs on Cloudflare, and is kept for 365 days, then deleted automatically. We don't store your IP address, or anything that could link your message to it. To stop abuse, the service counts messages for the current day using a scrambled form of the IP address, salted with a random value that is replaced every day: the count it keeps covers a group of about a million addresses, never one address alone, and the count for the last hour per network stays only in the service's working memory, never written to storage. These counts are never stored with your message and are deleted at the end of the day. We get a short phone notification of each new message through ntfy.sh, a notification service: it holds the kind, the version and the first 80 characters of your message (email addresses in it are blanked out), never the email address you gave.</p>
+        <p>Only we can read your feedback, in our private, sign-in-protected stats page. We use your email address only to reply to that message. To have your feedback deleted sooner, email <a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a>.</p>
+
         <h2 id="trial-keys">Free trial keys</h2>
         <p>On our <a href="trial.html">trial page</a> you paste <b>This PC's code</b> from Clavis and choose a plan. The page sends only that code and the plan to our trial service (run on Cloudflare), which signs a 7-day key that works on that one PC. The code is a short fingerprint of your PC's operating-system ID; it says nothing about you, your files or your computer.</p>
+        <p>If you start the trial from the app, Clavis opens this page in your browser with This PC's code already filled in. The code is in the part of the address after <code>#</code>, which your browser doesn't send to any server, and the page removes it from the address bar. Nothing is sent until you press the button.</p>
         <p>So that each PC gets one trial, we keep a one-way fingerprint of the code (not the code itself), the plan, the start and end dates, and the key, so we can show the same key again if you ask during the trial. We don't ask for your name or email address, we don't set cookies, and we don't store your IP address.</p>
 
         <h2 id="this-website">This website</h2>
@@ -90,7 +97,7 @@
         <p id="email-links"><b>Links in our emails to businesses.</b> When we email a business about Clavis, the clavisenc.com links in that email carry a short code made for that business, for example <code>?f=k7q2m</code>, and the email says so. If someone opens one of those links and then uses the page, our site sends GoatCounter an event with that code: which of our pages was opened, which buttons were clicked (for example Download, Buy or Ask for a quote), and whether a trial key was given out during that visit. We use this only to see which of the businesses we wrote to took a look, so we know whom to follow up with. The code is removed from the address bar straight away and kept only in the open page while you move between our pages: no cookies and no browser storage (the address you opened may still be in your browser history). GoatCounter doesn't know which business a code belongs to; as with any visit, it also receives technical details such as your IP address (used to look up the country), your browser and your screen size. The list that matches codes to businesses stays with us, and our own alerts show only the code, the country and the kind of business. Don't want this? Remove the <code>f=…</code> part of the link before you open it, or email <a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> and we'll delete the link between your business and its code and won't put a code in our emails to you again. Visits that don't come from one of those emails are counted only anonymously.</p>
 
         <h2 id="uninstall">When you uninstall</h2>
-        <p>When you uninstall the Windows version installed with our installer (not the Microsoft Store version), the uninstaller opens a page on our website in your browser, with the version you had installed in its address. That visit is counted like any other page view on this site: no cookies, no IP address stored. The page asks why you uninstalled; answering is optional and anonymous, and nothing is sent unless you click an answer. Silent uninstalls (for example by an IT department) and updates to a newer version don't open the page. <b>The app itself still sends nothing.</b></p>
+        <p>When you uninstall the Windows version installed with our installer (not the Microsoft Store version), the uninstaller opens a page on our website in your browser, with the version you had installed in its address. That visit is counted like any other page view on this site: no cookies, no IP address stored. The page asks why you uninstalled; answering is optional and anonymous, and nothing is sent unless you click an answer. Silent uninstalls (for example by an IT department) and updates to a newer version don't open the page. <b>The app itself sends nothing when you uninstall it.</b></p>
 
         <h2 id="emails">Your email address</h2>
         <p><b>When you download.</b> After a download starts on our website, we offer to email you a short setup guide. On a phone, you can instead ask us to email you the download link for your PC. Giving your email address is optional, and the download never depends on it. If you give it, that is the only thing we collect: not your name, not anything about your computer, and nothing from the app. We use it for two things only: to keep a record of who asked for the guide, and to email you that short setup guide or the download link you asked for, and important notices about the app (for example a security update).</p>
@@ -127,11 +134,11 @@
         <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
         <div><p class="fh">Legal</p><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
-      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.1</span></span></div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
     </div>
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=af6ef966a9" defer></script>
+  <script src="assets/js/site.js?v=0416e5c301" defer></script>
 </body>
 </html>
