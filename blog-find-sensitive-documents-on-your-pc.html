@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to find sensitive documents on your PC (Windows 11/10)</title>
+  <meta name="description" content="Where ID scans, bank statements and tax forms hide on a PC, how to search names and contents in Windows 11/10, and how to find the scans search misses.">
+  <meta name="theme-color" content="#F6F1E9">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to find sensitive documents on your PC: ID scans, bank statements and tax forms">
+  <meta property="og:description" content="What counts as sensitive, where it hides, how to search file names and contents in Windows, and how to find scans and photos of documents that search can't read.">
+  <meta property="og:image" content="https://clavisenc.com/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://clavisenc.com/blog-find-sensitive-documents-on-your-pc.html">
+  <meta property="og:url" content="https://clavisenc.com/blog-find-sensitive-documents-on-your-pc.html">
+  <meta property="og:site_name" content="Clavis Encrypt">
+  <meta property="article:published_time" content="2026-12-03">
+  <meta property="article:modified_time" content="2026-12-03">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <script>(function (d) { d.classList.add("js");
+    /* site.js adds the launch-offer bar later: reserve its height now, so the page doesn't shift down after the first paint */
+    try { if (Date.now() <= new Date("2026-11-30T23:59:59").getTime() && sessionStorage.getItem("offer-closed") !== "1") d.classList.add("has-offer"); } catch (e) {} })(document.documentElement);</script>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-roman-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-normal-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=1a24b5e36d">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://clavisenc.com/blog-find-sensitive-documents-on-your-pc.html#article","headline":"How to find sensitive documents on your PC: ID scans, bank statements and tax forms","description":"What counts as a sensitive document, where ID scans, bank statements, payslips and tax forms hide on a PC, how to search file names and contents with File Explorer and Windows indexing, why scans and photos slip through, and how to find and encrypt them.","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"en","author":{"@type":"Organization","@id":"https://clavisenc.com/#author","name":"Clavis Encryption","url":"https://clavisenc.com/about.html"},"publisher":{"@id":"https://clavisenc.com/#author"},"mainEntityOfPage":"https://clavisenc.com/blog-find-sensitive-documents-on-your-pc.html","image":["https://clavisenc.com/assets/img/og.png","https://clavisenc.com/assets/img/help/find-sensitive.webp"],"isPartOf":{"@id":"https://clavisenc.com/#website"},"about":{"@id":"https://clavisenc.com/#software"},"citation":["https://support.microsoft.com/en-us/windows/find-your-files-in-windows-5c7c8cfe-c289-fae4-f5f8-6b3fdba418d2","https://learn.microsoft.com/en-us/windows/win32/lwef/-search-2x-wds-aqsreference","https://learn.microsoft.com/en-us/windows/win32/search/-search-3x-advancedquerysyntax","https://support.microsoft.com/en-us/windows/search-indexing-in-windows-da061c83-af6b-095c-0f7a-4dfecda4d15a","https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/windows-search-performance-issues","https://learn.microsoft.com/en-us/windows/win32/search/-search-ifilter-about","https://www.voidtools.com/support/everything/searching/","https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp","https://support.microsoft.com/en-us/windows/reset-your-pc-0ef73740-b927-549b-b7c9-e6f2b48d275e","https://www.maketecheasier.com/whatsapp-desktop-files-location/","https://eur-lex.europa.eu/eli/reg/2016/679/oj","https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.140","https://clavisenc.com/help-find-sensitive-files.html"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clavisenc.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://clavisenc.com/blog.html"},{"@type":"ListItem","position":3,"name":"How to find sensitive documents on your PC: ID scans, bank statements and tax forms","item":"https://clavisenc.com/blog-find-sensitive-documents-on-your-pc.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What app can find sensitive documents on my PC?","acceptedAnswer":{"@type":"Answer","text":"File Explorer and Everything (voidtools) find files by name, and Windows indexing adds words inside documents, but none of them read the text in scans or photos. Clavis Encrypt's Find Sensitive Files (Pro, with a 7-day free trial) checks file names, Word, Excel, .txt and .csv files and, on Windows, the text in pictures and the first page of PDFs, then lists likely ID, bank and tax documents with the reason and encrypts the ones you tick. It runs only on your PC and uploads nothing. Organisations use data loss prevention (DLP) tools such as Microsoft Purview. No tool finds everything."}},{"@type":"Question","name":"How do I find files with personal information on my computer in Windows 11?","acceptedAnswer":{"@type":"Answer","text":"Open File Explorer, go to your user folder or This PC, and search for words such as passport, \"id card\" OR license, statement OR payslip, and tax (OR in capitals). To search inside documents, let Windows index the folders: Settings, Privacy & security, Searching Windows, then Enhanced under Find my files. Then check Downloads, Desktop, Pictures and the WhatsApp Desktop folder by hand, because scans and photos of documents have no searchable text."}},{"@type":"Question","name":"How do I search inside PDFs and pictures on Windows?","acceptedAnswer":{"@type":"Answer","text":"For PDFs that contain real text, make sure the folder is indexed and that pdf is set to index properties and file contents under Indexing Options, Advanced, File Types; whether PDF text is searchable depends on the PDF filter on your PC. Pictures and scanned PDFs are images, so Windows search has no text to match. To search those by what they say, you need text recognition (OCR): Clavis Encrypt's Find Sensitive Files reads the text in pictures and the first page of PDFs on Windows to look for ID, bank and tax documents."}},{"@type":"Question","name":"How do I find scanned passports, ID cards or bank statements on my laptop?","acceptedAnswer":{"@type":"Answer","text":"Search File Explorer for passport, \"id card\" and statement, then look through Downloads, Desktop, Pictures and your chat app's download folder for images and PDFs with generic names such as IMG_2041.jpg or scan0001.pdf, because name and content searches can't read scans. An app that reads text in pictures, such as Clavis Encrypt's Find Sensitive Files, helps by recognising the machine-readable lines of passports and ID cards from any country and bank statements in English, French or German. It can miss blurry photos, so check your usual folders too."}},{"@type":"Question","name":"What personal documents should I delete or encrypt before selling or repairing my laptop?","acceptedAnswer":{"@type":"Answer","text":"ID documents (passport, ID card, driving licence, residence permit), tax returns and forms, bank and card statements, cheques, payslips, medical letters, signed contracts, and copies of other people's documents. Encrypt the ones you need and delete the rest. Before a repair, encrypt them and give the technician a separate account; before selling, back up what you need and reset Windows with Remove everything and Clean data turned on."}},{"@type":"Question","name":"Does Find Sensitive Files upload my files, and is it free?","acceptedAnswer":{"@type":"Answer","text":"No upload: it runs only on your PC, only when you press Start search, and Clavis keeps no list of what it found. It's part of Clavis Pro, a one-time purchase of $24 (tax included), with a 7-day free trial. Encrypting and decrypting files yourself stays free in Clavis Encrypt, with the same encryption."}}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="wordmark" href="./" aria-label="Clavis Encrypt home"><svg viewBox="66 124 392 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 -6)"><path d="M237.9 188.1A96 96 0 1 0 237.9 323.9" stroke-width="40"/><path d="M170 256H404" stroke-width="36"/><path d="M404 256V316" stroke-width="36"/><path d="M342 256V300" stroke-width="32"/></g></svg>Clavis Encrypt</a>
+    <ul>
+      <li class="hide-s"><a href="./#how">How it works</a></li>
+      <li><a href="./#proof">Security</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li class="hide-s"><a href="blog.html" aria-current="true">Guides</a></li>
+      <li class="hide-s"><a href="help.html">Help</a></li>
+    </ul>
+  </nav>
+  </header>
+
+  <main id="main" class="doc">
+    <article>
+      <header class="phead">
+        <div class="phead-in">
+          <p class="post-meta"><a href="blog.html">Blog</a> · Guide · December 3, 2026</p>
+          <h1>How to find sensitive documents on your PC: ID scans, bank statements and tax forms</h1>
+        </div>
+      </header>
+      <div class="sheet">
+      <div class="wrap post">
+
+        <p>Most people have more copies of their personal documents on their computer than they think: a passport scan from a visa or rental application, a photo of an ID card someone sent in a chat, bank statements downloaded for a loan, a payslip, last year's tax return. They pile up in Downloads, on the Desktop and in Pictures, often with names like <code>IMG_2041.jpg</code> or <code>document(3).pdf</code>. This guide covers what counts as sensitive, where it usually hides, how to search for it with what's built into Windows, why scans slip through, and what to do with what you find.</p>
+
+        <div class="callout"><b>Short answer:</b> look in Downloads, Desktop, Documents, Pictures and your chat app's download folder, where ID scans, bank statements, payslips and tax forms usually pile up. In File Explorer, search your user folder for words such as <em>passport</em>, <em>statement</em>, <em>payslip</em> or <em>tax</em>, and let Windows index those folders so it searches inside documents too. Scans and photos of documents contain no searchable text, so those searches miss them; an app that reads text in pictures, such as <a href="help-find-sensitive-files.html">Find Sensitive Files</a> in <a href="./">Clavis Encrypt</a> Pro, helps you find them on your own PC and encrypt the ones you choose. No tool finds everything, so look through your usual folders too.</div>
+
+        <h2>What counts as a sensitive document</h2>
+        <p>Anything that shows who you are, what you earn or own, or your health. The details differ by country; the kinds of document don't:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kind</th><th>Examples</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Identity documents</strong></td><td>Passport, national ID card, driving licence, residence permit or visa, birth certificate, and cards or letters with an ID number, such as a US Social Security card, a UK National Insurance letter or India's Aadhaar and PAN cards</td></tr>
+              <tr><td><strong>Tax</strong></td><td>Tax returns and tax forms, such as a US W-2 or 1040, a UK P60, a German Lohnsteuerbescheinigung or a French avis d'impôt</td></tr>
+              <tr><td><strong>Money</strong></td><td>Bank and card statements, cheques, loan and mortgage papers, anything showing an account number or IBAN</td></tr>
+              <tr><td><strong>Work</strong></td><td>Payslips, employment contracts, salary and offer letters</td></tr>
+              <tr><td><strong>Health</strong></td><td>Medical letters and reports, test results, prescriptions, insurance claims</td></tr>
+              <tr><td><strong>Signed papers</strong></td><td>Rental and sale agreements, signed contracts, powers of attorney</td></tr>
+              <tr><td><strong>Other people's documents</strong></td><td>Copies you hold for family members, clients, employees or tenants</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>They carry the details used to prove who you are: name, date of birth, address, signature, photo, ID and account numbers. Anyone who gets the PC, such as a thief, a repair shop or the next owner, can open a plain PDF or photo.</p>
+        <p>If the copies belong to other people, data-protection law may apply too. For example, the EU's GDPR names an identification number as one way a person can be identified, which makes these documents personal data, and lists encryption among the security measures to consider (Articles 4 and 32), and California's CCPA lists Social Security, driver's license, state ID and passport numbers, and health information, as sensitive personal information. Other countries have their own rules.</p>
+
+        <h2>Where these files usually hide</h2>
+        <ul>
+          <li><strong>Downloads:</strong> statements from online banking, tax forms from tax and payroll websites, attachments saved from webmail, files saved from WhatsApp Web.</li>
+          <li><strong>Desktop:</strong> copies saved "just for a minute" before uploading them to a form.</li>
+          <li><strong>Documents:</strong> scanner output, email attachments saved with <strong>Save as</strong>, an old folder of ID copies.</li>
+          <li><strong>Pictures</strong> (including Screenshots and Camera Roll): phone photos of a passport page, an ID card or a cheque, screenshots of a banking app.</li>
+          <li><strong>Chat apps on the PC:</strong> the WhatsApp app for Windows keeps received photos and documents in a hidden folder, <code>%LOCALAPPDATA%\<wbr>Packages\<wbr>5319275A.WhatsAppDesktop_cv1g1gvanyjgm\<wbr>LocalState\<wbr>shared\<wbr>transfers</code>, usually with random-looking names.</li>
+          <li><strong>Other drives and old backups:</strong> a <code>D:\Scans</code> folder, a USB stick, an "Old laptop" folder copied from a previous PC.</li>
+          <li><strong>Off the PC:</strong> your mailbox, your phone, and cloud drives. If OneDrive, Google Drive or Dropbox syncs these folders, the cloud has a copy too. Tools on the PC don't search these, so clean them up in each app.</li>
+        </ul>
+
+        <h2>Search with File Explorer (Windows 11 and 10, free)</h2>
+        <ol>
+          <li><strong>Pick where to search.</strong> Open File Explorer and go to your user folder (<code>C:\Users\&lt;you&gt;</code>), or to <strong>This PC</strong> to include every drive. Microsoft notes that searching from This PC is slower but more thorough than searching from Home.</li>
+          <li><strong>Search by name.</strong> In the search box, try <code>passport</code>, then <code>"id card" OR licence OR license</code>, <code>statement OR payslip</code> and <code>tax</code>. Write <code>OR</code> in capitals: Windows only treats it as an operator in uppercase. Add the names your country and languages use, for example <code>"social security"</code>, <code>"national insurance"</code>, <code>aadhaar</code> or <code>personalausweis</code>.</li>
+          <li><strong>Narrow a long list.</strong> Add <code>kind:pics</code> or <code>kind:docs</code>, <code>ext:.pdf</code>, or <code>folder:downloads</code>. Microsoft notes that keywords like these are recognised in your Windows display language.</li>
+          <li><strong>Let Windows search inside documents.</strong> Windows indexes the text inside files only in the folders it indexes, and in Classic mode those are Documents, Pictures, Music and the desktop by default, not Downloads. On Windows 11, open <strong>Settings → Privacy &amp; security → Searching Windows</strong> (called <strong>Search</strong> on some versions); on Windows 10, <strong>Settings → Search → Searching Windows</strong>. Under <strong>Find my files</strong>, choose <strong>Enhanced</strong> to index the whole PC, or keep Classic and add Downloads with <strong>Advanced indexing options</strong> (Windows 10: <strong>Advanced Search Indexer Settings</strong>) → <strong>Modify</strong>. Microsoft says the first indexing can take a couple of hours. After that, the same words also match text inside indexed documents, not only file names.</li>
+          <li><strong>Check that PDFs are read.</strong> In <strong>Indexing Options</strong>, choose <strong>Advanced → File Types</strong>, select <code>pdf</code> and, under <strong>How should this file be indexed?</strong>, choose to index properties and file contents. Windows Search uses a filter to read the text of each file type, so whether PDF text is searchable depends on the PDF filter on that PC.</li>
+          <li><strong>Open the WhatsApp Desktop folder.</strong> Paste <code>%LOCALAPPDATA%\<wbr>Packages\<wbr>5319275A.WhatsAppDesktop_cv1g1gvanyjgm\<wbr>LocalState\<wbr>shared\<wbr>transfers</code> into File Explorer's address bar and press Enter.</li>
+          <li><strong>Look through what search can't judge.</strong> In Downloads, Desktop and Pictures, sort by type or date and open the images and PDFs with generic names, such as <code>IMG_2041.jpg</code>, <code>scan0001.pdf</code> or <code>document(3).pdf</code>.</li>
+        </ol>
+
+        <h2>Why scans and photos slip through</h2>
+        <p>A scan or a phone photo of a document stores a picture of the text, not the text itself. Windows Search indexes the text that a filter extracts from each file, so a photo of your passport called <code>IMG_2041.jpg</code> has nothing for <em>passport</em> to match. The same goes for PDFs made by a scanner without text recognition (OCR): each page is a picture. Copilot+ PCs add semantic indexing, which Microsoft says can find related pictures by what they show, but Microsoft's search documentation doesn't describe reading the text in photos or scanned PDFs. To find these files by what they say, something has to run text recognition on each picture.</p>
+
+        <h2>Other tools</h2>
+        <ul>
+          <li><strong>Everything (voidtools)</strong> is a Windows search tool that, in its maker's words, locates "files and folders by name instantly". Its <code>content:</code> function looks inside files, but voidtools warns that "because file content is not indexed, content searches can be extremely slow". It searches the text a file contains, so photos of documents still won't match.</li>
+          <li><strong>Data loss prevention (DLP) tools</strong> are for organisations. Microsoft Purview DLP, for example, analyses content for sensitive information such as credit card numbers, health records and Social Security numbers across Microsoft 365, Windows and macOS devices and file shares, under policies set up by IT. On a work PC, ask your IT team before running other tools on work files.</li>
+          <li><strong>Clavis Encrypt's Find Sensitive Files</strong> reads text in pictures and PDFs on your own PC and recognises ID, bank and tax documents. It's below.</li>
+        </ul>
+
+        <h2>Find and encrypt them with Clavis Encrypt</h2>
+        <p><strong>Find Sensitive Files</strong> helps you find documents you may have forgotten about: scans and photos of passports and ID cards, bank statements, cheques, payslips and tax forms. You check the list and encrypt the ones you want, in one go. It's part of <a href="pricing.html?ref=blog-find-sensitive-documents-on-your-pc#pro">Clavis Pro</a> ($24 one-time, tax included), and you can <a href="trial.html?ref=blog-find-sensitive-documents-on-your-pc&amp;plan=pro">try Pro free for 7 days</a>. Encrypting files yourself stays free. It works on Windows 10 and 11 (installer, ZIP or Microsoft Store) and on Linux, where it checks file names and documents only.</p>
+        <ol>
+          <li><a href="download.html?ref=blog-find-sensitive-documents-on-your-pc">Install Clavis Encrypt</a>, create a vault with a strong password and keep the one-time <a href="help-recovery-key.html">recovery key</a> safe. For a trial, paste the key under <strong>Settings → License → Enter license key</strong> and press <strong>Activate</strong>.</li>
+          <li>Open <strong>Find Sensitive Files</strong> in the sidebar, or press <strong>Find sensitive files…</strong> on the Encrypt &amp; Decrypt page.</li>
+          <li>Under <strong>Where to look</strong>, keep the folders you want: Documents, Downloads, Desktop, Pictures and, if WhatsApp Desktop is installed, the files received in WhatsApp. <strong>Add a folder…</strong> adds any other folder, such as <code>D:\Scans</code> or an old backup.</li>
+          <li>Under <strong>What to read</strong>, leave <strong>Read text inside pictures and PDFs</strong> on to find scans and photos of documents (slower; Windows only). Photos in Pictures are checked by name only, unless you tick <strong>Also read every photo in Pictures</strong>.</li>
+          <li>Press <strong>Start search</strong>. Files appear as they're found, and you can switch to another page while it runs. <strong>Stop</strong> keeps what was found so far.</li>
+          <li>Check the list. <strong>Likely sensitive</strong> files are ticked; <strong>Possibly sensitive</strong> ones are not, so check those yourself. Each file says why it's listed, for example <em>Looks like a bank statement</em> or <em>File name says "passport"</em>. The <strong>⋯</strong> menu has <strong>Show in folder</strong>, <strong>Open</strong> and <strong>Never suggest this file</strong>.</li>
+          <li>Untick anything that isn't sensitive and press <strong>Encrypt selected</strong>. Clavis encrypts them with your vault password: the files end in <code>.enc</code>, and the originals are overwritten, then deleted. Files received in WhatsApp show as unavailable in WhatsApp on this PC afterwards; the copy on your phone isn't affected.</li>
+        </ol>
+        <figure class="help-shot"><img src="assets/img/help/find-sensitive.webp" width="1206" height="1141" alt="Clavis Encrypt Find Sensitive Files: likely and possibly sensitive files, each with the reason it's listed" loading="lazy">
+          <ol class="help-steps"><li>Likely sensitive: ticked for you</li><li>Why each file is listed</li><li>Possibly sensitive: not ticked, check these yourself</li><li>How many files are selected</li><li>Encrypt them with your vault password</li></ol>
+        </figure>
+        <div class="callout"><b>It runs only on your PC.</b> Clavis searches only when you press <strong>Start search</strong>, never in the background. Nothing is uploaded, and Clavis doesn't keep a list of what it found: the list disappears when you press <strong>Close</strong>, when the vault locks or when you quit Clavis. For <strong>Never suggest this file</strong>, it keeps only a fingerprint of the file's location, not its name.</div>
+        <p><strong>What it recognises.</strong> By file name: words such as <em>passport</em>, <em>ID card</em>, <em>driver's license</em>, <em>bank statement</em>, <em>payslip</em>, <em>tax return</em>, <em>W-2</em>, <em>P60</em>, <em>Social Security</em> and <em>National Insurance</em>, German and French names such as <em>Reisepass</em>, <em>Kontoauszug</em>, <em>passeport</em> and <em>relevé de compte</em>, and India's <em>Aadhaar</em> and <em>PAN</em>. By what's inside: the machine-readable lines of passports and ID cards from any country; a US Social Security number, a UK National Insurance number, a French social security number (NIR), a German tax ID (Steuer-ID), and India's Aadhaar and PAN; bank statements and payslips in English, French and German, including ones that show an IBAN; and tax forms such as the US W-2, 1099 and 1040, the UK P60 and P45, the German Lohnsteuerbescheinigung, the French avis d'impôt and India's Form 16. Other ID numbers, such as a Canadian SIN or an Australian tax file number, aren't read by content: those files are listed only if their name contains a word Clavis looks for (such as “ID card” or “tax return”). Driving licences are listed by file name only. Full details are in the <a href="help-find-sensitive-files.html">help article</a>.</p>
+
+        <h2>What to do with what you find</h2>
+        <ul>
+          <li><strong>Copies you still need</strong> (your passport, recent tax returns): keep them encrypted. Encrypting files yourself is free in Clavis Encrypt: on the <strong>Encrypt &amp; Decrypt</strong> page, choose a file (or several) and press <strong>Encrypt</strong> (<a href="help-encrypt-decrypt.html">how</a>). An encrypted file opens only with your password.</li>
+          <li><strong>Duplicates and copies you don't need</strong>: delete them. Clavis's free <a href="help-shred.html">Shred</a> overwrites each file once, then deletes it. That's best effort on SSDs, USB sticks and memory cards, and backups or cloud version history may still hold a copy (<a href="blog-shred-files-windows-11-what-actually-works.html">what deleting really does</a>).</li>
+          <li><strong>Copies off the PC</strong>: delete old attachments in your mailbox, media in chat apps on your phone, and copies in cloud drives, including their version history.</li>
+          <li><strong>The whole drive</strong>: turn on BitLocker or device encryption too, if your PC supports it. It protects everything on the drive if the PC is lost; Clavis protects the individual files you choose, wherever they go (<a href="blog-bitlocker-vs-device-encryption-windows-11-home.html">BitLocker vs device encryption</a>).</li>
+        </ul>
+
+        <h2>Before you sell, give away or repair a PC</h2>
+        <p>Every kind of document in the table above is worth dealing with first: the ones you need, encrypt or copy to an encrypted backup; the rest, delete.</p>
+        <ul>
+          <li><strong>Repair:</strong> encrypt what stays on the PC, sign out of your accounts, and give the technician a separate Windows account instead of your password. The full list: <a href="blog-protect-files-before-laptop-repair.html">protect your files before a laptop repair</a>.</li>
+          <li><strong>Selling or giving it away:</strong> back up what you need, then reset Windows. On Windows 11, open <strong>Settings → System → Recovery</strong> and select <strong>Reset PC</strong>; on Windows 10, <strong>Settings → Update &amp; Security → Recovery → Reset this PC → Get started</strong>. Choose <strong>Remove everything</strong> and turn on <strong>Clean data</strong>, which Microsoft recommends "if you're planning to donate, recycle, or sell your PC". Microsoft adds that this erasure "does not meet government and industry data erasure standards", and on SSDs no file-level method is certain, which is another reason to keep sensitive files encrypted from the start.</li>
+        </ul>
+
+        <h2>What each method can and can't do</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>Finds</th><th>Misses</th></tr></thead>
+            <tbody>
+              <tr><td>File Explorer, name search (free)</td><td>Files whose names say what they are, on any drive you search</td><td>Scans and photos with generic names; names in a spelling or language you didn't search for</td></tr>
+              <tr><td>File Explorer with indexing (free)</td><td>Words inside documents in indexed folders, for file types Windows has a filter for</td><td>Text in photos and scanned PDFs; folders that aren't indexed</td></tr>
+              <tr><td>Everything (voidtools)</td><td>File and folder names, instantly; text stored in files with <code>content:</code></td><td>Content searches can be very slow (content isn't indexed); photos of documents</td></tr>
+              <tr><td>Clavis Encrypt Find Sensitive Files (Pro)</td><td>File names, text in Word, Excel, .txt and .csv files and, on Windows, text in pictures and the first page of PDFs; lists likely ID, bank and tax documents with the reason, and encrypts the ones you tick</td><td>Blurry photos, documents in other languages, ID and tax documents it doesn't recognise yet, files with unusual names; PDF pages after the first; password-protected PDFs and OneDrive online-only files (checked by name only); text in pictures on Linux</td></tr>
+              <tr><td>Business DLP (such as Microsoft Purview)</td><td>Sensitive information across an organisation's email, cloud storage, managed devices and file shares, under policies set by IT</td><td>Personal PCs and accounts outside the organisation</td></tr>
+              <tr><td>Looking yourself</td><td>Anything you recognise</td><td>Takes time; easy to skip a folder</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>"No sensitive files found", from any tool, means nothing matched in the places it looked, not that there's nothing to protect.</p>
+
+        <h2>Questions</h2>
+        <div class="faq">
+          <details><summary>What app can find sensitive documents on my PC?</summary><p>File Explorer and Everything (voidtools) find files by name, and Windows indexing adds words inside documents, but none of them read the text in scans or photos. Clavis Encrypt's Find Sensitive Files (Pro, with a 7-day free trial) checks file names, Word, Excel, .txt and .csv files and, on Windows, the text in pictures and the first page of PDFs, then lists likely ID, bank and tax documents with the reason and encrypts the ones you tick. It runs only on your PC and uploads nothing. Organisations use data loss prevention (DLP) tools such as Microsoft Purview. No tool finds everything.</p></details>
+          <details><summary>How do I find files with personal information on my computer in Windows 11?</summary><p>Open File Explorer, go to your user folder or This PC, and search for words such as passport, "id card" OR license, statement OR payslip, and tax (OR in capitals). To search inside documents, let Windows index the folders: Settings, Privacy &amp; security, Searching Windows, then Enhanced under Find my files. Then check Downloads, Desktop, Pictures and the WhatsApp Desktop folder by hand, because scans and photos of documents have no searchable text.</p></details>
+          <details><summary>How do I search inside PDFs and pictures on Windows?</summary><p>For PDFs that contain real text, make sure the folder is indexed and that pdf is set to index properties and file contents under Indexing Options, Advanced, File Types; whether PDF text is searchable depends on the PDF filter on your PC. Pictures and scanned PDFs are images, so Windows search has no text to match. To search those by what they say, you need text recognition (OCR): Clavis Encrypt's Find Sensitive Files reads the text in pictures and the first page of PDFs on Windows to look for ID, bank and tax documents.</p></details>
+          <details><summary>How do I find scanned passports, ID cards or bank statements on my laptop?</summary><p>Search File Explorer for passport, "id card" and statement, then look through Downloads, Desktop, Pictures and your chat app's download folder for images and PDFs with generic names such as IMG_2041.jpg or scan0001.pdf, because name and content searches can't read scans. An app that reads text in pictures, such as Clavis Encrypt's Find Sensitive Files, helps by recognising the machine-readable lines of passports and ID cards from any country and bank statements in English, French or German. It can miss blurry photos, so check your usual folders too.</p></details>
+          <details><summary>What personal documents should I delete or encrypt before selling or repairing my laptop?</summary><p>ID documents (passport, ID card, driving licence, residence permit), tax returns and forms, bank and card statements, cheques, payslips, medical letters, signed contracts, and copies of other people's documents. Encrypt the ones you need and delete the rest. Before a repair, encrypt them and give the technician a separate account; before selling, back up what you need and reset Windows with Remove everything and Clean data turned on.</p></details>
+          <details><summary>Does Find Sensitive Files upload my files, and is it free?</summary><p>No upload: it runs only on your PC, only when you press Start search, and Clavis keeps no list of what it found. It's part of Clavis Pro, a one-time purchase of $24 (tax included), with a 7-day free trial. Encrypting and decrypting files yourself stays free in Clavis Encrypt, with the same encryption.</p></details>
+        </div>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://support.microsoft.com/en-us/windows/find-your-files-in-windows-5c7c8cfe-c289-fae4-f5f8-6b3fdba418d2" rel="noopener">Microsoft Support: Find your files in Windows (This PC vs Home; semantic indexing on Copilot+ PCs)</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/windows/win32/lwef/-search-2x-wds-aqsreference" rel="noopener">Microsoft Learn: Advanced Query Syntax (kind:, ext:, folder:, OR)</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/windows/win32/search/-search-3x-advancedquerysyntax" rel="noopener">Microsoft Learn: Using Advanced Query Syntax (AND, OR and NOT in uppercase; keywords in the display language)</a></li>
+          <li><a href="https://support.microsoft.com/en-us/windows/search-indexing-in-windows-da061c83-af6b-095c-0f7a-4dfecda4d15a" rel="noopener">Microsoft Support: Search indexing in Windows (Classic and Enhanced; file contents; File Types; first indexing time)</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/windows-search-performance-issues" rel="noopener">Microsoft Learn: Troubleshoot Windows Search performance (Windows 10 and 11 settings paths, Modify, File Types)</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/windows/win32/search/-search-ifilter-about" rel="noopener">Microsoft Learn: Understanding filter handlers in Windows Search (filters extract the text that is indexed)</a></li>
+          <li><a href="https://www.voidtools.com/support/everything/searching/" rel="noopener">voidtools: Everything, Searching (name search; content: and its speed)</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp" rel="noopener">Microsoft Learn: Learn about data loss prevention (Microsoft Purview)</a></li>
+          <li><a href="https://support.microsoft.com/en-us/windows/reset-your-pc-0ef73740-b927-549b-b7c9-e6f2b48d275e" rel="noopener">Microsoft Support: Reset your PC (Remove everything, Clean data)</a></li>
+          <li><a href="https://www.maketecheasier.com/whatsapp-desktop-files-location/" rel="noopener">Make Tech Easier: where WhatsApp Desktop saves files on Windows</a></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" rel="noopener">EUR-Lex: General Data Protection Regulation (EU) 2016/679, Articles 4(1) and 32(1)(a)</a></li>
+          <li><a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&amp;sectionNum=1798.140" rel="noopener">California Civil Code §1798.140(ae): sensitive personal information (CCPA)</a></li>
+          <li><a href="https://clavisenc.com/help-find-sensitive-files.html" rel="noopener">Clavis Encrypt: Find sensitive files on your PC (help)</a></li>
+        </ul>
+        <p class="muted-note"><em>Checked against Microsoft's and voidtools' documentation on December 3, 2026. Windows changes between versions, so the settings on your own PC are the final word. Where laws are mentioned, this is not legal advice: laws differ by country and change over time.</em></p>
+
+        <p class="related">Related: <a href="blog-find-aadhaar-pan-scans-on-your-pc.html">where ID, bank and tax scans hide on a Windows PC</a>, <a href="blog-protect-files-before-laptop-repair.html">protecting your files before a laptop repair</a>, <a href="blog-keep-files-private-shared-family-pc.html">keeping files private on a shared family PC</a> and <a href="blog-encrypt-files-windows-11-home.html">how to encrypt files on Windows 11 Home</a>.</p>
+
+        <div class="post-cta">
+          <a class="btn btn-primary" href="trial.html?ref=blog-find-sensitive-documents-on-your-pc&amp;plan=pro">Try Clavis Pro free for 7 days</a>
+          <a class="btn btn-ghost" href="pricing.html?ref=blog-find-sensitive-documents-on-your-pc#pro">Get Clavis Pro — $24 once</a>
+          <p class="cta-note">One-time payment, tax included, no subscription. Encrypting files yourself stays free, with the same encryption.</p>
+        </div>
+      </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fcols">
+        <div><a class="wordmark" href="./"><svg viewBox="66 124 392 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 -6)"><path d="M237.9 188.1A96 96 0 1 0 237.9 323.9" stroke-width="40"/><path d="M170 256H404" stroke-width="36"/><path d="M404 256V316" stroke-width="36"/><path d="M342 256V300" stroke-width="32"/></g></svg>Clavis Encrypt</a><p class="tagline">File encryption that stays on your PC. For Windows and Linux.</p></div>
+        <div><p class="fh">Product</p><a href="./">Home</a><a href="download.html">Download</a><a href="pricing.html">Pricing</a><a href="teams.html">For teams</a><a href="encrypt.html">Encrypt online</a><a href="open.html">Open a file</a></div>
+        <div><p class="fh">Help</p><a href="help.html">Help centre</a><a href="help-install.html">Installing</a><a href="help-recovery-key.html">Recovery key</a><a href="help-open-files.html">Opening encrypted files</a><a href="blog.html">Guides</a></div>
+        <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
+        <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
+      </div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
+    </div>
+    <p class="bigmark" aria-hidden="true">Clavis</p>
+  </footer>
+
+  <script src="assets/js/site.js?v=0416e5c301" defer></script>
+</body>
+</html>
