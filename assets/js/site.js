@@ -352,6 +352,114 @@
     addEventListener("scroll", upd, { passive: true }); upd();
   }
 
+  /* ── Guides: side rails on wide screens (site.css "guide side rails") ──
+     Left: "On this page" from the guide's h2s (Sources left out). Right: a small Clavis card in place of
+     an ad, its text matched to the guide's topic (RAIL_TOPIC; a guide not listed gets the default).
+     CSS shows both from 1240px only, so phones and narrow windows see the page as before. */
+  const guide = (location.pathname.match(/\/(blog-[a-z0-9-]+?)(?:\.html)?$/) || [])[1];
+  const sheet = $(".doc .sheet");
+  const article = sheet && $(":scope > .wrap.post", sheet);
+  if (guide && article) {
+    const RAIL_TOPIC = {
+      usb: ["bitlocker-osv-fdv-rdv-drives", "encrypt-usb-drive-windows-11-home", "carry-encrypted-files-on-usb-stick"],
+      bitlocker: ["bitlocker-vs-device-encryption-windows-11-home", "check-if-drive-is-encrypted-windows-11",
+        "device-encryption-not-available-windows-11", "find-bitlocker-recovery-key-windows-11",
+        "turn-off-device-encryption-windows-11", "encrypt-contents-to-secure-data-greyed-out", "is-windows-backup-encrypted"],
+      cli: ["7zip-command-line-password", "encrypt-file-powershell", "encrypt-files-command-line-windows",
+        "gpg-encrypt-file-windows", "openssl-encrypt-file-windows", "password-protect-zip-file-windows-11"],
+      hide: ["hide-folder-windows-11", "lock-folder-password-without-software", "encrypt-folder-on-windows", "keep-files-private-shared-family-pc"],
+      photos: ["encrypt-photos-windows", "keep-private-photos-private-laptop"],
+      repair: ["protect-files-before-laptop-repair"],
+      find: ["find-sensitive-documents-on-your-pc", "find-aadhaar-pan-scans-on-your-pc", "keep-aadhaar-pan-scans-safe-laptop"],
+      share: ["encrypt-files-before-emailing", "share-encrypted-files-without-password"],
+      cloud: ["encrypt-before-onedrive-google-drive-dropbox", "share-encrypted-folder-team-onedrive-google-drive-dropbox", "local-vs-cloud-encryption"],
+      office: ["password-protect-pdf-windows", "batch-password-protect-pdf-files", "password-protect-word-excel-file"],
+      shred: ["shred-files-windows-11-what-actually-works"],
+      linux: ["file-encryption-linux"],
+      team: ["chartered-accountants-protect-client-data", "clinics-protect-patient-records-dpdp",
+        "government-employees-protect-official-documents", "lawyers-protect-case-files-evidence", "small-business-protect-employee-salary-data"]
+    };
+    const FREE_PRO = "Free encrypts files. Pro (USD 24, one-time) adds whole folders.";
+    const CARD = {
+      default: { h: "Lock your files with a password, right on your PC", p: "Works on Windows 10 and 11, including Home. No account, and nothing is uploaded." },
+      usb: { h: "Lock files on a USB stick, even on Windows 11 Home", p: "Home can't use BitLocker To Go. Clavis locks the files you choose with a password, on any drive. No account, nothing uploaded." },
+      bitlocker: { h: "Encryption that doesn't need BitLocker", p: "Clavis locks the files you choose with a password on any Windows 10 or 11 PC, Home included, with a recovery key you keep." },
+      cli: { h: "Rather not type commands?", p: "Clavis encrypts files with a password in a simple window: AES-256-GCM with Argon2id. Premium adds a command-line tool for scripts.",
+        fine: "The command-line tool comes with the installer version, not the Microsoft Store app.", dl: "#dl-btn" },
+      hide: { h: "Hiding a folder isn't locking it", p: "Anyone who turns on Show hidden items can open a hidden folder. Clavis puts a real password on the files you choose." },
+      photos: { h: "Lock your private photos with a password", p: "Clavis encrypts photos and videos on your PC, so people who borrow it or see your shared screen can't open them." },
+      repair: { h: "Lock private files before the repair", p: "Encrypted files stay locked even if the repair shop has your Windows password. Only your Clavis password opens them." },
+      find: { h: "Find and lock ID, bank and tax files", p: "Find sensitive files (Pro) helps you find them on this PC, then encrypts the ones you tick. Nothing leaves your computer.",
+        fine: "Try every Pro feature free for 7 days." },
+      share: { h: "Send files only the right person can open", p: "Send with a password that opens in any browser (free), or share with a Clavis ID so no password is needed at all (Premium)." },
+      cloud: { h: "Encrypt before it reaches the cloud", p: "Clavis encrypts on your PC first, so OneDrive, Google Drive and Dropbox only store locked copies. Premium encrypts straight into those folders.",
+        fine: "Free encrypts files. Premium (USD 34, one-time) adds cloud and team folders." },
+      office: { h: "One password tool for every file type", p: "PDFs, Word and Excel files, photos, ZIPs: Clavis encrypts any file with a password, right on your PC." },
+      shred: { h: "Shred files you no longer need", p: "Clavis Free includes Shred for files and folders: best effort on SSDs, USB sticks and memory cards, as this guide explains." },
+      linux: { h: "Clavis runs on Linux too", p: "Encrypt files on Ubuntu and Debian with the same app and file format as on Windows.", fine: "Free download for Ubuntu and Debian (.deb)." },
+      team: { h: "Keep work files locked on every office PC", p: "Clavis encrypts the files you choose on each PC. One-time licences, no subscription.",
+        fine: "Team prices: 15% off from 3 licences, 25% off from 10.", link: ["See team prices", "teams.html", "rail-teams"] }
+    };
+    const topic = Object.keys(RAIL_TOPIC).find(t => RAIL_TOPIC[t].includes(guide.slice(5))) || "default";
+    const card = CARD[topic];
+    const ref = "?ref=rail-" + guide;
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+    // Left: the contents, when there are at least three sections to jump between
+    const heads = $$(":scope > h2", article).filter(h => !(h.nextElementSibling && h.nextElementSibling.matches(".sources")));
+    const links = [];
+    if (heads.length >= 3) {
+      const nav = el("nav", "rail rail-l"); nav.setAttribute("aria-label", "On this page");
+      const inner = el("div", "rail-in"), list = el("ol", "rail-toc");
+      inner.append(el("p", "rail-toc-h", "On this page"), list); nav.append(inner);
+      heads.forEach(h => {
+        if (!h.id) {
+          const base = h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "section";
+          let id = base, n = 2;
+          while (document.getElementById(id)) id = base + "-" + n++;
+          h.id = id;
+        }
+        const a = el("a", "", h.textContent.trim()); a.href = "#" + h.id;
+        const li = el("li"); li.append(a); list.append(li); links.push(a);
+      });
+      sheet.insertBefore(nav, article);
+    }
+
+    // Right: the Clavis card
+    const aside = el("aside", "rail rail-r"); aside.setAttribute("aria-label", "Clavis Encrypt");
+    const box = el("div", "rcard");
+    const brand = el("p", "rcard-brand");
+    brand.innerHTML = '<svg viewBox="66 124 392 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 -6)"><path d="M237.9 188.1A96 96 0 1 0 237.9 323.9" stroke-width="40"/><path d="M170 256H404" stroke-width="36"/><path d="M404 256V316" stroke-width="36"/><path d="M342 256V300" stroke-width="32"/></g></svg>';
+    brand.append("Clavis Encrypt");
+    const btn = el("a", "btn btn-primary rcard-btn");
+    btn.href = "download.html" + ref + (card.dl || ""); btn.dataset.goatcounterClick = "rail-download";
+    btn.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>';
+    btn.append("Download free");
+    const [ltext, lhref, lev] = card.link || ["Try Pro free for 7 days", "trial.html", "rail-trial"];
+    const more = el("a", "rcard-link", ltext); more.href = lhref + ref; more.dataset.goatcounterClick = lev;
+    box.append(brand, el("p", "rcard-h", card.h), el("p", "rcard-p", card.p), btn, more, el("p", "rcard-fine", card.fine || FREE_PRO));
+    const cardIn = el("div", "rail-in"); cardIn.append(box); aside.append(cardIn);
+    sheet.append(aside);
+    sheet.classList.add("has-rails");
+
+    // the section being read: the last heading that has passed the top third of the screen
+    if (links.length) {
+      let queued = false;
+      const mark = () => {
+        queued = false;
+        const line = innerHeight * 0.33;
+        let cur = -1;
+        heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) cur = i; });
+        links.forEach((a, i) => { if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      };
+      addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+      mark();
+    }
+    // the card steps aside while the guide's own call to action is on screen
+    const cta = $(".post-cta", article);
+    if (cta && "IntersectionObserver" in window) new IntersectionObserver(es => aside.classList.toggle("is-quiet", es[es.length - 1].isIntersecting)).observe(cta);
+  }
+
   /* ── Copy buttons: data-copy="#id" copies that element's text ─────── */
   $$("[data-copy]").forEach(b => b.addEventListener("click", () => {
     const el = $(b.dataset.copy); if (!el) return;
