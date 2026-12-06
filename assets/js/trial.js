@@ -1,4 +1,4 @@
-/* Free 7-day trial keys (trial.html). Sends This PC's code and the plan to our trial service, which
+/* Free 7-day trial keys (trial.html). Sends the visitor's PC code and the plan to our trial service, which
    answers with a key for that PC, or says the PC has already had its trial. Only if the visitor ticks
    the tips box does it also send their email address (3 trial emails; privacy.html#trial-emails). */
 (function () {
@@ -75,18 +75,18 @@
     const value = code.value.trim();
     const chars = value.replace(/[^0-9A-Za-z]/g, "").toUpperCase();
     if (!chars) {
-      say("Paste This PC's code first: in Clavis, go to Settings → License and press Copy next to This PC's code.");
+      say("Paste your PC's code first: in Clavis, go to Settings → License and press Copy next to This PC's code.");
       code.focus();
       return;
     }
     // the example on this page isn't anyone's PC: a key made for it would never activate
     if (chars === "K7Q2M9XD") {
-      say("K7Q2-M9XD is only an example. Your own code is in Clavis, under Settings → License → This PC's code.");
+      say("K7Q2-M9XD is only an example. Your own code is in Clavis, under Settings → License. If it really is your PC's code, email hello@clavisenc.com and we'll send you a key.");
       code.focus();
       return;
     }
     if (chars.length !== 8) {
-      say("This PC's code is 8 characters, for example K7Q2-M9XD. Copy it from Clavis → Settings → License.");
+      say("Your PC's code is 8 characters, for example K7Q2-M9XD. Copy it from Clavis → Settings → License.");
       code.focus();
       return;
     }
