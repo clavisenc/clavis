@@ -1054,7 +1054,8 @@ main.pg-404 { min-height: 100vh; min-height: 100svh; display: grid; place-items:
 .trial-form > label { font-weight: 600; color: var(--ink); }
 .trial-form input[type=text] { width: 100%; max-width: 320px; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--edge); background: #fff;
   font: 500 22px/1 var(--mono); letter-spacing: .08em; color: var(--ink); text-transform: uppercase; }
-.trial-form input[type=text]::placeholder { color: rgba(var(--ink-rgb), .28); }
+/* the placeholder reads as a hint, not a filled-in code: normal case, the text font (a visitor once took the example for their code) */
+.trial-form input[type=text]::placeholder { color: rgba(var(--ink-rgb), .42); font: 400 18px/1 var(--sans); letter-spacing: 0; text-transform: none; }
 .trial-form input[type=text]:focus-visible { outline: 2px solid var(--dusk); outline-offset: 2px; border-color: transparent; }
 .trial-form fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 6px; padding: 0; border: 0; min-width: 0; }
 .trial-form legend { margin-bottom: 10px; padding: 0; font-weight: 600; color: var(--ink); }

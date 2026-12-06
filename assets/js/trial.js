@@ -73,8 +73,20 @@
     say("");
     const plan = (form.querySelector("input[name=plan]:checked") || {}).value;
     const value = code.value.trim();
-    if (value.replace(/[^0-9A-Za-z]/g, "").length !== 8) {
-      say("Paste This PC's code from Clavis → Settings → License. It's 8 characters, like K7Q2-M9XD.");
+    const chars = value.replace(/[^0-9A-Za-z]/g, "").toUpperCase();
+    if (!chars) {
+      say("Paste This PC's code first: in Clavis, go to Settings → License and press Copy next to This PC's code.");
+      code.focus();
+      return;
+    }
+    // the example on this page isn't anyone's PC: a key made for it would never activate
+    if (chars === "K7Q2M9XD") {
+      say("K7Q2-M9XD is only an example. Your own code is in Clavis, under Settings → License → This PC's code.");
+      code.focus();
+      return;
+    }
+    if (chars.length !== 8) {
+      say("This PC's code is 8 characters, for example K7Q2-M9XD. Copy it from Clavis → Settings → License.");
       code.focus();
       return;
     }
