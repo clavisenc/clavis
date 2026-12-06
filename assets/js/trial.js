@@ -43,6 +43,33 @@
   };
   code.addEventListener("input", () => say(""));
 
+  // Paste: reads the code the visitor copied in Clavis (Settings → License → Copy). Shown only where the browser can
+  // read the clipboard; the browser may ask once. Taken: a code with its dash anywhere in the text (Clavis copies it
+  // that way), or the text is exactly 8 characters of the code alphabet (no I, L, O, U) with a digit among them, so a
+  // word like "Password" is never taken for a code. Nothing is sent until the button below.
+  const paste = $("trial-paste");
+  if (paste && navigator.clipboard && typeof navigator.clipboard.readText === "function") {
+    paste.hidden = false;
+    paste.addEventListener("click", async () => {
+      say("");
+      let text;
+      try { text = String(await navigator.clipboard.readText()).trim(); }
+      catch (e) {
+        say("Your browser didn't allow pasting. Click in the box and press Ctrl+V (on a Mac, Cmd+V).");
+        code.focus();
+        return;
+      }
+      const bare = /^(?=[^0-9]*[0-9])([0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{4})([0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{4})$/;
+      const m = bare.exec(text) || /(?:^|[^0-9A-Za-z])([0-9A-Za-z]{4})-([0-9A-Za-z]{4})(?![0-9A-Za-z])/.exec(text);
+      if (!m) {
+        say("There's no PC code on your clipboard. In Clavis, go to Settings → License and press Copy next to This PC's code, then press Paste again.");
+        return;
+      }
+      code.value = (m[1] + "-" + m[2]).toUpperCase();
+      code.focus();
+    });
+  }
+
   // Optional trial emails. The box ships hidden until they go live; #tips-preview shows it for a test.
   // Unticked (or hidden), the request is exactly {code, plan}, whatever is typed in the field.
   const tips = form.querySelector("[data-trial-tips]"), tick = $("trial-tips"), more = $("trial-tips-more"), email = $("trial-email");

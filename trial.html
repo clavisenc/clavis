@@ -22,7 +22,7 @@
     try { if (Date.now() <= new Date("2026-11-30T23:59:59").getTime() && sessionStorage.getItem("offer-closed") !== "1") d.classList.add("has-offer"); } catch (e) {} })(document.documentElement);</script>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-roman-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-normal-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=78926fc19f">
+  <link rel="stylesheet" href="assets/css/site.css?v=ece6e92b99">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens when the 7 days end?","acceptedAnswer":{"@type":"Answer","text":"Clavis goes back to Free. Your encrypted files and vaults stay exactly as they are, and Free still encrypts and decrypts your files with the same encryption. To keep the Pro or Premium features, buy a licence: it's a one-time purchase with no subscription."}},{"@type":"Question","name":"Can I try both Pro and Premium?","acceptedAnswer":{"@type":"Answer","text":"Each PC gets one free trial. Premium includes everything in Pro, so choose Premium to try it all."}},{"@type":"Question","name":"Do I need an account or an email address?","acceptedAnswer":{"@type":"Answer","text":"No. You only paste your PC's code. It's a short code made from your PC's Windows or Linux ID: it says nothing about you or your files, and the key works only on that PC."}},{"@type":"Question","name":"Where do I find my PC's code?","acceptedAnswer":{"@type":"Answer","text":"Open Clavis Encrypt and go to Settings → License: it's shown as This PC's code. The code is 8 characters, for example K7Q2-M9XD (yours is different). It isn't a licence key, so Clavis won't accept it as one: paste it on this page and you get your key. If you don't see it, update Clavis (Settings → Updates → Check now)."}},{"@type":"Question","name":"I'm trying it for my team. Can several PCs have a trial?","acceptedAnswer":{"@type":"Answer","text":"Yes, each PC can get its own 7-day trial key here. For team prices and invoices, see Clavis for teams."}}]}</script>
 </head>
 <body>
@@ -65,7 +65,10 @@
 
           <form id="trial-form" class="trial-form" novalidate>
             <label for="trial-code">Your PC's code</label>
-            <input id="trial-code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="Example: K7Q2-M9XD" required>
+            <div class="trial-code-row">
+              <input id="trial-code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="Example: K7Q2-M9XD" required>
+              <button id="trial-paste" class="btn btn-ghost trial-paste" type="button" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="10" height="13" rx="2"/><path d="M8 4V3h4v1M8 9h4M8 12h4"/></svg>Paste</button>
+            </div>
             <fieldset>
               <legend>Plan to try</legend>
               <label class="plan-opt"><input type="radio" name="plan" value="pro"><span><b>Pro</b><small>Whole folders, find sensitive files, watch folders, Clavis on a USB stick</small></span></label>
@@ -134,6 +137,6 @@
   </footer>
 
   <script src="assets/js/site.js?v=b144dfe99a" defer></script>
-  <script src="assets/js/trial.js?v=a914409113" defer></script>
+  <script src="assets/js/trial.js?v=29739c0ed8" defer></script>
 </body>
 </html>

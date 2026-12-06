@@ -1057,6 +1057,11 @@ main.pg-404 { min-height: 100vh; min-height: 100svh; display: grid; place-items:
 /* the placeholder reads as a hint, not a filled-in code: normal case, the text font (a visitor once took the example for their code) */
 .trial-form input[type=text]::placeholder { color: rgba(var(--ink-rgb), .42); font: 400 18px/1 var(--sans); letter-spacing: 0; text-transform: none; }
 .trial-form input[type=text]:focus-visible { outline: 2px solid var(--dusk); outline-offset: 2px; border-color: transparent; }
+/* the code field and its Paste button (shown only where the browser can read the clipboard) */
+.trial-code-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.trial-code-row input[type=text] { flex: 1 1 220px; }
+.trial-form .trial-paste { height: 56px; padding: 0 22px; font-size: 16px; }
+.trial-form .trial-paste svg { width: 18px; height: 18px; }
 .trial-form fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 6px; padding: 0; border: 0; min-width: 0; }
 .trial-form legend { margin-bottom: 10px; padding: 0; font-weight: 600; color: var(--ink); }
 .plan-opt { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 16px 16px 15px; border-radius: 16px; background: var(--paper);
