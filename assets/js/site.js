@@ -376,6 +376,7 @@
       office: ["password-protect-pdf-windows", "batch-password-protect-pdf-files", "password-protect-word-excel-file"],
       shred: ["shred-files-windows-11-what-actually-works"],
       linux: ["file-encryption-linux"],
+      quantum: ["nsa-post-quantum-warning-encrypted-files", "post-quantum-recovery-key"],
       team: ["chartered-accountants-protect-client-data", "clinics-protect-patient-records-dpdp",
         "government-employees-protect-official-documents", "lawyers-protect-case-files-evidence", "small-business-protect-employee-salary-data"]
     };
@@ -397,6 +398,8 @@
       office: { h: "One password tool for every file type", p: "PDFs, Word and Excel files, photos, ZIPs: Clavis encrypts any file with a password, right on your PC." },
       shred: { h: "Shred files you no longer need", p: "Clavis Free includes Shred for files and folders: best effort on SSDs, USB sticks and memory cards, as this guide explains." },
       linux: { h: "Clavis runs on Linux too", p: "Encrypt files on Ubuntu and Debian with the same app and file format as on Windows.", fine: "Free download for Ubuntu and Debian (.deb)." },
+      quantum: { h: "AES-256 for your files, ML-KEM for sharing", p: "Clavis encrypts files on your PC with AES-256-GCM and your password. Shared files and new recovery keys add ML-KEM-768 to X25519. No account, nothing uploaded.",
+        fine: "Encrypting files, the recovery key and opening shared files are free." },
       team: { h: "Keep work files locked on every office PC", p: "Clavis encrypts the files you choose on each PC. One-time licences, no subscription.",
         fine: "Team prices: 15% off from 3 licences, 25% off from 10.", link: ["See team prices", "teams.html", "rail-teams"] }
     };

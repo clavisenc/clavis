@@ -70,6 +70,50 @@
     });
   }
 
+  // Fill in from Clavis: opens clavis://trial (with the plan chosen here), and Clavis 3.18.3+ opens this page again
+  // in a new tab with #code=<This PC's code>. Shown only on Windows and Linux computers, where Clavis runs; never on
+  // phones, tablets or Macs. Whether Clavis answered can't be known (a browser without the handler says nothing),
+  // so the note says what to expect and what to do if nothing happens.
+  const fromApp = $("trial-from-app"), appNote = $("trial-app-note");
+  const NOTE = appNote ? appNote.textContent : "";
+  const onClavisComputer = () => {
+    const uad = navigator.userAgentData, ua = navigator.userAgent || "";
+    if (/Android|iPhone|iPad|iPod|Mobile|Tablet|Silk|Kindle|CrOS|Macintosh|Mac OS X|Windows Phone/i.test(ua)) return false;
+    if (uad && uad.platform) return !uad.mobile && (uad.platform === "Windows" || uad.platform === "Linux");
+    return /Windows NT|X11|Linux/.test(ua);
+  };
+  // Same-tab navigation to clavis:// leaves the page as it is in Chromium browsers, with or without Clavis. Firefox
+  // shows an error page instead when nothing handles the link, so there it goes through a hidden frame.
+  const openClavis = link => {
+    if (/\bFirefox\//.test(navigator.userAgent || "")) {
+      const frame = document.createElement("iframe");
+      frame.hidden = true;
+      frame.setAttribute("aria-hidden", "true");
+      frame.src = link;
+      document.body.appendChild(frame);
+      setTimeout(() => frame.remove(), 5000);
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = link;
+    a.hidden = true;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+  if (fromApp && appNote && onClavisComputer()) {
+    fromApp.hidden = false;
+    fromApp.addEventListener("click", () => {
+      say("");
+      const plan = (form.querySelector("input[name=plan]:checked") || {}).value;
+      const link = "clavis://trial" + (plan === "pro" || plan === "premium" ? "?plan=" + plan : "");
+      count("trial-fill-from-app", "Trial: fill in from Clavis");
+      appNote.textContent = NOTE;
+      appNote.hidden = false;
+      openClavis(link);
+    });
+  }
+
   // Optional trial emails. The box ships hidden until they go live; #tips-preview shows it for a test.
   // Unticked (or hidden), the request is exactly {code, plan}, whatever is typed in the field.
   const tips = form.querySelector("[data-trial-tips]"), tick = $("trial-tips"), more = $("trial-tips-more"), email = $("trial-email");

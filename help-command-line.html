@@ -22,7 +22,7 @@
     try { if (Date.now() <= new Date("2026-11-30T23:59:59").getTime() && sessionStorage.getItem("offer-closed") !== "1") d.classList.add("has-offer"); } catch (e) {} })(document.documentElement);</script>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-roman-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-normal-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=ece6e92b99">
+  <link rel="stylesheet" href="assets/css/site.css?v=36ba0f6975">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://clavisenc.com/help-command-line.html#article","headline":"Encrypt from the command line (clavis-cli)","description":"Use clavis-cli to encrypt, decrypt, verify and list files from PowerShell, cmd or a Linux shell — for scripts and scheduled backups.","datePublished":"2026-10-01","dateModified":"2026-11-29","inLanguage":"en","author":{"@type":"Organization","@id":"https://clavisenc.com/#author","name":"Clavis Encryption","url":"https://clavisenc.com/about.html"},"publisher":{"@id":"https://clavisenc.com/#author"},"mainEntityOfPage":"https://clavisenc.com/help-command-line.html","image":"https://clavisenc.com/assets/img/og.png","isPartOf":{"@id":"https://clavisenc.com/#website"},"about":{"@id":"https://clavisenc.com/#software"},"proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clavisenc.com/"},{"@type":"ListItem","position":2,"name":"Help","item":"https://clavisenc.com/help.html"},{"@type":"ListItem","position":3,"name":"Encrypt from the command line (clavis-cli)","item":"https://clavisenc.com/help-command-line.html"}]}]}</script>
 </head>
 <body>
@@ -56,19 +56,19 @@ The Windows installer adds it to your PATH, so it works in any new PowerShell or
 <code>/opt/clavis/bin/clavis-cli</code>.</p>
 <figure class="term" aria-label="clavis-cli in PowerShell"><div class="term-bar"><i></i><i></i><i></i><span>Windows PowerShell</span></div><pre><span class="t-prompt">PS C:\Users\Alex&gt;</span> <span class="t-cmd">clavis-cli encrypt Reports</span>
 <span class="t-dim">Password:</span>
-encrypted  Reports\Board minutes.docx  -&gt;  17e78c42-c597-4d6d-aea8-c2bdf31cda4f.enc
-encrypted  Reports\Q3 sales.xlsx  -&gt;  79ce6ba9-89a8-465d-bbea-2afce5bac6bd.enc
+encrypted  Reports\Board minutes.docx  -&gt;  fde8ff28-af97-4529-9c97-3b3e209f8c96.enc
+encrypted  Reports\Q3 sales.xlsx  -&gt;  45c0a37b-c22d-40de-b083-c48ff3540e6f.enc
 2 files.
 
 <span class="t-prompt">PS C:\Users\Alex&gt;</span> <span class="t-cmd">clavis-cli list Reports</span>
 <span class="t-dim">Password:</span>
-Board minutes.docx	17e78c42-c597-4d6d-aea8-c2bdf31cda4f.enc
-Q3 sales.xlsx	79ce6ba9-89a8-465d-bbea-2afce5bac6bd.enc
+Q3 sales.xlsx	45c0a37b-c22d-40de-b083-c48ff3540e6f.enc
+Board minutes.docx	fde8ff28-af97-4529-9c97-3b3e209f8c96.enc
 
 <span class="t-prompt">PS C:\Users\Alex&gt;</span> <span class="t-cmd">clavis-cli verify Reports</span>
 <span class="t-dim">Password:</span>
-ok         Reports\17e78c42-c597-4d6d-aea8-c2bdf31cda4f.enc  (Board minutes.docx, 8.8 KB)
-ok         Reports\79ce6ba9-89a8-465d-bbea-2afce5bac6bd.enc  (Q3 sales.xlsx, 7.3 KB)
+ok         Reports\45c0a37b-c22d-40de-b083-c48ff3540e6f.enc  (Q3 sales.xlsx, 7.3 KB)
+ok         Reports\fde8ff28-af97-4529-9c97-3b3e209f8c96.enc  (Board minutes.docx, 8.8 KB)
 2 files.</pre></figure>
 <h2>Commands</h2>
 <div class="table-wrap"><table>
@@ -106,11 +106,11 @@ It never accepts a password as an argument: arguments are visible to other progr
         <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
         <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
-      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.3</span></span></div>
     </div>
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=b144dfe99a" defer></script>
+  <script src="assets/js/site.js?v=41a23dc904" defer></script>
 </body>
 </html>

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your recovery key: save it, use it, replace it — Clavis Help</title>
-  <meta name="description" content="Clavis gives every vault a one-time, post-quantum recovery key. How to store it, unlock with it if you forget your password, and replace it.">
+  <meta name="description" content="Clavis gives every vault a one-time, post-quantum recovery key. How to store it, unlock with it if you forget your password, replace it, and upgrade an older one.">
   <meta name="theme-color" content="#F6F1E9">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Your recovery key: save it, use it, replace it — Clavis Help">
-  <meta property="og:description" content="Clavis gives every vault a one-time, post-quantum recovery key. How to store it, unlock with it if you forget your password, and replace it.">
+  <meta property="og:description" content="Clavis gives every vault a one-time, post-quantum recovery key. How to store it, unlock with it if you forget your password, replace it, and upgrade an older one.">
   <meta property="og:image" content="https://clavisenc.com/assets/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://clavisenc.com/help-recovery-key.html">
@@ -22,8 +22,8 @@
     try { if (Date.now() <= new Date("2026-11-30T23:59:59").getTime() && sessionStorage.getItem("offer-closed") !== "1") d.classList.add("has-offer"); } catch (e) {} })(document.documentElement);</script>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-roman-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-normal-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=ece6e92b99">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://clavisenc.com/help-recovery-key.html#article","headline":"Your recovery key: save it, use it, replace it","description":"Clavis gives every vault a one-time, post-quantum recovery key. How to store it, unlock with it if you forget your password, and replace it.","datePublished":"2026-10-01","dateModified":"2026-12-05","inLanguage":"en","author":{"@type":"Organization","@id":"https://clavisenc.com/#author","name":"Clavis Encryption","url":"https://clavisenc.com/about.html"},"publisher":{"@id":"https://clavisenc.com/#author"},"mainEntityOfPage":"https://clavisenc.com/help-recovery-key.html","image":["https://clavisenc.com/assets/img/help/recovery-key.webp","https://clavisenc.com/assets/img/help/unlock.webp","https://clavisenc.com/assets/img/help/settings-recovery.webp"],"isPartOf":{"@id":"https://clavisenc.com/#website"},"about":{"@id":"https://clavisenc.com/#software"},"proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clavisenc.com/"},{"@type":"ListItem","position":2,"name":"Help","item":"https://clavisenc.com/help.html"},{"@type":"ListItem","position":3,"name":"Your recovery key: save it, use it, replace it","item":"https://clavisenc.com/help-recovery-key.html"}]}]}</script>
+  <link rel="stylesheet" href="assets/css/site.css?v=36ba0f6975">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://clavisenc.com/help-recovery-key.html#article","headline":"Your recovery key: save it, use it, replace it","description":"Clavis gives every vault a one-time, post-quantum recovery key. How to store it, unlock with it if you forget your password, replace it, and upgrade an older one.","datePublished":"2026-10-01","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","@id":"https://clavisenc.com/#author","name":"Clavis Encryption","url":"https://clavisenc.com/about.html"},"publisher":{"@id":"https://clavisenc.com/#author"},"mainEntityOfPage":"https://clavisenc.com/help-recovery-key.html","image":["https://clavisenc.com/assets/img/help/recovery-key.webp","https://clavisenc.com/assets/img/help/unlock.webp","https://clavisenc.com/assets/img/help/settings-recovery.webp","https://clavisenc.com/assets/img/help/settings-recovery-classic.webp","https://clavisenc.com/assets/img/help/recovery-upgrade.webp"],"isPartOf":{"@id":"https://clavisenc.com/#website"},"about":{"@id":"https://clavisenc.com/#software"},"proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clavisenc.com/"},{"@type":"ListItem","position":2,"name":"Help","item":"https://clavisenc.com/help.html"},{"@type":"ListItem","position":3,"name":"Your recovery key: save it, use it, replace it","item":"https://clavisenc.com/help-recovery-key.html"}]}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -73,10 +73,30 @@ Clavis unlocks the vault and shows you your password so you can note it down —
   <img src="assets/img/help/settings-recovery.webp" width="826" height="795" alt="The recovery key on the Backup &amp; recovery tab of Settings" loading="lazy">
   <ol class="help-steps"><li>The Backup &amp; recovery tab</li><li>Recovery key status (post-quantum)</li><li>Make a new recovery key (the old one stops working)</li></ol>
 </figure>
+<h2>Classic or post-quantum?</h2>
+<p><strong>Settings → Backup &amp; recovery</strong> shows which kind of key your vault has. Keys made since Clavis 3.3 show
+<strong>Set up · post-quantum</strong>. A key made before that shows <strong>Set up · classic</strong>, with a short note and an
+<strong>Upgrade…</strong> button.</p>
+<figure class="help-shot">
+  <img src="assets/img/help/settings-recovery-classic.webp" width="826" height="795" alt="A classic recovery key on the Backup &amp; recovery tab, with Upgrade…" loading="lazy">
+  <ol class="help-steps"><li>The Backup &amp; recovery tab</li><li>A key from before Clavis 3.3 shows as classic</li><li>What upgrading gives you</li><li>Upgrade to a post-quantum key at any time</li></ol>
+</figure>
+<p>For a classic key, Clavis also offers the upgrade by itself: after you unlock that vault when Clavis starts (or when you switch to it),
+it shows <strong>Update your recovery key</strong>.</p>
+<figure class="help-shot">
+  <img src="assets/img/help/recovery-upgrade.webp" width="648" height="473" alt="The offer to replace a classic recovery key" loading="lazy">
+  <ol class="help-steps"><li>Make a new, post-quantum key now (write it down: the old one stops working)</li><li>Or be asked again in 14 days</li></ol>
+</figure>
+<ul>
+  <li><strong>Make a new recovery key</strong> shows the new key once, as after creating a vault. Write it down: the old key stops
+      working as soon as the new one is made. Your password and your encrypted files stay the same.</li>
+  <li><strong>Remind me later</strong> asks again in 14 days, and <strong>Upgrade…</strong> in Settings works any time.</li>
+  <li>If you keep a <a href="help-backup-restore.html">vault backup</a>, make a new one afterwards: the old backup still has the classic key.</li>
+</ul>
 <h2>What "post-quantum" means here</h2>
 <p>The recovery key is sealed with a hybrid of <strong>X25519</strong> and <strong>ML-KEM-768</strong> (the NIST post-quantum standard).
 An attacker would have to break both, so data protected today stays protected even against a future quantum computer.
-The <a href="security.html">Security page</a> has the details.</p>
+A classic key uses X25519 alone. The <a href="security.html">Security page</a> has the details.</p>
         <nav class="help-pager" aria-label="More help"><a href="help-create-vault.html"><span>← Previous</span>Create your vault and master password</a><a class="next" href="help-main-window.html"><span>Next →</span>A tour of the Clavis window</a></nav>
         <p class="help-more">Can't find what you need? <a href="help.html">All help articles</a> · <a href="mailto:hello@clavisenc.com">Email us</a></p>
       </div>
@@ -93,11 +113,11 @@ The <a href="security.html">Security page</a> has the details.</p>
         <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
         <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
-      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.3</span></span></div>
     </div>
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=b144dfe99a" defer></script>
+  <script src="assets/js/site.js?v=41a23dc904" defer></script>
 </body>
 </html>

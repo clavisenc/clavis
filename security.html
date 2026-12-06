@@ -22,8 +22,8 @@
     try { if (Date.now() <= new Date("2026-11-30T23:59:59").getTime() && sessionStorage.getItem("offer-closed") !== "1") d.classList.add("has-offer"); } catch (e) {} })(document.documentElement);</script>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-roman-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-normal-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=ece6e92b99">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can you or anyone recover my files?","acceptedAnswer":{"@type":"Answer","text":"No. Your files are locked with your password (and recovery key). We never see either, so we can't open your files even if asked."}},{"@type":"Question","name":"How does sharing a file work?","acceptedAnswer":{"@type":"Answer","text":"Everyone has a Clavis ID: a public key you can give to anyone. When you encrypt a file for someone, Clavis locks it with a fresh random key and seals that key separately to each person's ID — using X25519 and the post-quantum ML-KEM-768 together — and to yours. The whole file is signed with your key, so the people you send it to can see it's from you and that nothing changed on the way. No password is ever shared. Compare the short fingerprint with the person (on the phone or in person) when you add them."}},{"@type":"Question","name":"Is Clavis safe against quantum computers?","acceptedAnswer":{"@type":"Answer","text":"Your files are encrypted with AES-256, which is considered safe against quantum computers. The recovery key — the one part that uses public-key cryptography — is protected by X25519 together with ML-KEM-768, the post-quantum standard, since Clavis 3.3. Recovery keys made with older versions still work; Settings shows “classic” next to them and lets you upgrade."}},{"@type":"Question","name":"Is my password sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"Never. It's turned into a key on your computer and used locally. Clavis has no server that could receive it."}},{"@type":"Question","name":"Why does Windows warn me?","acceptedAnswer":{"@type":"Answer","text":"The installer isn't signed with a paid certificate yet. Click More info → Run anyway, or scan it on VirusTotal first."}}]}</script>
+  <link rel="stylesheet" href="assets/css/site.css?v=36ba0f6975">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can you or anyone recover my files?","acceptedAnswer":{"@type":"Answer","text":"No. Your files are locked with your password (and recovery key). We never see either, so we can't open your files even if asked."}},{"@type":"Question","name":"How does sharing a file work?","acceptedAnswer":{"@type":"Answer","text":"Everyone has a Clavis ID: a public key you can give to anyone. When you encrypt a file for someone, Clavis locks it with a fresh random key and seals that key separately to each person's ID — using X25519 and the post-quantum ML-KEM-768 together — and to yours. The whole file is signed with your key, so the people you send it to can see it's from you and that nothing changed on the way. No password is ever shared. Compare the short fingerprint with the person (on the phone or in person) when you add them."}},{"@type":"Question","name":"Is Clavis safe against quantum computers?","acceptedAnswer":{"@type":"Answer","text":"Your files are encrypted with AES-256, which is considered safe against quantum computers. Where Clavis protects keys with public-key cryptography — shared files, team folders and the recovery key — it uses X25519 together with ML-KEM-768, the post-quantum standard (for recovery keys, since Clavis 3.3). Recovery keys made with older versions still work; Settings shows “classic” next to them and lets you upgrade. The signatures that show who sent a shared file still use Ed25519 alone. The post-quantum status table above lists every part."}},{"@type":"Question","name":"Is my password sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"Never. It's turned into a key on your computer and used locally. Clavis has no server that could receive it."}},{"@type":"Question","name":"Why does Windows warn me?","acceptedAnswer":{"@type":"Answer","text":"The installer isn't signed with a paid certificate yet. Click More info → Run anyway, or scan it on VirusTotal first."}}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -68,6 +68,32 @@
     </section>
 
 
+    <section class="block" id="post-quantum">
+      <div class="wrap">
+        <div class="block-head">
+          <span class="eyebrow chap-no">Post-quantum status</span>
+          <h2 class="h2">Where Clavis uses <em>post-quantum</em> cryptography.</h2>
+        </div>
+        <div class="post">
+          <p>On December 2, 2026, the NSA advised US national security systems to move to post-quantum cryptography and to inventory public-key algorithms such as elliptic curves other than P-384 and P-521, and EdDSA. AES isn't on that list. Here is every part of Clavis, what protects it, and where it stands. More in <a href="blog-nsa-post-quantum-warning-encrypted-files.html">are my encrypted files safe after the NSA's post-quantum warning?</a></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kind of encryption</th><th>What it uses</th><th>Affected?</th><th>What to do</th></tr></thead>
+              <tbody>
+                <tr><td><b>Files you encrypt with a password</b>, Send with a password, vault backups</td><td>AES-256-GCM, key from your password with Argon2id</td><td>No: symmetric encryption, not on the list</td><td>Nothing; use a long password</td></tr>
+                <tr><td><b>Shared files and team folders</b></td><td>File key sealed with X25519 and ML-KEM-768 together</td><td>Partly listed: an attacker has to break both</td><td>Nothing</td></tr>
+                <tr><td><b>Recovery key</b> marked <em>post-quantum</em> (made since 3.3)</td><td>X25519 and ML-KEM-768 together</td><td>Partly listed: both would have to fall</td><td>Nothing</td></tr>
+                <tr><td><b>Recovery key</b> marked <em>classic</em> (made before 3.3)</td><td>X25519 only</td><td>Yes</td><td>Settings → Backup &amp; recovery → <b>Upgrade…</b></td></tr>
+                <!--v3.18.3--><tr><td><b>App updates</b> (Windows installer and ZIP)</td><td>Ed25519 and ML-DSA-87 signatures; since 3.18.3, both must be valid</td><td>Partly listed: a forger has to break both</td><td>Keep Clavis updated</td></tr><!--/v3.18.3-->
+                <tr><td><b>Who sent a shared file or changed a team folder</b></td><td>Ed25519 signature</td><td>Yes. It can't open any file, but could fake a sender</td><td>Compare fingerprints. A post-quantum signature here is next on our list</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted-note"><em>Last reviewed December 7, 2026. We'll update this table when anything changes.</em></p>
+        </div>
+      </div>
+    </section>
+
     <section class="block night" id="local">
       <div class="wrap dl-grid">
         <div class="panel">
@@ -107,7 +133,7 @@
           <h2 class="h2">What we don't <em>pretend.</em></h2>
         </div>
         <dl class="specs cards">
-          <div class="spec"><dt>Source code</dt><dd>Clavis is closed-source today. The crypto it uses (AES-256-GCM, Argon2id, X25519, ML-KEM-768, Ed25519) is public, standard and widely trusted.</dd></div>
+          <div class="spec"><dt>Source code</dt><dd>Clavis is closed-source today. The crypto it uses (AES-256-GCM, Argon2id, X25519, ML-KEM-768, Ed25519<!--v3.18.3-->, ML-DSA-87<!--/v3.18.3-->) is public, standard and widely trusted.</dd></div>
           <div class="spec"><dt>Independent audit</dt><dd>Not yet formally audited. We don't claim otherwise.</dd></div>
           <div class="spec"><dt>Deleting and shredding</dt><dd>Best effort. Clavis overwrites originals after encrypting them, and files you <a href="help-shred.html">shred</a>, before deleting them. On SSDs, USB sticks, memory cards, cloud folders and drives with shadow copies or backups, copies may remain — the app tells you this. See <a href="blog-shred-files-windows-11-what-actually-works.html">what actually deletes a file on Windows 11</a>.</dd></div>
           <div class="spec"><dt>The Windows warning</dt><dd>The installer isn't signed with a paid certificate yet, so Windows may show “unknown publisher.” It doesn't mean anything is wrong — see below.</dd></div>
@@ -128,7 +154,7 @@
           <h2>Questions</h2>
           <details><summary>Can you or anyone recover my files?</summary><p>No. Your files are locked with your password (and recovery key). We never see either, so we can't open your files even if asked.</p></details>
           <details><summary>How does sharing a file work?</summary><p>Everyone has a Clavis ID: a public key you can give to anyone. When you encrypt a file for someone, Clavis locks it with a fresh random key and seals that key separately to each person's ID — using X25519 and the post-quantum ML-KEM-768 together — and to yours. The whole file is signed with your key, so the people you send it to can see it's from you and that nothing changed on the way. No password is ever shared. Compare the short fingerprint with the person (on the phone or in person) when you add them.</p></details>
-          <details><summary>Is Clavis safe against quantum computers?</summary><p>Your files are encrypted with AES-256, which is considered safe against quantum computers. The recovery key — the one part that uses public-key cryptography — is protected by X25519 together with ML-KEM-768, the post-quantum standard, since Clavis 3.3. Recovery keys made with older versions still work; Settings shows “classic” next to them and lets you upgrade.</p></details>
+          <details><summary>Is Clavis safe against quantum computers?</summary><p>Your files are encrypted with AES-256, which is considered safe against quantum computers. Where Clavis protects keys with public-key cryptography — shared files, team folders and the recovery key — it uses X25519 together with ML-KEM-768, the post-quantum standard (for recovery keys, since Clavis 3.3). Recovery keys made with older versions still work; Settings shows “classic” next to them and lets you upgrade. The signatures that show who sent a shared file still use Ed25519 alone. The post-quantum status table above lists every part.</p></details>
           <details><summary>Is my password sent anywhere?</summary><p>Never. It's turned into a key on your computer and used locally. Clavis has no server that could receive it.</p></details>
           <details><summary>Why does Windows warn me?</summary><p>The installer isn't signed with a paid certificate yet. Click <b>More info → Run anyway</b>, or scan it on VirusTotal first.</p></details>
         </div>
@@ -161,11 +187,11 @@
         <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html" aria-current="page">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
         <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
-      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.3</span></span></div>
     </div>
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=b144dfe99a" defer></script>
+  <script src="assets/js/site.js?v=41a23dc904" defer></script>
 </body>
 </html>

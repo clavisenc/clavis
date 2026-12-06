@@ -22,8 +22,8 @@
     try { if (Date.now() <= new Date("2026-11-30T23:59:59").getTime() && sessionStorage.getItem("offer-closed") !== "1") d.classList.add("has-offer"); } catch (e) {} })(document.documentElement);</script>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-roman-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-normal-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=ece6e92b99">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens when the 7 days end?","acceptedAnswer":{"@type":"Answer","text":"Clavis goes back to Free. Your encrypted files and vaults stay exactly as they are, and Free still encrypts and decrypts your files with the same encryption. To keep the Pro or Premium features, buy a licence: it's a one-time purchase with no subscription."}},{"@type":"Question","name":"Can I try both Pro and Premium?","acceptedAnswer":{"@type":"Answer","text":"Each PC gets one free trial. Premium includes everything in Pro, so choose Premium to try it all."}},{"@type":"Question","name":"Do I need an account or an email address?","acceptedAnswer":{"@type":"Answer","text":"No. You only paste your PC's code. It's a short code made from your PC's Windows or Linux ID: it says nothing about you or your files, and the key works only on that PC."}},{"@type":"Question","name":"Where do I find my PC's code?","acceptedAnswer":{"@type":"Answer","text":"Open Clavis Encrypt and go to Settings → License: it's shown as This PC's code. The code is 8 characters, for example K7Q2-M9XD (yours is different). It isn't a licence key, so Clavis won't accept it as one: paste it on this page and you get your key. If you don't see it, update Clavis (Settings → Updates → Check now)."}},{"@type":"Question","name":"I'm trying it for my team. Can several PCs have a trial?","acceptedAnswer":{"@type":"Answer","text":"Yes, each PC can get its own 7-day trial key here. For team prices and invoices, see Clavis for teams."}}]}</script>
+  <link rel="stylesheet" href="assets/css/site.css?v=36ba0f6975">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens when the 7 days end?","acceptedAnswer":{"@type":"Answer","text":"Clavis goes back to Free. Your encrypted files and vaults stay exactly as they are, and Free still encrypts and decrypts your files with the same encryption. To keep the Pro or Premium features, buy a licence: it's a one-time purchase with no subscription."}},{"@type":"Question","name":"Can I try both Pro and Premium?","acceptedAnswer":{"@type":"Answer","text":"Each PC gets one free trial. Premium includes everything in Pro, so choose Premium to try it all."}},{"@type":"Question","name":"Do I need an account or an email address?","acceptedAnswer":{"@type":"Answer","text":"No. You only paste your PC's code. It's a short code made from your PC's Windows or Linux ID: it says nothing about you or your files, and the key works only on that PC."}},{"@type":"Question","name":"Where do I find my PC's code?","acceptedAnswer":{"@type":"Answer","text":"Open Clavis Encrypt and go to Settings → License: it's shown as This PC's code. The code is 8 characters, for example K7Q2-M9XD (yours is different). It isn't a licence key, so Clavis won't accept it as one: paste it on this page and you get your key. If you don't see it, update Clavis (Settings → Updates → Check now). Clavis 3.18.3 or later can fill in the code for you: press Fill in from Clavis."}},{"@type":"Question","name":"I'm trying it for my team. Can several PCs have a trial?","acceptedAnswer":{"@type":"Answer","text":"Yes, each PC can get its own 7-day trial key here. For team prices and invoices, see Clavis for teams."}}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -68,7 +68,9 @@
             <div class="trial-code-row">
               <input id="trial-code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="Example: K7Q2-M9XD" required>
               <button id="trial-paste" class="btn btn-ghost trial-paste" type="button" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="10" height="13" rx="2"/><path d="M8 4V3h4v1M8 9h4M8 12h4"/></svg>Paste</button>
+              <button id="trial-from-app" class="btn btn-ghost trial-from-app" type="button" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 7.5h14M10 9.5v4M8.2 11.8 10 13.6l1.8-1.8"/></svg>Fill in from Clavis</button>
             </div>
+            <p id="trial-app-note" class="trial-app-note" role="status" hidden>Clavis will open this page again in a new tab with your PC's code filled in. Nothing happened? It needs Clavis 3.18.3 or later: update Clavis, or copy the code from Settings → License.</p>
             <fieldset>
               <legend>Plan to try</legend>
               <label class="plan-opt"><input type="radio" name="plan" value="pro"><span><b>Pro</b><small>Whole folders, find sensitive files, watch folders, Clavis on a USB stick</small></span></label>
@@ -113,7 +115,7 @@
           <details><summary>What happens when the 7 days end?</summary><p>Clavis goes back to Free. Your encrypted files and vaults stay exactly as they are, and Free still encrypts and decrypts your files with the same encryption. To keep the Pro or Premium features, buy a licence: it's a one-time purchase with no subscription.</p></details>
           <details><summary>Can I try both Pro and Premium?</summary><p>Each PC gets one free trial. Premium includes everything in Pro, so choose Premium to try it all.</p></details>
           <details><summary>Do I need an account or an email address?</summary><p>No. You only paste your PC's code. It's a short code made from your PC's Windows or Linux ID: it says nothing about you or your files, and the key works only on that PC.</p></details>
-          <details><summary>Where do I find my PC's code?</summary><p>Open Clavis Encrypt and go to Settings → License: it's shown as This PC's code. The code is 8 characters, for example K7Q2-M9XD (yours is different). It isn't a licence key, so Clavis won't accept it as one: paste it on this page and you get your key. If you don't see it, update Clavis (Settings → Updates → Check now).</p></details>
+          <details><summary>Where do I find my PC's code?</summary><p>Open Clavis Encrypt and go to Settings → License: it's shown as This PC's code. The code is 8 characters, for example K7Q2-M9XD (yours is different). It isn't a licence key, so Clavis won't accept it as one: paste it on this page and you get your key. If you don't see it, update Clavis (Settings → Updates → Check now). Clavis 3.18.3 or later can fill in the code for you: press Fill in from Clavis.</p></details>
           <details><summary>I'm trying it for my team. Can several PCs have a trial?</summary><p>Yes, each PC can get its own 7-day trial key here. For team prices and invoices, see <a href="teams.html">Clavis for teams</a>.</p></details>
         </div>
 
@@ -131,12 +133,12 @@
         <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
         <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
-      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.3</span></span></div>
     </div>
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=b144dfe99a" defer></script>
-  <script src="assets/js/trial.js?v=29739c0ed8" defer></script>
+  <script src="assets/js/site.js?v=41a23dc904" defer></script>
+  <script src="assets/js/trial.js?v=9da7d1ae63" defer></script>
 </body>
 </html>

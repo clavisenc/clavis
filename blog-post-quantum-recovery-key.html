@@ -22,7 +22,7 @@
     try { if (Date.now() <= new Date("2026-11-30T23:59:59").getTime() && sessionStorage.getItem("offer-closed") !== "1") d.classList.add("has-offer"); } catch (e) {} })(document.documentElement);</script>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-roman-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-normal-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=ece6e92b99">
+  <link rel="stylesheet" href="assets/css/site.css?v=36ba0f6975">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://clavisenc.com/blog-post-quantum-recovery-key.html#article","headline":"What a post-quantum recovery key is, and why your encryption needs one","description":"Forgetting your password shouldn't mean losing your files. How recovery keys work, what 'post-quantum' adds, and how to store one safely.","datePublished":"2026-10-01","dateModified":"2026-10-01","inLanguage":"en","author":{"@type":"Organization","@id":"https://clavisenc.com/#author","name":"Clavis Encryption","url":"https://clavisenc.com/about.html"},"publisher":{"@id":"https://clavisenc.com/#author"},"mainEntityOfPage":"https://clavisenc.com/blog-post-quantum-recovery-key.html","image":"https://clavisenc.com/assets/img/og.png","isPartOf":{"@id":"https://clavisenc.com/#website"},"about":{"@id":"https://clavisenc.com/#software"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clavisenc.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://clavisenc.com/blog.html"},{"@type":"ListItem","position":3,"name":"What a post-quantum recovery key is, and why your encryption needs one","item":"https://clavisenc.com/blog-post-quantum-recovery-key.html"}]}]}</script>
 </head>
 <body>
@@ -67,7 +67,8 @@ don't exist yet — but encrypted data can be copied today and stored until they
 for anything that has to stay private for years: medical records, legal papers, family documents.</p>
 <p>Clavis seals the recovery key with a <strong>hybrid</strong>: classical <strong>X25519</strong> <em>plus</em> <strong>ML-KEM-768</strong>, the
 post-quantum algorithm standardised by NIST as FIPS 203. To get in, an attacker would have to break both. If either one holds, your files do.
-(The file encryption itself, AES-256-GCM, is already considered safe against quantum computers at that key size.)</p>
+(The file encryption itself, AES-256-GCM, is already considered safe against quantum computers at that key size.)
+A recovery key made before Clavis 3.3 shows as <em>classic</em> in Settings and can be upgraded; <a href="blog-nsa-post-quantum-warning-encrypted-files.html">what the NSA's December 2026 post-quantum warning means for your files</a> has the steps.</p>
 
 <h2>How to store a recovery key</h2>
 <ul>
@@ -101,11 +102,11 @@ Step-by-step help: <a href="help-recovery-key.html">Your recovery key: save it, 
         <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
         <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
-      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.2</span></span></div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.3</span></span></div>
     </div>
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=b144dfe99a" defer></script>
+  <script src="assets/js/site.js?v=41a23dc904" defer></script>
 </body>
 </html>

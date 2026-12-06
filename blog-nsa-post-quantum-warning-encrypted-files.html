@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NSA post-quantum warning: are your encrypted files safe?</title>
+  <meta name="description" content="What the NSA, CISA and the White House said on December 2, 2026, which algorithms the NSA lists, why AES-256 isn't one, and what to check in your own tools.">
+  <meta name="theme-color" content="#F6F1E9">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Are my encrypted files safe after the NSA's post-quantum warning?">
+  <meta property="og:description" content="What was announced on December 2, 2026, what wasn't, which algorithms the NSA's guidance lists, and what to check in BitLocker, 7-Zip, VeraCrypt, password managers and Clavis Encrypt.">
+  <meta property="og:image" content="https://clavisenc.com/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://clavisenc.com/blog-nsa-post-quantum-warning-encrypted-files.html">
+  <meta property="og:url" content="https://clavisenc.com/blog-nsa-post-quantum-warning-encrypted-files.html">
+  <meta property="og:site_name" content="Clavis Encrypt">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <script>(function (d) { d.classList.add("js");
+    /* site.js adds the launch-offer bar later: reserve its height now, so the page doesn't shift down after the first paint */
+    try { if (Date.now() <= new Date("2026-11-30T23:59:59").getTime() && sessionStorage.getItem("offer-closed") !== "1") d.classList.add("has-offer"); } catch (e) {} })(document.documentElement);</script>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-roman-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-normal-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=36ba0f6975">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://clavisenc.com/blog-nsa-post-quantum-warning-encrypted-files.html#article","headline":"Are my encrypted files safe after the NSA's post-quantum warning?","description":"What the NSA, CISA and the White House Office of the National Cyber Director said on December 2, 2026, which algorithms the NSA's inventory guidance lists, why password encryption with AES-256 is not one of them, what the AI companies did and didn't disclose, what to check in BitLocker, 7-Zip, VeraCrypt and password managers, and where Clavis Encrypt stands.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","@id":"https://clavisenc.com/#author","name":"Clavis Encryption","url":"https://clavisenc.com/about.html"},"publisher":{"@id":"https://clavisenc.com/#author"},"mainEntityOfPage":"https://clavisenc.com/blog-nsa-post-quantum-warning-encrypted-files.html","image":["https://clavisenc.com/assets/img/og.png","https://clavisenc.com/assets/img/help/settings-backup-recovery.webp"],"isPartOf":{"@id":"https://clavisenc.com/#website"},"about":{"@id":"https://clavisenc.com/#software"},"citation":["https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf","https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/","https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF","https://www.anthropic.com/news/joint-statement-post-quantum-cryptography","https://www.anthropic.com/news/joint-statement-cryptography","https://www.anthropic.com/research/discovering-cryptographic-weaknesses","https://github.com/anthropics/formal-math/tree/main/lattices","https://github.com/anthropics/formal-math/tree/main/vp-vnp","https://github.com/bochum-crypto/subexponential-ecdl","https://csrc.nist.gov/pubs/fips/203/final","https://csrc.nist.gov/pubs/fips/204/final","https://csrc.nist.gov/projects/post-quantum-cryptography/faqs","https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/configure","https://www.7-zip.org/7z.html","https://7-zip.opensource.jp/chm/fm/plugins/7-zip/add.htm","https://veracrypt.io/en/Encryption%20Algorithms.html","https://bitwarden.com/help/bitwarden-security-white-paper/","https://www.claymath.org/millennium-problems/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clavisenc.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://clavisenc.com/blog.html"},{"@type":"ListItem","position":3,"name":"Are my encrypted files safe after the NSA's post-quantum warning?","item":"https://clavisenc.com/blog-nsa-post-quantum-warning-encrypted-files.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Did the NSA say encryption has been broken?","acceptedAnswer":{"@type":"Answer","text":"No. The December 2, 2026 joint statement from ONCD, the NSA and CISA says AI companies disclosed discoveries that \"impact the security of some cryptography currently in use\" and that the agencies' current assessment is that they \"do not present an immediate and widespread threat to that cryptography\". It doesn't name any algorithm. The NSA advised owners, operators and vendors of national security systems to \"immediately accelerate\" their move to post-quantum cryptography."}},{"@type":"Question","name":"Is AES-256 still safe after the NSA's post-quantum warning?","acceptedAnswer":{"@type":"Answer","text":"Yes, as far as anything published shows. AES isn't on the NSA's inventory list, the NSA's post-quantum suite CNSA 2.0 itself specifies AES with 256-bit keys, and NIST expects AES 256 to \"still be safe for a very long time\" against quantum computers. The AI-found AES attack Anthropic published in July works only on a 7-round version of AES-128, not the full cipher. With password encryption, the password is usually the weakest point."}},{"@type":"Question","name":"Which algorithms did the NSA tell organisations to replace?","acceptedAnswer":{"@type":"Answer","text":"Its advisory asks national security systems to inventory algorithms not approved in CNSA 2.0 or CNSA 1.0, for example DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography, and to move toward ML-KEM and ML-DSA. That covers X25519 and Ed25519. It's a list of what isn't approved for those systems, not a list of broken algorithms."}},{"@type":"Question","name":"Is RSA broken by the new AI findings?","acceptedAnswer":{"@type":"Answer","text":"Nothing published says so. RSA isn't among the NSA advisory's examples, and the advisory keeps RSA with at least 3072-bit keys in CNSA 1.0 as an interim option. RSA, like elliptic-curve cryptography, would be at risk from a large quantum computer, which is why NIST published ML-KEM and ML-DSA."}},{"@type":"Question","name":"Did AI solve P vs NP?","acceptedAnswer":{"@type":"Answer","text":"No. P vs NP is still listed among the Clay Mathematics Institute's unsolved Millennium Prize Problems. What Anthropic published is an AI-written proof that VP is not equal to VNP, an algebraic cousin of P vs NP about the size of arithmetic circuits, with a Lean 4 formalization. Anthropic's own notes say: \"This does not settle P vs NP\", and that \"no human mathematician has checked the proof\". It has no bearing on AES or on files encrypted with a password."}},{"@type":"Question","name":"What is hybrid post-quantum encryption, such as X25519 + ML-KEM-768?","acceptedAnswer":{"@type":"Answer","text":"Two key exchanges run side by side: a classic elliptic-curve one (X25519) and a post-quantum one (ML-KEM-768, NIST FIPS 203). Their two secrets are combined into one key, so an attacker has to break both. If a quantum computer or a new attack defeats the curve, ML-KEM still protects the key; if a flaw turns up in ML-KEM, the curve still does."}},{"@type":"Question","name":"Do I need to re-encrypt my files because of the NSA warning?","acceptedAnswer":{"@type":"Answer","text":"Not files encrypted with a password and AES. In Clavis Encrypt, the one thing to check is your recovery key: in Settings, Backup and recovery, if it says Set up · classic, press Upgrade… to get a post-quantum key, then store the new key safely. Shared files and recovery keys made since version 3.3 already use X25519 together with ML-KEM-768."}},{"@type":"Question","name":"Is Clavis Encrypt safe against quantum computers?","acceptedAnswer":{"@type":"Answer","text":"Your files are encrypted with AES-256-GCM, which NIST considers safe against quantum computers at that key size. The parts that protect keys with public-key cryptography (sharing, team folders and every recovery key made since 3.3) combine X25519 with ML-KEM-768. The signatures that show who sent a shared file are still Ed25519 only; a post-quantum signature there is next on the list. Older classic recovery keys use X25519 alone and can be upgraded in Settings. Nobody can promise any encryption is safe forever, and Clavis hasn't been independently audited."}}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="wordmark" href="./" aria-label="Clavis Encrypt home"><svg viewBox="66 124 392 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 -6)"><path d="M237.9 188.1A96 96 0 1 0 237.9 323.9" stroke-width="40"/><path d="M170 256H404" stroke-width="36"/><path d="M404 256V316" stroke-width="36"/><path d="M342 256V300" stroke-width="32"/></g></svg>Clavis Encrypt</a>
+    <ul>
+      <li class="hide-s"><a href="./#how">How it works</a></li>
+      <li><a href="./#proof">Security</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li class="hide-s"><a href="blog.html" aria-current="true">Guides</a></li>
+      <li class="hide-s"><a href="help.html">Help</a></li>
+    </ul>
+  </nav>
+  </header>
+
+  <main id="main" class="doc">
+    <article>
+      <header class="phead">
+        <div class="phead-in">
+          <p class="post-meta"><a href="blog.html">Blog</a> · Explainer · Last reviewed December 7, 2026</p>
+          <h1>Are my encrypted files safe after the NSA's post-quantum warning?</h1>
+        </div>
+      </header>
+      <div class="sheet">
+      <div class="wrap post">
+
+        <p>If you encrypted files with a password, the NSA's warning of December 2, 2026 doesn't change how safe they are. Below: what was actually announced, what nobody has said yet, what to check in tools you may already use, and where Clavis Encrypt stands. We make Clavis Encrypt (this site is published by Clavis Encryption), so we include the parts of it that still rely on elliptic curves alone.</p>
+
+        <div class="callout"><b>Short answer:</b> files encrypted with a strong password and AES-256 are not affected by this warning. On December 2, 2026, the NSA, CISA and the White House Office of the National Cyber Director said AI companies had disclosed discoveries that "impact the security of some cryptography currently in use", and that their current assessment is that these advances "do not present an immediate and widespread threat". The NSA's inventory guidance points at public-key algorithms (DSA, elliptic curves other than P-384 and P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography), not at AES, which NIST expects to stay safe against quantum computers. What deserves attention is anything protected only by public-key cryptography: keep software updated, and prefer tools that pair it with NIST's post-quantum standards, ML-KEM (FIPS 203) and ML-DSA (FIPS 204). In Clavis Encrypt, password-encrypted files use AES-256-GCM, and shared files, team folders and every recovery key made since version 3.3 use X25519 together with ML-KEM-768; older "classic" recovery keys and the signatures that show who sent a shared file still rely on an elliptic curve alone.</div>
+
+        <h2>What did the NSA, CISA and the White House actually say?</h2>
+        <p>Three documents came out on December 2, 2026:</p>
+        <ul>
+          <li><strong>A joint statement</strong> from the Office of the National Cyber Director (ONCD), the NSA and CISA. Its key sentences: "Recently, American SI companies have disclosed discoveries that impact the security of some cryptography currently in use. Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography." (The statement says "SI", for super intelligence, where most people would say advanced AI.) It asks industry and government to "expeditiously upgrade our digital infrastructure".</li>
+          <li><strong>An NSA press release</strong> advising owners, operators and vendors of US national security systems "to immediately accelerate the transition to post-quantum cryptography".</li>
+          <li><strong>An NSA cybersecurity advisory</strong>, <em>Immediate Actions to Push Toward Post-Quantum</em> (PP-26-4956). It lists six steps for those systems: take an inventory of where cryptography is used, move TLS to version 1.3, set up post-quantum certificate authorities, replace certificates and code-signing keys, install updates that enable post-quantum algorithms, and isolate systems that can't be upgraded. It doesn't describe the AI findings.</li>
+        </ul>
+        <p>The same day, nine technology companies (Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle) said they "strongly support the guidance issued by the U.S. government" urging organisations to move to NIST's post-quantum standards and to "accelerate the migration as soon as possible". On December 5, Anthropic and OpenAI said in a joint statement that their researchers had separately found "weaknesses in some of the cryptography that protects the internet" while testing unreleased models, that "these findings do not affect NIST's post-quantum standards and they aren't an immediate threat to the public", and that "the weaknesses are in the underlying mathematics and have always existed".</p>
+        <p>None of these documents names the algorithms affected. The advice is addressed to national security systems and the companies that supply them, not to people encrypting their own files.</p>
+
+        <h2>Which algorithms are on the NSA's list, and is AES one of them?</h2>
+        <p>The advisory's inventory step asks systems to record what they use for key establishment, signatures and certificates, "particularly checking for algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)". CNSA 1.0 and 2.0 are the NSA's approved algorithm suites for national security systems, so this is a list of what isn't approved there. It isn't a list of algorithms known to be broken.</p>
+        <ul>
+          <li><strong>Every item is public-key cryptography.</strong> Curve25519, used for key exchange as X25519, is an elliptic curve other than P-384 and P-521; Ed25519 is EdDSA. Both fall under the list.</li>
+          <li><strong>AES isn't on it.</strong> The advisory's appendix lists AES with 256-bit keys in CNSA 2.0, the NSA's post-quantum suite: "Use 256-bit keys for all classification levels."</li>
+          <li><strong>RSA isn't among the examples.</strong> The appendix keeps RSA with a modulus of at least 3072 bits in CNSA 1.0, the suite the advisory suggests as an interim step. Like elliptic curves, RSA would be at risk from a large quantum computer: NIST's ML-KEM standard says that if large-scale quantum computers are realized, schemes based on integer factorization and discrete logarithms, "both over finite fields and elliptic curves", will be at risk.</li>
+        </ul>
+        <p>Why AES is different: the known quantum attack on it, Grover's algorithm, only speeds up guessing keys. NIST's answer to whether AES keys should be doubled now is that "Grover's algorithm will provide little or no advantage in attacking AES, and AES 128 will remain secure for decades", and that "both AES 192 and AES 256 will still be safe for a very long time", assuming no new weakness in AES is found. With password encryption, the password is usually the weakest link, which is why tools turn it into a key slowly (Clavis uses Argon2id for that).</p>
+
+        <h2>What did the AI companies actually find?</h2>
+        <p>The findings behind the government statement haven't been published. Anthropic and OpenAI say they reported them to the US government and "are not publishing our methods or exact discovery timelines". What has been published, and what it does and doesn't affect:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Publication</th><th>What it is</th><th>What it affects</th></tr></thead>
+            <tbody>
+              <tr><td>Anthropic, July 28, 2026: <em>Discovering cryptographic weaknesses with Claude</em></td><td>A faster key-recovery attack on HAWK, a post-quantum signature candidate, and a cheaper attack on a reduced version of AES</td><td>HAWK "is only a candidate signature scheme and so is not deployed"; the attack "does not impact other NIST post-quantum signature candidates or lattice-based cryptography in general". The AES attack "works only on a modified version of the cipher that has 7 out of the full 10 rounds" of AES-128 and "does not break the full cipher".</td></tr>
+              <tr><td>Anthropic, November 30, 2026: four papers on lattices, with Lean proofs</td><td>Quantum algorithms for structured lattice problems; the main paper's own title calls them "galactic", the word mathematicians use for algorithms that only win at impractically large sizes</td><td>Anthropic's notes: "The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA." And they are quantum algorithms: running them would need a quantum computer.</td></tr>
+              <tr><td>Anthropic and OpenAI, December 5, 2026: joint statement</td><td>Confirms the findings reported to the government</td><td>Not NIST's post-quantum standards, which "rely on different math principles that do not share the same weaknesses"; "unrelated to Anthropic's recent papers on lattice cryptography". No algorithms named.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>What should I check in BitLocker, 7-Zip, VeraCrypt or my password manager?</h2>
+        <p>The question to ask of any tool: does it protect your data with a password and a symmetric cipher like AES, or does it rely on public keys somewhere? Password-only encryption isn't touched by this news. Public-key parts are what the NSA wants moved to post-quantum algorithms.</p>
+        <ul>
+          <li><strong>BitLocker and device encryption (Windows).</strong> Drives are encrypted with AES; Microsoft's documentation says that unless a policy sets otherwise, "BitLocker uses the default encryption method of XTS-AES 128-bit". That's symmetric, and it's the AES-128 that NIST expects to "remain secure for decades" against quantum attacks. To see what your drive uses, run <code>manage-bde -status</code> in an administrator terminal and look at <strong>Encryption Method</strong> (<a href="blog-check-if-drive-is-encrypted-windows-11.html">how to check</a>). Nothing to change for this news; keeping the <a href="blog-find-bitlocker-recovery-key-windows-11.html">recovery key</a> safe matters more.</li>
+          <li><strong>7-Zip.</strong> In its own words, "7-Zip also supports encryption with AES-256 algorithm", with the key made from your password by a SHA-256-based function run many times. For .zip files, choose <strong>AES-256</strong> rather than <strong>ZipCrypto</strong> in the <strong>Encryption method</strong> list; ZipCrypto is weak for reasons that have nothing to do with quantum computers (<a href="blog-password-protect-zip-file-windows-11.html">why</a>). Use a long password.</li>
+          <li><strong>VeraCrypt.</strong> Volumes are encrypted with symmetric ciphers (AES, Serpent, Twofish, Camellia, Kuznyechik or cascades of them, each with a 256-bit key) and unlocked with your password and any keyfiles. There's no public-key cryptography in a volume, so nothing on the NSA's list applies. A long password is what counts.</li>
+          <li><strong>Password managers.</strong> The vault itself is usually encrypted with a key derived from your master password, which is symmetric. Features that let other people or devices in, such as sharing, emergency access and account recovery, often use public keys. Bitwarden's security white paper, for example, describes RSA-OAEP for organisation sharing, emergency access and account recovery, and says that "Bitwarden is researching post-quantum hybrid encryption schemes and will adopt these technologies as they mature" (Bitwarden's statement, not something we have tested). If you rely on those features, check your provider's white paper or support pages for its post-quantum plan.</li>
+          <li><strong>Anything that sends files with public keys,</strong> such as email encryption with PGP or S/MIME, or file sharing between accounts: data copied today could be decrypted later if the public-key part is ever broken ("harvest now, decrypt later"). For documents that must stay private for many years, prefer tools that combine their classic algorithm with ML-KEM, or encrypt with a password you pass on another way.</li>
+        </ul>
+
+        <h2>Where does Clavis Encrypt stand?</h2>
+        <p>Clavis Encrypt uses only public, standard algorithms, all listed in the table. It's closed source and hasn't been independently audited; the <a href="format.html">file format is public</a>. Here is every part, what protects it, and whether it touches the NSA's list:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kind of encryption</th><th>What it uses</th><th>Affected?</th><th>What to do</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Files you encrypt with a password</strong>, including copies made with Send with a password and vault backups</td><td>AES-256-GCM; the key comes from your password through Argon2id</td><td>No. Symmetric encryption; nothing on the NSA's list</td><td>Nothing. A long, unique password matters most</td></tr>
+              <tr><td><strong>Files shared with a Clavis ID, and team folders</strong></td><td>The file: AES-256-GCM. The key that opens it (for a team folder, the team's key) is sealed to each person with X25519 and ML-KEM-768 together, combined with HKDF</td><td>Partly listed: X25519 is in a listed category, but ML-KEM-768, NIST's post-quantum standard, protects the same key. An attacker has to break both</td><td>Nothing</td></tr>
+              <tr><td><strong>Recovery key</strong> shown as <em>post-quantum</em> (every key made since Clavis 3.3)</td><td>X25519 and ML-KEM-768 together</td><td>Partly listed, as above: both would have to fall</td><td>Nothing. Keep it on paper or in a password manager, away from the PC</td></tr>
+              <tr><td><strong>Recovery key</strong> shown as <em>classic</em> (made before 3.3)</td><td>X25519 only</td><td>Yes: an elliptic curve other than P-384 or P-521</td><td><strong>Upgrade</strong> it: about a minute (steps below)</td></tr>
+              <!--v3.18.3--><tr><td><strong>App updates</strong> (Windows installer and ZIP)</td><td>Two signatures, Ed25519 and ML-DSA-87; from version 3.18.3, Clavis installs an update only if both are valid</td><td>Partly listed: Ed25519 is EdDSA, but ML-DSA-87 is NIST's post-quantum signature standard at its highest level (FIPS 204, security category 5). A forger would have to break both</td><td>Keep Clavis updated</td></tr><!--/v3.18.3-->
+              <tr><td><strong>Who sent a shared file, and who changed a team folder</strong></td><td>An Ed25519 signature</td><td>Yes: EdDSA. Signatures don't encrypt anything, so breaking one wouldn't open any file; it could let someone pass off a file or a team-folder change as yours</td><td>Compare fingerprints when you add someone. A post-quantum signature here is next on our list</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>CNSA 2.0, the NSA's suite for national security systems, specifies ML-KEM-1024 and ML-DSA-87. Clavis isn't built for national security systems, and it doesn't use CNSA 2.0's parameter sets throughout. <!--v3.18.3-->Its update signatures use ML-DSA-87, the parameter set CNSA 2.0 specifies (FIPS 204, security category 5). <!--/v3.18.3-->The key protection for shared files, team folders and recovery keys uses ML-KEM-768, the parameter set NIST recommends "as the default parameter set" (FIPS 203, security category 3), not CNSA 2.0's ML-KEM-1024.</p>
+
+        <h2>How do I upgrade a classic recovery key in Clavis?</h2>
+        <p>A recovery key lets you back into a vault if you forget the password. To make that possible, Clavis keeps a sealed copy of what it needs in a file on your PC. For a classic key, that seal is X25519 alone: someone with a copy of that file and a way to break X25519 could get into the vault. Upgrading seals it with X25519 and ML-KEM-768 together, so they would have to break both. It's free.</p>
+        <ol>
+          <li>Open Clavis and unlock your vault.</li>
+          <li>Open <strong>Settings → Backup &amp; recovery</strong>.</li>
+          <li>Under <strong>Recovery key</strong>, read the status. <strong>Set up · post-quantum</strong> means you're done. <strong>Set up · classic</strong> means the key predates post-quantum protection.</li>
+          <li>For a classic key, press <strong>Upgrade…</strong>. Clavis shows a new recovery key once. Write it down or save it in a password manager, away from the PC. The old key stops working.</li>
+          <li>If you keep a vault backup, make a new one with <strong>Back up this vault…</strong>: older backups hold the old key.</li>
+          <li>Repeat for each vault, if you use more than one.</li>
+        </ol>
+        <figure class="help-shot"><img src="assets/img/help/settings-backup-recovery.webp" width="826" height="795" alt="Clavis Settings, Backup &amp; recovery tab: the recovery key status and the Replace button, and the vault backup buttons" loading="lazy">
+          <ol class="help-steps"><li>The Backup &amp; recovery tab</li><li>The recovery key's status: post-quantum or classic</li><li>Replace… (shows Upgrade… for a classic key)</li><li>Back up this vault… (Premium)</li><li>Restore a backup… (free)</li></ol>
+        </figure>
+
+        <!--v3.18.3-->
+        <h2>What changed in Clavis 3.18.3?</h2>
+        <ul>
+          <li><strong>Updates are signed twice.</strong> Each update now carries an ML-DSA-87 signature next to the Ed25519 one, and Clavis installs it only if both check out. This covers the Windows installer and ZIP versions; the Microsoft Store version is updated by the Store, and on Linux you install the new .deb yourself (its SHA-256 checksum is on the <a href="download.html?ref=blog-nsa-post-quantum-warning-encrypted-files">download page</a>).</li>
+          <li><strong>A reminder for classic recovery keys.</strong> If a vault still has a classic recovery key, Clavis offers to upgrade it. It takes about a minute, as above.</li>
+          <li><strong>Not changed yet:</strong> the signatures that show who sent a shared file or changed a team folder are still Ed25519 only. Adding a post-quantum signature there is the next step on our list. We'll update this page when it ships rather than promise a date.</li>
+        </ul>
+        <!--/v3.18.3-->
+
+        <h2>What don't we know yet?</h2>
+        <ul>
+          <li><strong>Which algorithms the findings affect.</strong> Neither the agencies nor the companies have said. Commentators have speculated, including about a classical (non-quantum) attack on some public-key algorithms; nobody involved has confirmed any of it.</li>
+          <li><strong>Whether elliptic curves such as X25519 and Ed25519 are weaker than thought.</strong> Being on the NSA's inventory list says they aren't approved for national security systems, not that they're broken. One related academic paper, posted on December 2, 2026 by researchers at Ruhr University Bochum and the Max Planck Institute for Security and Privacy, describes a new classical algorithm for elliptic-curve discrete logarithms. Its authors call their result "asymptotic and conditional, and the algorithm is galactic", and write: "For curves such as P-256 and Ed25519, our analysis therefore gives no improvement over Pollard's rho algorithm". Nobody has said whether it's connected to the government's statement.</li>
+          <li><strong>When a quantum computer large enough to break RSA or elliptic curves will exist,</strong> if ever. None of the documents above gives a date.</li>
+          <li><strong>How long ML-KEM and ML-DSA will hold.</strong> They're NIST's standards, "believed to be secure, even against adversaries" with quantum computers, and nothing published breaks them. Anthropic's lattice papers are a reminder that confidence in any math can shift, which is why hybrids pair a post-quantum algorithm with a classic one of a different kind: an attacker has to break both.</li>
+        </ul>
+
+        <h2>What should I do now?</h2>
+        <ol>
+          <li><strong>Don't rush to re-encrypt.</strong> Files encrypted with a password and AES-256 don't need anything new because of this.</li>
+          <li><strong>Check your passwords.</strong> For password-based encryption, a long, unique password protects far more than any change of algorithm.</li>
+          <li><strong>Install updates.</strong> Operating systems, browsers and apps are where post-quantum changes arrive; the NSA's advice to its own systems includes the same step.</li>
+          <li><strong>Find the public-key parts of the tools you rely on</strong> (sharing, account recovery, email encryption) and look for their post-quantum plans.</li>
+          <li><strong>In Clavis,</strong> upgrade any classic recovery key (above) and compare fingerprints when you add someone's Clavis ID (<a href="help-sharing.html">how</a>).</li>
+        </ol>
+
+        <h2>Questions</h2>
+        <div class="faq">
+          <details><summary>Did the NSA say encryption has been broken?</summary><p>No. The December 2, 2026 joint statement from ONCD, the NSA and CISA says AI companies disclosed discoveries that "impact the security of some cryptography currently in use" and that the agencies' current assessment is that they "do not present an immediate and widespread threat to that cryptography". It doesn't name any algorithm. The NSA advised owners, operators and vendors of national security systems to "immediately accelerate" their move to post-quantum cryptography.</p></details>
+          <details><summary>Is AES-256 still safe after the NSA's post-quantum warning?</summary><p>Yes, as far as anything published shows. AES isn't on the NSA's inventory list, the NSA's post-quantum suite CNSA 2.0 itself specifies AES with 256-bit keys, and NIST expects AES 256 to "still be safe for a very long time" against quantum computers. The AI-found AES attack Anthropic published in July works only on a 7-round version of AES-128, not the full cipher. With password encryption, the password is usually the weakest point.</p></details>
+          <details><summary>Which algorithms did the NSA tell organisations to replace?</summary><p>Its advisory asks national security systems to inventory algorithms not approved in CNSA 2.0 or CNSA 1.0, for example DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography, and to move toward ML-KEM and ML-DSA. That covers X25519 and Ed25519. It's a list of what isn't approved for those systems, not a list of broken algorithms.</p></details>
+          <details><summary>Is RSA broken by the new AI findings?</summary><p>Nothing published says so. RSA isn't among the NSA advisory's examples, and the advisory keeps RSA with at least 3072-bit keys in CNSA 1.0 as an interim option. RSA, like elliptic-curve cryptography, would be at risk from a large quantum computer, which is why NIST published ML-KEM and ML-DSA.</p></details>
+          <details><summary>Did AI solve P vs NP?</summary><p>No. P vs NP is still listed among the Clay Mathematics Institute's unsolved Millennium Prize Problems. What Anthropic published is an AI-written proof that VP is not equal to VNP, an algebraic cousin of P vs NP about the size of arithmetic circuits, with a Lean 4 formalization. Anthropic's own notes say: "This does not settle P vs NP", and that "no human mathematician has checked the proof". It has no bearing on AES or on files encrypted with a password.</p></details>
+          <details><summary>What is hybrid post-quantum encryption, such as X25519 + ML-KEM-768?</summary><p>Two key exchanges run side by side: a classic elliptic-curve one (X25519) and a post-quantum one (ML-KEM-768, NIST FIPS 203). Their two secrets are combined into one key, so an attacker has to break both. If a quantum computer or a new attack defeats the curve, ML-KEM still protects the key; if a flaw turns up in ML-KEM, the curve still does.</p></details>
+          <details><summary>Do I need to re-encrypt my files because of the NSA warning?</summary><p>Not files encrypted with a password and AES. In Clavis Encrypt, the one thing to check is your recovery key: in Settings, Backup and recovery, if it says Set up · classic, press Upgrade… to get a post-quantum key, then store the new key safely. Shared files and recovery keys made since version 3.3 already use X25519 together with ML-KEM-768.</p></details>
+          <details><summary>Is Clavis Encrypt safe against quantum computers?</summary><p>Your files are encrypted with AES-256-GCM, which NIST considers safe against quantum computers at that key size. The parts that protect keys with public-key cryptography (sharing, team folders and every recovery key made since 3.3) combine X25519 with ML-KEM-768. The signatures that show who sent a shared file are still Ed25519 only; a post-quantum signature there is next on the list. Older classic recovery keys use X25519 alone and can be upgraded in Settings. Nobody can promise any encryption is safe forever, and Clavis hasn't been independently audited.</p></details>
+        </div>
+
+        <h2>Updates to this page</h2>
+        <p>We'll revise this page when the agencies, NIST or the companies publish more, if any statement above turns out to be wrong, or when Clavis changes, and list each change here with its date.</p>
+        <ul>
+          <li><strong>December 7, 2026:</strong> first published.</li>
+        </ul>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf" rel="noopener">ONCD, NSA and CISA: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities, December 2, 2026 (PDF)</a></li>
+          <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" rel="noopener">NSA: NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems (press release)</a></li>
+          <li><a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" rel="noopener">NSA Cybersecurity Advisory PP-26-4956: Immediate Actions to Push Toward Post-Quantum (inventory list; CNSA 2.0 and 1.0 tables)</a></li>
+          <li><a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" rel="noopener">Joint statement on transition to post-quantum cryptography (Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, Oracle), December 2, 2026</a></li>
+          <li><a href="https://www.anthropic.com/news/joint-statement-cryptography" rel="noopener">Anthropic and OpenAI: Joint statement on recent advances in cryptography, December 5, 2026</a></li>
+          <li><a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses" rel="noopener">Anthropic: Discovering cryptographic weaknesses with Claude (HAWK; 7-round AES-128), July 28, 2026</a></li>
+          <li><a href="https://github.com/anthropics/formal-math/tree/main/lattices" rel="noopener">Anthropic formal-math repository: four papers on lattices, including "Galactic quasi-polynomial quantum algorithms for integral and module lattices"</a></li>
+          <li><a href="https://github.com/anthropics/formal-math/tree/main/vp-vnp" rel="noopener">Anthropic formal-math repository: VP ≠ VNP over every field ("This does not settle P vs NP")</a></li>
+          <li><a href="https://github.com/bochum-crypto/subexponential-ecdl" rel="noopener">Ruhr University Bochum and MPI-SP researchers: A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm, version 1.0, December 2, 2026 (PDF in repository)</a></li>
+          <li><a href="https://csrc.nist.gov/pubs/fips/203/final" rel="noopener">NIST FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM), August 13, 2024</a></li>
+          <li><a href="https://csrc.nist.gov/pubs/fips/204/final" rel="noopener">NIST FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA), August 13, 2024</a></li>
+          <li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs" rel="noopener">NIST: Post-Quantum Cryptography FAQs (AES and Grover's algorithm)</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/configure" rel="noopener">Microsoft Learn: Configure BitLocker (default encryption method XTS-AES 128-bit)</a></li>
+          <li><a href="https://www.7-zip.org/7z.html" rel="noopener">7-Zip: 7z format (AES-256, SHA-256-based key derivation)</a></li>
+          <li><a href="https://7-zip.opensource.jp/chm/fm/plugins/7-zip/add.htm" rel="noopener">7-Zip help: Add to Archive dialog (ZipCrypto and AES-256)</a></li>
+          <li><a href="https://veracrypt.io/en/Encryption%20Algorithms.html" rel="noopener">VeraCrypt: Encryption Algorithms</a></li>
+          <li><a href="https://bitwarden.com/help/bitwarden-security-white-paper/" rel="noopener">Bitwarden: Security White Paper (RSA-OAEP for sharing; post-quantum plans)</a></li>
+          <li><a href="https://www.claymath.org/millennium-problems/" rel="noopener">Clay Mathematics Institute: Millennium Prize Problems (P vs NP listed as unsolved)</a></li>
+        </ul>
+        <p class="muted-note"><em>Last reviewed December 7, 2026, against the documents above. The NSA's guidance is written for US national security systems; follow your own organisation's guidance where it applies. Quotes from other companies are their statements, not our findings.</em></p>
+
+        <p class="related">Related: <a href="blog-post-quantum-recovery-key.html">what a post-quantum recovery key is</a>, <a href="blog-aes-256-gcm-argon2id-explained.html">AES-256-GCM and Argon2id, in plain English</a>, <a href="blog-share-encrypted-files-without-password.html">sharing encrypted files without sending a password</a> and <a href="security.html">how Clavis protects your files</a>.</p>
+
+        <div class="post-cta">
+          <a class="btn btn-primary" href="download.html?ref=blog-nsa-post-quantum-warning-encrypted-files">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>
+            Download Clavis free
+          </a>
+          <a class="btn btn-ghost" href="security.html?ref=blog-nsa-post-quantum-warning-encrypted-files#post-quantum">See the security details</a>
+          <p class="cta-note">Free for Windows and Linux. No account, and your files never leave your PC. Encrypting files with a password, the recovery key and opening shared files are free.</p>
+        </div>
+      </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fcols">
+        <div><a class="wordmark" href="./"><svg viewBox="66 124 392 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 -6)"><path d="M237.9 188.1A96 96 0 1 0 237.9 323.9" stroke-width="40"/><path d="M170 256H404" stroke-width="36"/><path d="M404 256V316" stroke-width="36"/><path d="M342 256V300" stroke-width="32"/></g></svg>Clavis Encrypt</a><p class="tagline">File encryption that stays on your PC. For Windows and Linux.</p></div>
+        <div><p class="fh">Product</p><a href="./">Home</a><a href="download.html">Download</a><a href="pricing.html">Pricing</a><a href="teams.html">For teams</a><a href="encrypt.html">Encrypt online</a><a href="open.html">Open a file</a></div>
+        <div><p class="fh">Help</p><a href="help.html">Help centre</a><a href="help-install.html">Installing</a><a href="help-recovery-key.html">Recovery key</a><a href="help-open-files.html">Opening encrypted files</a><a href="blog.html">Guides</a></div>
+        <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
+        <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
+      </div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.3</span></span></div>
+    </div>
+    <p class="bigmark" aria-hidden="true">Clavis</p>
+  </footer>
+
+  <script src="assets/js/site.js?v=41a23dc904" defer></script>
+</body>
+</html>

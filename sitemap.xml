@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://clavisenc.com/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://clavisenc.com/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://clavisenc.com/about.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://clavisenc.com/blog-7zip-command-line-password.html</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://clavisenc.com/blog-aes-256-gcm-argon2id-explained.html</loc><lastmod>2026-09-27</lastmod></url>
@@ -41,6 +41,7 @@
   <url><loc>https://clavisenc.com/blog-local-vs-cloud-encryption.html</loc><lastmod>2026-09-27</lastmod></url>
   <url><loc>https://clavisenc.com/blog-lock-folder-password-without-software.html</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://clavisenc.com/blog-move-encrypted-files-to-new-pc.html</loc><lastmod>2026-10-19</lastmod></url>
+  <url><loc>https://clavisenc.com/blog-nsa-post-quantum-warning-encrypted-files.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://clavisenc.com/blog-openssl-encrypt-file-windows.html</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://clavisenc.com/blog-password-protect-pdf-windows.html</loc><lastmod>2026-09-27</lastmod></url>
   <url><loc>https://clavisenc.com/blog-password-protect-word-excel-file.html</loc><lastmod>2026-11-11</lastmod></url>
@@ -54,8 +55,8 @@
   <url><loc>https://clavisenc.com/blog-students-protect-thesis-project-files.html</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://clavisenc.com/blog-turn-off-device-encryption-windows-11.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://clavisenc.com/blog-veracrypt-alternative.html</loc><lastmod>2026-10-13</lastmod></url>
-  <url><loc>https://clavisenc.com/blog.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://clavisenc.com/download.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://clavisenc.com/blog.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://clavisenc.com/download.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://clavisenc.com/encrypt.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://clavisenc.com/format.html</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://clavisenc.com/help-activity.html</loc><lastmod>2026-11-28</lastmod></url>
@@ -71,26 +72,26 @@
   <url><loc>https://clavisenc.com/help-install.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://clavisenc.com/help-key-file.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://clavisenc.com/help-language.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://clavisenc.com/help-license.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://clavisenc.com/help-license.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://clavisenc.com/help-main-window.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://clavisenc.com/help-multiple-vaults.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://clavisenc.com/help-open-files.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://clavisenc.com/help-previous-versions.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://clavisenc.com/help-recovery-key.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://clavisenc.com/help-recovery-key.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://clavisenc.com/help-secure-notes.html</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://clavisenc.com/help-settings.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://clavisenc.com/help-settings.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://clavisenc.com/help-sharing.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://clavisenc.com/help-shred.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://clavisenc.com/help-team-folders.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://clavisenc.com/help-troubleshooting.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://clavisenc.com/help-usb-stick.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://clavisenc.com/help-watch-folders.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://clavisenc.com/help.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://clavisenc.com/help.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://clavisenc.com/open.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://clavisenc.com/pricing.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://clavisenc.com/privacy.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://clavisenc.com/refund.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://clavisenc.com/security.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://clavisenc.com/security.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://clavisenc.com/teams.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://clavisenc.com/terms.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://clavisenc.com/trial.html</loc><lastmod>2026-12-07</lastmod></url>
