@@ -22,8 +22,8 @@
     try { if (Date.now() <= new Date("2026-11-30T23:59:59").getTime() && sessionStorage.getItem("offer-closed") !== "1") d.classList.add("has-offer"); } catch (e) {} })(document.documentElement);</script>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-roman-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-normal-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=36ba0f6975">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do we need one licence per person or per PC?","acceptedAnswer":{"@type":"Answer","text":"One licence per person is usually right: each licence works on up to two PCs, for example an office PC and a laptop."}},{"@type":"Question","name":"Does it need administrator rights to install?","acceptedAnswer":{"@type":"Answer","text":"No. The installer from the download page installs per user without administrator rights, and it supports silent installs with /quiet /norestart."}},{"@type":"Question","name":"Can we manage licences centrally?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Each key is activated on the PC in Settings → License, and Remove license frees it for another PC."}},{"@type":"Question","name":"What happens if an employee forgets their password?","acceptedAnswer":{"@type":"Answer","text":"They can unlock their vault with their recovery key. There is no master key, so make sure everyone saves their recovery key, and add a second owner to team folders."}},{"@type":"Question","name":"Does it work with OneDrive, Google Drive, Dropbox or a network drive?","acceptedAnswer":{"@type":"Answer","text":"Yes. Encrypted files stay encrypted in any synced folder, and team folders work in OneDrive, Google Drive, Dropbox or a network drive."}},{"@type":"Question","name":"Can we get an invoice?","acceptedAnswer":{"@type":"Answer","text":"Yes. Our payment partner, the merchant of record, emails a receipt and invoice for every purchase. If you need specific details on it, such as your organisation's name or tax number, tell us when you ask for a quote."}}]}</script>
+  <link rel="stylesheet" href="assets/css/site.css?v=fb389b4079">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do we need one licence per person or per PC?","acceptedAnswer":{"@type":"Answer","text":"One licence per person is usually right: each licence works on up to two PCs, for example an office PC and a laptop."}},{"@type":"Question","name":"Does it need administrator rights to install?","acceptedAnswer":{"@type":"Answer","text":"No. The installer from the download page installs per user without administrator rights, and it supports silent installs with /quiet /norestart."}},{"@type":"Question","name":"Can we manage licences centrally?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Each key is activated on the PC in Settings → License, and Remove license frees it for another PC."}},{"@type":"Question","name":"What happens if an employee forgets their password?","acceptedAnswer":{"@type":"Answer","text":"They can unlock their vault with their recovery key. There is no master key, so make sure everyone saves their recovery key, and add a second owner to team folders."}},{"@type":"Question","name":"Does it work with OneDrive, Google Drive, Dropbox or a network drive?","acceptedAnswer":{"@type":"Answer","text":"Yes. Encrypted files stay encrypted in any synced folder, and team folders work in OneDrive, Google Drive, Dropbox or a network drive."}},{"@type":"Question","name":"Can we get an invoice?","acceptedAnswer":{"@type":"Answer","text":"Yes. Our payment partner, the merchant of record, emails a receipt and invoice for every purchase. You add your organisation's details for the invoice at checkout. If you buy through a quote by email, you can also tell us the details you need, such as your organisation's name or tax number."}}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -65,7 +65,7 @@
 
         <p>Client files, ID scans, payslips and contracts end up on every office PC and in every shared cloud folder. Clavis Encrypt locks the files you choose with a password, right on each PC, and lets a team share one encrypted folder in the cloud you already use. No server to run, no accounts to manage, and one-time licences.</p>
 
-        <div class="callout"><b>Short answer:</b> buy one licence per person (each covers up to two PCs). From 3 licences you get <b>15% off</b>, from 10 licences <b>25% off</b>, and you get an invoice for your organisation. Email <a data-goatcounter-click="teams-quote" data-goatcounter-title="Teams: ask for a quote" href="mailto:hello@clavisenc.com?subject=Clavis%20for%20our%20team&amp;body=Organisation%20(for%20the%20invoice)%3A%0APlan%20(Pro%20or%20Premium)%3A%0ANumber%20of%20licences%3A%0ACountry%3A">hello@clavisenc.com</a> with the plan and the number of licences.</div>
+        <div class="callout"><b>Short answer:</b> buy one licence per person (each covers up to two PCs). From 3 licences you get <b>15% off</b>, from 10 licences <b>25% off</b>, and you get an invoice for your organisation. <a href="#buy">Get a checkout link</a> below, or email <a data-goatcounter-click="teams-quote" data-goatcounter-title="Teams: ask for a quote" href="mailto:hello@clavisenc.com?subject=Clavis%20for%20our%20team&amp;body=Organisation%20(for%20the%20invoice)%3A%0APlan%20(Pro%20or%20Premium)%3A%0ANumber%20of%20licences%3A%0ACountry%3A">hello@clavisenc.com</a> with the plan and the number of licences.</div>
 
         <section class="t-prices">
         <h2>Volume prices</h2>
@@ -115,8 +115,35 @@
         </ul>
         </section>
 
-        <h2>How to buy</h2>
-        <p>Email <a data-goatcounter-click="teams-quote" data-goatcounter-title="Teams: ask for a quote" href="mailto:hello@clavisenc.com?subject=Clavis%20for%20our%20team&amp;body=Organisation%20(for%20the%20invoice)%3A%0APlan%20(Pro%20or%20Premium)%3A%0ANumber%20of%20licences%3A%0ACountry%3A">hello@clavisenc.com</a> with your organisation's name for the invoice, the plan and the number of licences. We reply with a checkout link at the volume price. Payment is handled by our payment partner, the merchant of record, which emails a receipt and invoice, and you receive the licence keys by email. If the invoice needs specific details, such as your organisation's name or tax number, tell us when you ask for a quote. See the <a href="refund.html">Refund Policy</a>.</p>
+        <h2 id="buy">How to buy</h2>
+        <section class="t-quote" aria-labelledby="quote-h">
+          <h3 id="quote-h">Get a checkout link</h3>
+          <p>Get a checkout link for your team. Pick a plan and the number of licences; the volume price is applied for you. You add your organisation's details for the invoice at checkout.</p>
+          <form id="quote-form" class="quote-form" novalidate>
+            <fieldset>
+              <legend>Plan</legend>
+              <label class="plan-opt"><input type="radio" name="plan" value="pro"><span><b>Pro</b><small>$20.40 a licence from 3 licences, $18.00 from 10</small></span></label>
+              <label class="plan-opt"><input type="radio" name="plan" value="premium" checked><span><b>Premium</b><small>$28.90 a licence from 3 licences, $25.50 from 10</small></span></label>
+            </fieldset>
+            <div class="quote-fields">
+              <div class="quote-field">
+                <label for="quote-licences">Number of licences</label>
+                <input id="quote-licences" name="licences" type="number" inputmode="numeric" min="3" max="24" step="1" value="3" required aria-describedby="quote-licences-hint">
+                <p id="quote-licences-hint" class="quote-hint">From 3 to 24. Each licence works on up to two PCs.</p>
+              </div>
+              <div class="quote-field">
+                <label for="quote-org">Organisation name <span class="quote-opt">(optional)</span></label>
+                <input id="quote-org" name="org" type="text" maxlength="100" autocomplete="organization" aria-describedby="quote-org-hint">
+                <p id="quote-org-hint" class="quote-hint">So we know whose order it is. For the invoice, add your organisation's details at checkout.</p>
+              </div>
+            </div>
+            <p id="quote-price" class="quote-price" aria-live="polite">3 Premium licences at $28.90 each (15% off): <b>$86.70</b> in total</p>
+            <button class="btn-primary" type="submit" data-goatcounter-click="teams-checkout" data-goatcounter-title="Teams: go to checkout">Go to checkout</button>
+            <p id="quote-msg" class="trial-msg" role="alert" hidden></p>
+          </form>
+          <p class="fineprint">Payment is handled by our payment partner, the merchant of record, which emails a receipt and invoice, and you receive the licence keys by email. See the <a href="refund.html">Refund Policy</a> and <a href="privacy.html#team-checkout">Privacy</a>.</p>
+        </section>
+        <p>Need 25 or more licences, or prefer to ask first? Email <a data-goatcounter-click="teams-quote" data-goatcounter-title="Teams: ask for a quote" href="mailto:hello@clavisenc.com?subject=Clavis%20for%20our%20team&amp;body=Organisation%20(for%20the%20invoice)%3A%0APlan%20(Pro%20or%20Premium)%3A%0ANumber%20of%20licences%3A%0ACountry%3A">hello@clavisenc.com</a> with your organisation's name for the invoice, the plan and the number of licences. We reply with a checkout link at the volume price. If the invoice needs specific details, such as your organisation's name or tax number, tell us when you ask for a quote.</p>
 
         <section class="t-partner">
         <h2>IT support providers</h2>
@@ -131,7 +158,7 @@
           <details><summary>Can we manage licences centrally?</summary><p>Not yet. Each key is activated on the PC in Settings → License, and Remove license frees it for another PC.</p></details>
           <details><summary>What happens if an employee forgets their password?</summary><p>They can unlock their vault with their recovery key. There is no master key, so make sure everyone saves their recovery key, and add a second owner to team folders.</p></details>
           <details><summary>Does it work with OneDrive, Google Drive, Dropbox or a network drive?</summary><p>Yes. Encrypted files stay encrypted in any synced folder, and team folders work in OneDrive, Google Drive, Dropbox or a network drive.</p></details>
-          <details><summary>Can we get an invoice?</summary><p>Yes. Our payment partner, the merchant of record, emails a receipt and invoice for every purchase. If you need specific details on it, such as your organisation's name or tax number, tell us when you ask for a quote.</p></details>
+          <details><summary>Can we get an invoice?</summary><p>Yes. Our payment partner, the merchant of record, emails a receipt and invoice for every purchase. You add your organisation's details for the invoice at checkout. If you buy through a quote by email, you can also tell us the details you need, such as your organisation's name or tax number.</p></details>
         </div>
       </div>
       </div>
@@ -153,5 +180,6 @@
   </footer>
 
   <script src="assets/js/site.js?v=41a23dc904" defer></script>
+  <script src="assets/js/teams-quote.js?v=60c8bb7c1b" defer></script>
 </body>
 </html>

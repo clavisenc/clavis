@@ -4,7 +4,9 @@
  * only a fixed name ("encrypt-file"), the page title and the referring site's address (origin
  * only). No file names, sizes, contents or passwords. The pages' security policy allows this
  * one image host and still refuses every connection (connect-src 'none').
- * Nothing is counted on a local copy (file://, localhost), so tests and previews never count.
+ * Nothing is counted on a local copy (file://, localhost), so tests and previews never count,
+ * nor in a browser that opted out with GoatCounter's own switch (#toggle-goatcounter on any other
+ * page of the site sets localStorage "skipgc" to "t"; GoatCounter's script honours it there).
  */
 (function () {
   "use strict";
@@ -12,8 +14,13 @@
   const live = /^https?:$/.test(location.protocol)
     && !/^(localhost|127\.|\[?::1\]?|0\.0\.0\.0)/.test(location.hostname);
 
+  /** GoatCounter's opt-out flag, read at each count; storage that can't be read means not opted out. */
+  function optedOut() {
+    try { return window.localStorage.getItem("skipgc") === "t"; } catch (e) { return false; }
+  }
+
   function ping(params) {
-    if (!live) return;
+    if (!live || optedOut()) return;
     try {
       const q = new URLSearchParams(params);
       q.set("rnd", Math.random().toString(36).slice(2));
