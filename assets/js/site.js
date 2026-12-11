@@ -29,10 +29,15 @@
   };
 
   const params = new URLSearchParams(location.search);
-  const strip = /\/trial(\.html)?$/.test(location.pathname) ? ["f", "code"] : ["f"];
-  if (strip[1] && params.has("code")) window.clavisTrialCode = params.get("code");
+  const trial = /\/trial(\.html)?$/.test(location.pathname);
+  // Dodo returns buyers to thanks.html?payment_id=…&status=…: nothing on our side needs them, so they go
+  // before GoatCounter, Google Analytics or Clarity can read the address (the status is kept for the purchase event).
+  const thanks = /\/thanks(\.html)?$/.test(location.pathname);
+  const strip = trial ? ["f", "code"] : thanks ? ["f", "payment_id", "status", "subscription_id"] : ["f"];
+  if (trial && params.has("code")) window.clavisTrialCode = params.get("code");
+  if (thanks && params.has("status")) window.clavisPaymentStatus = params.get("status");
   // The app's #code=: used when it looks like a PC code and ?code= gave none; taken off either way (#tips-… stays).
-  const hashCode = strip[1] ? /^#code=(.*)$/.exec(location.hash) : null;
+  const hashCode = trial ? /^#code=(.*)$/.exec(location.hash) : null;
   if (hashCode && /^[0-9A-Za-z-]{8,12}$/.test(hashCode[1]) && typeof window.clavisTrialCode !== "string") window.clavisTrialCode = hashCode[1];
   if (strip.some(n => params.has(n)) || hashCode) {
     try { history.replaceState(history.state, "", location.pathname + without(location.search, strip) + (hashCode ? "" : location.hash)); } catch (e) { /* keep going */ }
@@ -44,6 +49,7 @@
   // some mail programs take a sentence's full stop or bracket into the link: k7q2m. -> k7q2m
   const code = (params.get("f") || "").trim().replace(/[.,;:)]+$/, "").toLowerCase();
   if (!CODE.test(code)) return;
+  window.clavisFirmVisit = true;   // links on this page will carry the code: no Clarity recording (see below)
 
   // Events wait for GoatCounter's count.js (the next block loads it), as the other blocks do (30 tries).
   const queue = [];
@@ -802,4 +808,264 @@
     window.removeEventListener("resize", fit);
     try { sessionStorage.setItem("offer-closed", "1"); } catch (e) { /* fine */ }
   });
+})();
+
+/* ── Google Analytics and Microsoft Clarity (privacy.html#google-analytics) ─────────────────
+   Both are off on data-no-analytics pages (encrypt, open) and on local copies. The visitor's choice
+   is kept in localStorage "clavis-analytics": "yes" (both on) or "no" (neither loads). Global Privacy
+   Control turns Clarity off. Clarity gets analytics consent only, never Microsoft's advertising use.
+   EU, EEA, UK and Switzerland: Google Analytics sets no cookies until Allow (consent mode; Google
+   finds the region itself), and Clarity gets consent only after Allow. Our api.clavisenc.com/where
+   says whether the visitor's country needs asking (it stores nothing); if it can't be reached we ask.
+   Never sent: emails, PC codes, keys, ?f= codes, payment ids, organisation names, anything about files.
+   The address sent is the path plus only ref, utm_* and cid. */
+(() => {
+  "use strict";
+  const GA_ID = "G-K2NCMQ7V68";
+  const CLARITY_ID = "zr2j2uaknb";
+  const KEY = "clavis-analytics";
+  const WHERE = "https://api.clavisenc.com/where";
+  const GRANTED = { ad_Storage: "denied", analytics_Storage: "granted" };   // analytics only, no advertising use
+
+  const host = location.hostname;
+  if (host === "localhost" || host === "127.0.0.1" || host === "") return;
+  if (document.documentElement.hasAttribute("data-no-analytics")) return;
+
+  const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const stored = read();
+  const state = {
+    choice: ["yes", "no"].includes(stored) ? stored : null,
+    gpc: navigator.globalPrivacyControl === true,
+    region: null,              // "required" | "no" | "unknown" once /where has answered or failed
+    ga: false, clarity: false, // loaded on this page
+  };
+  const clarityAllowed = () => state.choice !== "no" && !state.gpc;
+
+  // The address Google sees: path plus ref, utm_* and cid only (the top block already took f, code and payment ids off).
+  const keptQuery = search => {
+    const kept = [];
+    new URLSearchParams(search).forEach((v, k) => {
+      if (k === "ref" || k === "cid" || /^utm_[a-z_]+$/.test(k)) kept.push(encodeURIComponent(k) + "=" + encodeURIComponent(v));
+    });
+    return kept.length ? "?" + kept.join("&") : "";
+  };
+  const cleanLocation = () => location.origin + location.pathname + keptQuery(location.search);
+  // The page before, when it was ours, cleaned the same way (an older address may still hold a code or payment id).
+  const cleanReferrer = () => {
+    let r;
+    try { r = new URL(document.referrer); } catch (e) { return null; }
+    return r.origin === location.origin ? r.origin + r.pathname + keptQuery(r.search) : null;
+  };
+
+  window.dataLayer = window.dataLayer || [];
+  const gtag = function () { window.dataLayer.push(arguments); };
+
+  const loadGA = () => {
+    if (state.ga) return;
+    state.ga = true;
+    window["ga-disable-" + GA_ID] = false;
+    window.gtag = gtag;
+    // Denied everywhere until a stored choice or /where says otherwise (3.5 s: /where gives up after 3), so Google's
+    // own idea of the country never sets cookies for a visitor our banner is still asking.
+    gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", wait_for_update: 3500 });
+    gtag("set", "ads_data_redaction", true);
+    gtag("set", "url_passthrough", false);
+    if (state.choice === "yes") gtag("consent", "update", { analytics_storage: "granted" });
+    gtag("js", new Date());
+    const cfg = { page_location: cleanLocation(), allow_google_signals: true, allow_ad_personalization_signals: false,
+                  cookie_expires: 34214400 };   // 396 days: _ga cookies last 13 months, not Google's default 2 years
+    const ref = cleanReferrer();
+    if (ref) cfg.page_referrer = ref;
+    gtag("config", GA_ID, cfg);
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(s);
+  };
+
+  const loadClarity = () => {
+    if (state.clarity || !clarityAllowed() || window.clavisFirmVisit) return;   // email visits: links carry the code
+    state.clarity = true;
+    // Loaded only once it may run with consent: Clarity's servers set Microsoft cookies (MUID) even in its
+    // no-consent mode, so visitors we ask get no Clarity until they allow it.
+    // Microsoft's snippet: a queue until the tag arrives.
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    window.clarity("consentv2", GRANTED);
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.clarity.ms/tag/" + CLARITY_ID;
+    document.head.appendChild(s);
+  };
+
+  /** Sends one event to Google Analytics and Clarity, when they're on. */
+  window.clavisTrack = (name, params) => {
+    if (state.choice === "no") return;
+    if (state.ga) gtag("event", name, params || {});
+    if (state.clarity && clarityAllowed()) window.clarity("event", name);
+  };
+
+  /** Stores a choice and applies it to this page at once. */
+  const set = choice => {
+    if (!["yes", "no"].includes(choice)) return;
+    try { localStorage.setItem(KEY, choice); } catch (e) { /* this page still obeys it */ }
+    state.choice = choice;
+    if (choice === "no") {
+      if (state.ga) { gtag("consent", "update", { analytics_storage: "denied" }); window["ga-disable-" + GA_ID] = true; }
+      if (state.clarity) window.clarity("consent", false);
+      return;
+    }
+    loadGA();
+    window["ga-disable-" + GA_ID] = false;
+    gtag("consent", "update", { analytics_storage: "granted" });
+    if (state.clarity) window.clarity("consentv2", GRANTED); else loadClarity();   // loadClarity grants as it loads
+  };
+
+  window.clavisAnalytics = {
+    get region() { return state.region; },
+    get choice() { return state.choice; },
+    get gpc() { return state.gpc; },
+    set,
+  };
+
+  if (state.choice !== "no") loadGA();
+  if (state.choice === "yes") loadClarity();
+
+  const known = region => {
+    state.region = region;
+    if (region === "no" && state.choice === null) {
+      if (state.ga) gtag("consent", "update", { analytics_storage: "granted" });
+      loadClarity();
+    }
+    document.dispatchEvent(new CustomEvent("clavis-analytics-region", { detail: { region } }));
+    showBanner();
+  };
+  if (state.choice === null) {
+    const ctl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = setTimeout(() => ctl && ctl.abort(), 3000);
+    fetch(WHERE, { cache: "no-store", credentials: "omit", signal: ctl ? ctl.signal : undefined })
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => known(d && (d.consent === "required" || d.consent === "no") ? d.consent : "unknown"))
+      .catch(() => known("unknown"))
+      .finally(() => clearTimeout(timer));
+  }
+
+  // Every counted click (data-goatcounter-click) also goes to Google Analytics and Clarity.
+  document.addEventListener("click", e => {
+    const el = e.target && e.target.closest ? e.target.closest("[data-goatcounter-click]") : null;
+    if (!el || state.choice === "no") return;
+    const name = el.dataset.goatcounterClick || "";
+    if (!name) return;
+    if (state.ga) gtag("event", "button_click", { button: name });
+    if (state.clarity && clarityAllowed()) window.clarity("event", name);
+    if (/^download-/.test(name) && name !== "download-trial") window.clavisTrack("download_click", { button: name });
+    const buy = /^buy-(pro|premium)$/.exec(name);
+    if (buy) window.clavisTrack("checkout_start", { source: "pricing", plan: buy[1] });
+  }, true);
+
+  // Only a payment Dodo reports as succeeded (the top block kept its status); a reload has none, so it isn't counted twice.
+  if (/\/thanks(\.html)?$/.test(location.pathname) && window.clavisPaymentStatus === "succeeded") window.clavisTrack("purchase", {});
+
+  /* The cards: the short one asks visitors in the EU, EEA, UK and Switzerland (and anyone whose region
+     we couldn't check) before anything is stored; "Cookie settings" in the footer opens the full
+     one for everyone. Allow and No thanks look the same on purpose. One card at a time. */
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const privacyLink = (text, hash) => { const a = el("a", "", text); a.href = "privacy.html#" + hash; return a; };
+  let card = null, opener = null;
+
+  function place(c) {
+    const skip = document.querySelector("body > .skip");
+    if (skip) skip.after(c); else document.body.prepend(c);
+    const fit = () => { if (card === c) document.body.style.paddingBottom = (c.offsetHeight + 24) + "px"; };
+    fit();
+    window.addEventListener("resize", fit);
+    c._unfit = () => window.removeEventListener("resize", fit);
+  }
+
+  function closeCard(back) {
+    if (!card) return;
+    const c = card;
+    card = null;
+    c._unfit();
+    c.remove();
+    document.body.style.paddingBottom = "";
+    if (back && opener) opener.focus();
+  }
+
+  function showBanner() {
+    if (card || state.choice !== null || state.region === null || state.region === "no") return;
+    const c = el("div", "consent consent-ask");
+    c.setAttribute("role", "dialog");
+    c.setAttribute("aria-label", "Cookies and analytics");
+    const p = el("p", "consent-text",
+      "We use cookies only to understand how this website is used. The Clavis app itself collects nothing. ");
+    p.append(privacyLink("Privacy policy", "this-website"));
+    const row = el("div", "consent-buttons");
+    const yes = el("button", "consent-btn", "Allow"), no = el("button", "consent-btn", "No thanks");
+    yes.type = no.type = "button";
+    yes.addEventListener("click", () => { set("yes"); closeCard(false); });
+    no.addEventListener("click", () => { set("no"); closeCard(false); });
+    row.append(yes, no);
+    c.append(p, row);
+    card = c;
+    place(c);
+  }
+
+  function showChoices() {
+    closeCard(false);
+    const c = el("div", "consent consent-choices");
+    c.setAttribute("role", "dialog");
+    c.setAttribute("aria-labelledby", "consent-title");
+    const close = el("button", "consent-close");
+    close.type = "button";
+    close.setAttribute("aria-label", "Close");
+    close.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg>';
+    close.addEventListener("click", () => closeAndAsk());
+    const h = el("h2", "consent-title", "Cookie settings");
+    h.id = "consent-title";
+    const on = state.choice === "yes" || (state.choice === null && state.region === "no");
+    const option = (id, label, about, checked) => {
+      const row = el("div", "consent-option");
+      const box = el("input");
+      box.type = "checkbox"; box.id = id; box.checked = checked;
+      const lab = el("label", "", label);
+      lab.htmlFor = id;
+      const small = el("p", "consent-about", about);
+      small.id = id + "-about";
+      box.setAttribute("aria-describedby", small.id);
+      const text = el("div");
+      text.append(lab, small);
+      row.append(box, text);
+      return [row, box];
+    };
+    const [r1, analytics] = option("consent-analytics", "Analytics cookies",
+      "Show us which pages of this website are read and what's clicked, so we can make it easier to use.", on);
+    c.append(close, h, r1);
+    if (state.gpc) c.append(el("p", "consent-about consent-gpc", "Your browser sends Global Privacy Control, so Clarity stays off."));
+    const note = el("p", "consent-note",
+      "Your choice is kept in this browser. ");
+    note.append(privacyLink("Privacy policy", "your-choices"));
+    const save = el("button", "consent-btn", "Save");
+    save.type = "button";
+    save.addEventListener("click", () => {
+      set(analytics.checked ? "yes" : "no");
+      closeCard(true);
+    });
+    const row = el("div", "consent-buttons");
+    row.append(save);
+    c.append(note, row);
+    c.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); closeAndAsk(); } });
+    card = c;
+    place(c);
+    analytics.focus();
+  }
+
+  // Closing the choices without saving: back to the short card if this visitor still has to be asked.
+  function closeAndAsk() { closeCard(true); showBanner(); }
+
+  const legal = document.querySelector('footer a[href="privacy.html"]');
+  if (legal) {
+    const a = privacyLink("Cookie settings", "your-choices");
+    a.addEventListener("click", e => { e.preventDefault(); opener = a; showChoices(); });
+    legal.after(a);
+  }
 })();

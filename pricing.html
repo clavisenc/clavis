@@ -502,6 +502,38 @@ html.has-offer .cmp thead th { top: calc(var(--nav-clear) - 16px + var(--offer-h
 @media (max-width: 359px) {
   .dock .btn-primary { font-size: 15px; padding: 0 14px; }
 }
+
+/* ── Analytics consent and "Cookie settings" (site.js). The same block is in site.css, index.html,
+   pricing.html and download.html (those three pages don't load site.css): change all four together. ── */
+.consent { position: fixed; left: 24px; bottom: 24px; z-index: 96; box-sizing: border-box; width: min(520px, calc(100vw - 48px)); max-height: calc(100vh - 48px); overflow: auto;
+  padding: 20px 22px; background: #fff; color: var(--ink-body, var(--ink)); border-radius: 20px; box-shadow: var(--sh-card), inset 0 0 0 1px var(--hair); font: 15px/1.5 var(--sans); text-align: left; }
+.consent a { color: var(--dusk); text-decoration: underline; text-underline-offset: 3px; }
+.consent-text { margin: 0 0 14px; }
+.consent-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.consent-btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 44px; min-width: 116px; padding: 0 20px; border: 0; border-radius: 999px;
+  background: var(--dusk); color: #fff; font: 600 15px/1 var(--sans); cursor: pointer; transition: background var(--t-fast, 160ms) ease; }
+.consent-btn:hover { background: var(--dusk-hi, #2D3B5C); }
+.consent-btn:focus-visible, .consent-close:focus-visible, .consent input:focus-visible, .consent a:focus-visible { outline: 2px solid var(--dusk); outline-offset: 3px; }
+.consent-title { margin: 0 36px 12px 0; font: 500 21px/1.25 var(--serif); letter-spacing: 0; color: var(--ink); }
+.consent-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
+.consent-close:hover { background: var(--peach-50); }
+.consent-close svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.consent-option { display: grid; grid-template-columns: 20px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--hair); }
+.consent-option input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--dusk); }
+.consent-option label { font-weight: 600; color: var(--ink); cursor: pointer; }
+.consent-about { margin: 2px 0 0; font-size: 14px; color: var(--ink-2); }
+.consent-gpc { padding: 10px 12px; border-radius: 12px; background: var(--lav-50); color: var(--lav-ink); margin: 0 0 4px; }
+.consent-note { margin: 12px 0 14px; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 14px; color: var(--ink-2); }
+footer a[href="privacy.html#your-choices"] { white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .consent { animation: consent-in 240ms var(--ease-out); }
+  @keyframes consent-in { from { opacity: 0; transform: translateY(12px); } }
+}
+@media (max-width: 760px) {
+  .consent { left: 12px; right: 12px; bottom: 12px; width: auto; max-height: 70vh; padding: 16px 16px 14px; font-size: 14.5px; }
+  .consent-ask .consent-buttons .consent-btn { flex: 1; }
+}
+/* ── end of the consent block ── */
 </style>
 </head>
 <body>
@@ -641,7 +673,7 @@ html.has-offer .cmp thead th { top: calc(var(--nav-clear) - 16px + var(--offer-h
       <p class="fineprint rv d1"><b>Buying for a team or several PCs?</b> 15% off from 3 licences, 25% off from 10, and invoices for your organisation: <a data-goatcounter-click="ask-bulk" data-goatcounter-title="Pricing: teams page" href="teams.html?ref=pricing">Clavis for teams</a>.</p>
     </div>
 
-    <form class="signup" id="signup" action="https://94ecc37e.sibforms.com/serve/MUIFAODh8yM-0OEUwziXyrPNw4kpzT7bHTSADiC84_5zFwjzX2fUgCBFBU4r4JueOJjNYSUH8d6eCTMR_2Ki_KfVzYmofwCwModeDBUfGA9SxeN22TEnZG8E3ymq1sKP7NxpC86mSHewfDShuBvMDMZlGaYFIbexM7Z98H7TTPsuOyHu4BEdBws5pk4OM4VmCZ88eg1bjLjkIJvEWA==" method="POST" data-signup="signup-pricing" data-track="signup-pricing" novalidate>
+    <form class="signup" id="signup" data-clarity-mask="True" action="https://94ecc37e.sibforms.com/serve/MUIFAODh8yM-0OEUwziXyrPNw4kpzT7bHTSADiC84_5zFwjzX2fUgCBFBU4r4JueOJjNYSUH8d6eCTMR_2Ki_KfVzYmofwCwModeDBUfGA9SxeN22TEnZG8E3ymq1sKP7NxpC86mSHewfDShuBvMDMZlGaYFIbexM7Z98H7TTPsuOyHu4BEdBws5pk4OM4VmCZ88eg1bjLjkIJvEWA==" method="POST" data-signup="signup-pricing" data-track="signup-pricing" novalidate>
       <p class="signup-title">Hear about new features</p>
       <p class="signup-text">Get one email the day they open, with the launch price. Everything in Free works today.</p>
       <div class="signup-row">
@@ -831,6 +863,6 @@ html.has-offer .cmp thead th { top: calc(var(--nav-clear) - 16px + var(--offer-h
   addEventListener("scroll", () => requestAnimationFrame(dockState), { passive: true });
 })();
 </script>
-<script src="assets/js/site.js?v=41a23dc904" defer></script>
+<script src="assets/js/site.js?v=b05d271db8" defer></script>
 </body>
 </html>

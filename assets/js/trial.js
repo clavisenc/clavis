@@ -186,6 +186,7 @@
         fill(done, d.plan, d.expires, !!d.again);
         count(d.again ? "trial-shown-again" : "trial-started", d.again ? "Trial key shown again" : "Trial started");
         if (!d.again && window.clavisFirmEvent) window.clavisFirmEvent("trial", d.plan);   // email-link visits only (site.js)
+        if (!d.again && window.clavisTrack) window.clavisTrack("trial_start", { plan: d.plan });   // Google Analytics, Clarity (site.js)
       } else if (r.status === 409 && d.used) {
         form.hidden = true;
         fill(used, d.used.plan, d.used.expires);

@@ -81,6 +81,7 @@
         leaving = true;
         button.textContent = "Opening checkout…";
         count("teams-checkout-link", "Teams: checkout link made");
+        if (window.clavisTrack) window.clavisTrack("checkout_start", { source: "teams", plan, licences: n });   // never the organisation name
         location.href = d.url;
         return;
       }

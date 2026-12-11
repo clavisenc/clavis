@@ -497,6 +497,38 @@ html.has-offer #dl-btn { scroll-margin-top: calc(var(--nav-clear) + 96px + var(-
 @media (max-width: 359px) {
   .os-note code { white-space: normal; }
 }
+
+/* ── Analytics consent and "Cookie settings" (site.js). The same block is in site.css, index.html,
+   pricing.html and download.html (those three pages don't load site.css): change all four together. ── */
+.consent { position: fixed; left: 24px; bottom: 24px; z-index: 96; box-sizing: border-box; width: min(520px, calc(100vw - 48px)); max-height: calc(100vh - 48px); overflow: auto;
+  padding: 20px 22px; background: #fff; color: var(--ink-body, var(--ink)); border-radius: 20px; box-shadow: var(--sh-card), inset 0 0 0 1px var(--hair); font: 15px/1.5 var(--sans); text-align: left; }
+.consent a { color: var(--dusk); text-decoration: underline; text-underline-offset: 3px; }
+.consent-text { margin: 0 0 14px; }
+.consent-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.consent-btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 44px; min-width: 116px; padding: 0 20px; border: 0; border-radius: 999px;
+  background: var(--dusk); color: #fff; font: 600 15px/1 var(--sans); cursor: pointer; transition: background var(--t-fast, 160ms) ease; }
+.consent-btn:hover { background: var(--dusk-hi, #2D3B5C); }
+.consent-btn:focus-visible, .consent-close:focus-visible, .consent input:focus-visible, .consent a:focus-visible { outline: 2px solid var(--dusk); outline-offset: 3px; }
+.consent-title { margin: 0 36px 12px 0; font: 500 21px/1.25 var(--serif); letter-spacing: 0; color: var(--ink); }
+.consent-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
+.consent-close:hover { background: var(--peach-50); }
+.consent-close svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.consent-option { display: grid; grid-template-columns: 20px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--hair); }
+.consent-option input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--dusk); }
+.consent-option label { font-weight: 600; color: var(--ink); cursor: pointer; }
+.consent-about { margin: 2px 0 0; font-size: 14px; color: var(--ink-2); }
+.consent-gpc { padding: 10px 12px; border-radius: 12px; background: var(--lav-50); color: var(--lav-ink); margin: 0 0 4px; }
+.consent-note { margin: 12px 0 14px; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 14px; color: var(--ink-2); }
+footer a[href="privacy.html#your-choices"] { white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .consent { animation: consent-in 240ms var(--ease-out); }
+  @keyframes consent-in { from { opacity: 0; transform: translateY(12px); } }
+}
+@media (max-width: 760px) {
+  .consent { left: 12px; right: 12px; bottom: 12px; width: auto; max-height: 70vh; padding: 16px 16px 14px; font-size: 14.5px; }
+  .consent-ask .consent-buttons .consent-btn { flex: 1; }
+}
+/* ── end of the consent block ── */
 </style>
 </head>
 <body>
@@ -538,7 +570,7 @@ html.has-offer #dl-btn { scroll-margin-top: calc(var(--nav-clear) + 96px + var(-
 
     <div class="mobile-note" id="mobile-note" hidden><p><b>On a phone?</b> Clavis Encrypt runs on Windows and Linux computers. We'll email you the download link so it's waiting when you're at your PC. Already have a <code>.enc</code> file? <a href="open.html" data-goatcounter-click="phone-open-enc">Open it in your browser</a>. Need to send one? <a href="encrypt.html" data-goatcounter-click="phone-encrypt-web">Encrypt a file in your browser</a>.</p><p class="mobile-actions"><button type="button" class="btn-quiet" id="copy-dl-link" data-goatcounter-click="phone-copy-link" data-goatcounter-title="Download: copy link (phone)">Copy link</button></p><p>Want Clavis on your Android phone? <a data-goatcounter-click="android-waitlist" data-goatcounter-title="Android waitlist" href="mailto:hello@clavisenc.com?subject=Clavis%20for%20Android%20%E2%80%94%20waitlist&amp;body=Please%20tell%20me%20when%20Clavis%20is%20on%20Android.">Join the waitlist</a> — one email to <a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a>, and we'll tell you if it happens.</p></div>
 
-    <form class="signup" id="signup" hidden data-phone-only action="https://94ecc37e.sibforms.com/serve/MUIFAODh8yM-0OEUwziXyrPNw4kpzT7bHTSADiC84_5zFwjzX2fUgCBFBU4r4JueOJjNYSUH8d6eCTMR_2Ki_KfVzYmofwCwModeDBUfGA9SxeN22TEnZG8E3ymq1sKP7NxpC86mSHewfDShuBvMDMZlGaYFIbexM7Z98H7TTPsuOyHu4BEdBws5pk4OM4VmCZ88eg1bjLjkIJvEWA==" method="POST" data-signup="signup-download" data-track="signup-download" novalidate>
+    <form class="signup" id="signup" data-clarity-mask="True" hidden data-phone-only action="https://94ecc37e.sibforms.com/serve/MUIFAODh8yM-0OEUwziXyrPNw4kpzT7bHTSADiC84_5zFwjzX2fUgCBFBU4r4JueOJjNYSUH8d6eCTMR_2Ki_KfVzYmofwCwModeDBUfGA9SxeN22TEnZG8E3ymq1sKP7NxpC86mSHewfDShuBvMDMZlGaYFIbexM7Z98H7TTPsuOyHu4BEdBws5pk4OM4VmCZ88eg1bjLjkIJvEWA==" method="POST" data-signup="signup-download" data-track="signup-download" novalidate>
       <p class="signup-title">Not at your PC right now?</p>
       <p class="signup-text">Leave your email and we'll send you the download link, plus a note when there's a new version. Nothing else.</p>
       <div class="signup-row">
@@ -715,7 +747,7 @@ html.has-offer #dl-btn { scroll-margin-top: calc(var(--nav-clear) + 96px + var(-
      setup email. Brevo form "Downloads". Never blocks the download.
      -->
 <dialog class="dl-gate dl-gate--toast" id="dl-gate" aria-labelledby="dl-gate-title">
-  <form class="signup" id="dl-signup" action="https://94ecc37e.sibforms.com/serve/MUIFAN8ViGh359cWMNdVXrp8WV1oNioazxb1rI_IBNjYewJjLzGj0APN1ETPohRaSn5hwrwaezPoqF1KxJjp8P5u44Qw8V7wWDpdp_Ee9DsUmZ10IxfBZPMyf-aNHvnfsFL_t6CwXnstJbPGu-LIfEt_xyZN90gJUOSjjZG8J4CM-T4iqVjEORkpi4pN-uyM5SOax2REozLlnu9_tQ==" data-action="https://94ecc37e.sibforms.com/serve/MUIFAN8ViGh359cWMNdVXrp8WV1oNioazxb1rI_IBNjYewJjLzGj0APN1ETPohRaSn5hwrwaezPoqF1KxJjp8P5u44Qw8V7wWDpdp_Ee9DsUmZ10IxfBZPMyf-aNHvnfsFL_t6CwXnstJbPGu-LIfEt_xyZN90gJUOSjjZG8J4CM-T4iqVjEORkpi4pN-uyM5SOax2REozLlnu9_tQ==" method="POST" data-gate novalidate>
+  <form class="signup" id="dl-signup" data-clarity-mask="True" action="https://94ecc37e.sibforms.com/serve/MUIFAN8ViGh359cWMNdVXrp8WV1oNioazxb1rI_IBNjYewJjLzGj0APN1ETPohRaSn5hwrwaezPoqF1KxJjp8P5u44Qw8V7wWDpdp_Ee9DsUmZ10IxfBZPMyf-aNHvnfsFL_t6CwXnstJbPGu-LIfEt_xyZN90gJUOSjjZG8J4CM-T4iqVjEORkpi4pN-uyM5SOax2REozLlnu9_tQ==" data-action="https://94ecc37e.sibforms.com/serve/MUIFAN8ViGh359cWMNdVXrp8WV1oNioazxb1rI_IBNjYewJjLzGj0APN1ETPohRaSn5hwrwaezPoqF1KxJjp8P5u44Qw8V7wWDpdp_Ee9DsUmZ10IxfBZPMyf-aNHvnfsFL_t6CwXnstJbPGu-LIfEt_xyZN90gJUOSjjZG8J4CM-T4iqVjEORkpi4pN-uyM5SOax2REozLlnu9_tQ==" method="POST" data-gate novalidate>
     <button class="dl-gate-x" type="button" aria-label="Close">&times;</button>
     <p class="signup-title" id="dl-gate-title">Your download has started</p>
     <p class="signup-text">Want a 2-minute setup guide by email? <span class="dl-gate-opt">(optional)</span> One short how-to for your first two minutes. We never sell your address.</p>
@@ -764,6 +796,6 @@ html.has-offer #dl-btn { scroll-margin-top: calc(var(--nav-clear) + 96px + var(-
   requestAnimationFrame(onScroll);
 })();
 </script>
-<script src="assets/js/site.js?v=41a23dc904" defer></script>
+<script src="assets/js/site.js?v=b05d271db8" defer></script>
 </body>
 </html>
