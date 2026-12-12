@@ -769,6 +769,36 @@
   window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fit, 150); });
 })();
 
+/* Release notes / Changelog switch at the bottom of release-notes-*.html and changelog.html: the dark pill
+   slides to the side you choose, then that page opens. Choosing the page you're on takes you to its top. */
+(function () {
+  const sw = document.querySelector(".rn-switch");
+  if (!sw) return;
+  const links = [...sw.querySelectorAll("a[data-side]")];
+  const home = sw.dataset.on;
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const choose = side => {
+    sw.dataset.on = side;
+    links.forEach(a => (a.dataset.side === side ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  };
+  links.forEach(a => a.addEventListener("click", e => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab or window: the browser's job
+    e.preventDefault();
+    if (a.dataset.side === home) { window.scrollTo({ top: 0, behavior: still() ? "auto" : "smooth" }); return; }
+    choose(a.dataset.side);
+    if (still()) { location.href = a.href; return; }
+    // A page reached by the switch keeps its fade-in animation's last frame (fully shown), which would win over
+    // the fade-out: drop it first, let the browser take in the change, then fade out while the pill slides.
+    document.documentElement.classList.remove("rn-in");
+    void document.body.offsetWidth;
+    document.body.classList.add("rn-leaving");
+    try { sessionStorage.setItem("rn-switch", a.getAttribute("href")); } catch (err) { /* no fade-in, still fine */ }
+    setTimeout(() => { location.href = a.href; }, 340);
+  }));
+  // Coming back with the Back button, the browser may show this page as it was left: faded, pill moved across.
+  window.addEventListener("pageshow", () => { choose(home); document.body.classList.remove("rn-leaving"); });
+})();
+
 /* Time-limited notices (data-until="YYYY-MM-DD", last day included) hide themselves afterwards,
    so the site never shows an expired offer even if nobody removes it. */
 (function () {

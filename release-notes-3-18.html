@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Letters from Clavis, Issue No. 1: Clavis Encrypt 3.18 release notes</title>
+  <meta name="description" content="Clavis Encrypt 3.18, four releases from 28 November to 7 December 2026: a warm new look, Settings in six tabs, updates signed with a post-quantum signature as well as Ed25519, and a one-minute recovery key upgrade.">
+  <meta name="theme-color" content="#F6F1E9">
+  <meta property="og:title" content="Letters from Clavis, Issue No. 1: calmer to look at, harder to fake">
+  <meta property="og:image" content="https://clavisenc.com/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://clavisenc.com/release-notes-3-18.html">
+  <meta property="og:url" content="https://clavisenc.com/release-notes-3-18.html">
+  <meta property="og:site_name" content="Clavis Encrypt">
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="A warm new look, Settings in six tabs, and updates that carry a post-quantum signature as well as the classic one.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <script>(function (d) { d.classList.add("js");
+    /* reached with the Release notes / Changelog switch (site.js leaves a note, read once): the page fades in */
+    try { var to = sessionStorage.getItem("rn-switch"); if (to) { sessionStorage.removeItem("rn-switch"); if (location.pathname.slice(-to.length) === to) d.classList.add("rn-in"); } } catch (e) {} })(document.documentElement);</script>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-roman-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-italic-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-normal-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=ed3b874fea">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://clavisenc.com/release-notes-3-18.html#article","headline":"Letters from Clavis, Issue No. 1: calmer to look at, harder to fake","description":"Clavis Encrypt 3.18 release notes: a warm new look, Settings in six tabs, double-signed updates and a recovery key upgrade.","datePublished":"2026-12-07","dateModified":"2026-12-12","inLanguage":"en","mainEntityOfPage":"https://clavisenc.com/release-notes-3-18.html","image":"https://clavisenc.com/assets/img/notes/318-new-look-1250.webp","author":{"@type":"Organization","name":"Clavis Encryption","url":"https://clavisenc.com/about.html"},"publisher":{"@type":"Organization","name":"Clavis Encryption","logo":{"@type":"ImageObject","url":"https://clavisenc.com/assets/img/icon-512.png"}},"about":{"@type":"SoftwareApplication","name":"Clavis Encrypt","softwareVersion":"3.18.3","applicationCategory":"SecurityApplication","operatingSystem":"Windows 10, Windows 11, Linux (64-bit)"}}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="wordmark" href="./" aria-label="Clavis Encrypt home"><svg viewBox="66 124 392 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 -6)"><path d="M237.9 188.1A96 96 0 1 0 237.9 323.9" stroke-width="40"/><path d="M170 256H404" stroke-width="36"/><path d="M404 256V316" stroke-width="36"/><path d="M342 256V300" stroke-width="32"/></g></svg>Clavis Encrypt</a>
+    <ul>
+      <li class="hide-s"><a href="./#how">How it works</a></li>
+      <li><a href="./#proof">Security</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li class="hide-s"><a href="blog.html">Guides</a></li>
+      <li class="hide-s"><a href="help.html">Help</a></li>
+    </ul>
+  </nav>
+  </header>
+
+  <main id="main" class="pg-notes">
+    <header class="phead rn-head" id="top">
+      <div class="phead-in">
+        <span class="eyebrow">Letters from Clavis · Issue No. 1</span>
+        <h1 class="display">Calmer to look at, <em>harder to fake.</em></h1>
+        <p class="post-meta">Clavis 3.18 <span class="cl-sep" aria-hidden="true"></span>Four releases, 28 November to 7 December 2026</p>
+      </div>
+    </header>
+
+    <div class="sheet">
+
+      <section class="rn-intro" aria-label="Introduction">
+        <p class="rn-num" aria-hidden="true">3.18</p>
+        <div>
+          <p>Encryption software should feel quiet. You open it, put a file in, and get on with your day. For 3.18 we spent most of our time on how Clavis looks and feels, so each screen makes the next step obvious.</p>
+          <p>We also made the part you never see stronger. Every update now carries two signatures, one of them post-quantum, and Clavis installs it only when both check out.</p>
+        </div>
+      </section>
+
+      <div class="rn-crest" aria-hidden="true"><svg viewBox="66 124 392 240"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 -6)"><path d="M237.9 188.1A96 96 0 1 0 237.9 323.9" stroke-width="40"/><path d="M170 256H404" stroke-width="36"/><path d="M404 256V316" stroke-width="36"/><path d="M342 256V300" stroke-width="32"/></g></svg></div>
+
+      <section class="rn-feat" id="new-look" aria-labelledby="new-look-h">
+        <div class="rn-feat-text">
+          <h2 id="new-look-h">A fresh new look</h2>
+          <p>Clavis now looks like its website: warm paper colours, a navy menu and serif page titles, with a deep navy for dark mode. Each screen has one blue button for its main action. Small animations confirm what happened: the Encrypt, Decrypt and Verify switch slides, each file's lock snaps shut, and the progress bar ends in a green check.</p>
+          <p class="rn-where"><b>Prefer things still?</b> Turn on Settings, Appearance, Reduce motion. Until you do, Clavis follows your system's animation setting.</p>
+          <p class="rn-shipped">In 3.18.0, 28 November</p>
+        </div>
+        <figure class="rn-art rn-plate">
+          <img src="assets/img/notes/318-new-look-1250.webp" srcset="assets/img/notes/318-new-look-760.webp 760w, assets/img/notes/318-new-look-1250.webp 1254w" sizes="(min-width: 1060px) 900px, 92vw" width="1254" height="830" alt="The Clavis Encrypt window in its new look: a navy menu on the left and the Encrypt and Decrypt page on warm paper, with one blue Encrypt now button." loading="lazy">
+        </figure>
+      </section>
+
+      <div class="rn-crest" aria-hidden="true"><svg viewBox="66 124 392 240"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 -6)"><path d="M237.9 188.1A96 96 0 1 0 237.9 323.9" stroke-width="40"/><path d="M170 256H404" stroke-width="36"/><path d="M404 256V316" stroke-width="36"/><path d="M342 256V300" stroke-width="32"/></g></svg></div>
+
+      <section class="rn-feat" id="signed-twice" aria-labelledby="signed-twice-h">
+        <div class="rn-feat-text">
+          <h2 id="signed-twice-h">Updates, signed twice</h2>
+          <p>Each update now carries a post-quantum signature (ML-DSA-87) next to the Ed25519 one, and Clavis installs it only if both are valid. A fake update would have to break both. This covers the Windows installer and ZIP versions; the Microsoft Store and Linux versions are updated by the Store and by the new .deb, as before.</p>
+          <p class="rn-shipped">In 3.18.3, 7 December</p>
+        </div>
+        <div class="rn-art rn-pair">
+          <div class="rn-card">
+            <h3>Two checks before every update</h3>
+            <p>Both signatures are checked on your PC before anything is installed.</p>
+            <div class="rn-ui" role="img" aria-label="Illustration: an update to Clavis 3.18.3 with two valid signatures, Ed25519 and ML-DSA-87.">
+              <div class="rn-ui-file">Clavis-Setup.exe <span>3.18.3</span></div>
+              <div class="rn-sig"><i></i>Ed25519<small>Valid</small></div>
+              <div class="rn-sig"><i></i>ML-DSA-87, post-quantum<small>Valid</small></div>
+              <p class="rn-sig-note">Installs only when both are valid.</p>
+            </div>
+          </div>
+          <div class="rn-card">
+            <h3>An older recovery key, upgraded in a minute</h3>
+            <p>If a vault's recovery key was made before Clavis 3.3, Clavis now offers to replace it with a post-quantum one (X25519 and ML-KEM-768 together) after you unlock that vault. Write the new key down: the old one stops working.</p>
+            <p class="rn-where" style="text-align:left;margin:16px 0 0;font-size:17px"><b>Where:</b> Settings, Backup &amp; recovery, Upgrade. Remind me later asks again in 14 days.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="rn-crest" aria-hidden="true"><svg viewBox="66 124 392 240"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 -6)"><path d="M237.9 188.1A96 96 0 1 0 237.9 323.9" stroke-width="40"/><path d="M170 256H404" stroke-width="36"/><path d="M404 256V316" stroke-width="36"/><path d="M342 256V300" stroke-width="32"/></g></svg></div>
+
+      <section class="rn-feat" id="settings" aria-labelledby="settings-h">
+        <div class="rn-feat-text">
+          <h2 id="settings-h">Settings you can find your way around</h2>
+          <p>Settings now has six tabs, so each setting is easier to find. Save and Cancel still cover every tab, and Ctrl+Tab moves between them. On the Security tab, you can now choose whether encrypted files keep their real name. Hiding it stays the default.</p>
+          <p class="rn-shipped">In 3.18.2, 5 December</p>
+        </div>
+        <div class="rn-art rn-pair">
+          <div class="rn-card">
+            <h3>Six tabs</h3>
+            <p>General, Appearance, Security, Backup &amp; recovery, License and Updates.</p>
+            <div class="rn-ui" role="img" aria-label="Illustration: the six Settings tabs, with Security selected.">
+              <div class="rn-tabs"><span>General</span><span>Appearance</span><span class="on">Security</span><span>Backup &amp; recovery</span><span>License</span><span>Updates</span></div>
+              <div class="rn-radio"><i class="on"></i>Hide the real name<small>Each file gets a random name, like <code>3f9c….enc</code></small></div>
+              <div class="rn-radio"><i></i>Keep the real name<small><code>report.pdf</code> becomes <code>report.pdf.enc</code></small></div>
+            </div>
+          </div>
+          <div class="rn-card">
+            <h3>Real names, if you want them</h3>
+            <p>Keeping the real name makes files easier to find, but anyone who can see the folder can read the names. Files you already encrypted keep the names they have. On the command line, <code>clavis-cli</code> follows this setting, or use <code>--keep-name</code> or <code>--hide-name</code> for one run.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="rn-crest" aria-hidden="true"><svg viewBox="66 124 392 240"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 -6)"><path d="M237.9 188.1A96 96 0 1 0 237.9 323.9" stroke-width="40"/><path d="M170 256H404" stroke-width="36"/><path d="M404 256V316" stroke-width="36"/><path d="M342 256V300" stroke-width="32"/></g></svg></div>
+
+      <section class="rn-else" aria-labelledby="else-h">
+        <h2 class="rn-else-h" id="else-h">What else is new</h2>
+        <div class="rn-grid">
+          <article class="rn-small">
+            <h3>Try Pro free for 7 days</h3>
+            <p>On Clavis Free, a link at the bottom of the menu opens the free trial page with This PC's code already filled in. One trial per PC, no card or account.</p>
+            <p class="rn-shipped">In 3.18.2</p>
+          </article>
+          <article class="rn-small">
+            <h3>Send feedback from the app</h3>
+            <p>Press Feedback at the bottom of the menu. Clavis sends your message, your email if you give one, the app version, its language and whether it's Windows or Linux, and only when you press Send. A bug report can attach the app's log with file and folder names removed first.</p>
+            <p class="rn-shipped">In 3.18.2</p>
+          </article>
+          <article class="rn-small">
+            <h3>A PC code isn't a license key</h3>
+            <p>Paste This PC's code into the license box and Clavis now says so, with a button that opens the trial page with the code filled in.</p>
+            <p class="rn-shipped">In 3.18.3</p>
+          </article>
+          <article class="rn-small">
+            <h3>Fill in from Clavis</h3>
+            <p>On the <a href="trial.html">free trial page</a>, one click fills in This PC's code from the Clavis installed on your Windows or Linux PC.</p>
+            <p class="rn-shipped">In 3.18.3</p>
+          </article>
+        </div>
+        <div class="rn-fixes">
+          <h3>Fixed</h3>
+          <ul>
+            <li>Buttons that showed as plain text in 3.18.0, such as Cancel and Continue in Select Vault. <span class="rn-shipped">3.18.1</span></li>
+            <li>Secure Notes: pressing Save now shows your note ready to read, with its linked files and people. <span class="rn-shipped">3.18.1</span></li>
+            <li>Dark mode: a blue button you can't press yet now looks dimmed. <span class="rn-shipped">3.18.2</span></li>
+            <li>Settings, License in Hindi and Tamil: This PC's code shows its words, and its Copy button no longer slips under the text below it. <span class="rn-shipped">3.18.2</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="rn-crest" aria-hidden="true"><svg viewBox="66 124 392 240"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 -6)"><path d="M237.9 188.1A96 96 0 1 0 237.9 323.9" stroke-width="40"/><path d="M170 256H404" stroke-width="36"/><path d="M404 256V316" stroke-width="36"/><path d="M342 256V300" stroke-width="32"/></g></svg></div>
+
+      <section class="rn-close" aria-label="More">
+        <p>Every change, release by release, is in the <a href="changelog.html">changelog</a>.</p>
+        <p>What should we build next? Press Feedback at the bottom of the menu in Clavis, or write to <a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a>.</p>
+        <p class="rn-sign">Until the next letter,<br><em>Clavis Encryption</em></p>
+      </section>
+
+      <nav class="rn-past" aria-labelledby="past-h">
+        <h2 id="past-h">Earlier releases</h2>
+        <ol>
+          <li><a href="changelog.html#v3-17-0"><span class="cl-ver">3.17</span><span class="rn-past-t">Links in Secure Notes</span><time datetime="2026-11-28">28 Nov</time></a></li>
+          <li><a href="changelog.html#v3-16-0"><span class="cl-ver">3.16</span><span class="rn-past-t">Decrypting folders is free</span><time datetime="2026-10-26">26 Oct</time></a></li>
+          <li><a href="changelog.html#v3-15-0"><span class="cl-ver">3.15</span><span class="rn-past-t">Team folders</span><time datetime="2026-10-19">19 Oct</time></a></li>
+          <li><a href="changelog.html#v3-14-0"><span class="cl-ver">3.14</span><span class="rn-past-t">Clavis on a USB stick</span><time datetime="2026-10-18">18 Oct</time></a></li>
+          <li><a href="changelog.html#v3-13-0"><span class="cl-ver">3.13</span><span class="rn-past-t">Find sensitive files</span><time datetime="2026-10-14">14 Oct</time></a></li>
+        </ol>
+      </nav>
+
+    </div>
+
+    <section class="cta">
+      <div class="wrap">
+        <img class="mark" src="assets/img/icon-192.png" alt="" width="104" height="104">
+        <h2 class="h2">Try Clavis <em>3.18.</em></h2>
+        <p class="lede">Free to download for Windows and Linux. Already installed? It updates itself: Settings, Updates, Check now.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="download.html">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>
+            Download free
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="rn-switch" data-on="notes" aria-label="Letters and changelog">
+    <a href="release-notes-3-18.html" data-side="notes" aria-current="page">Letters</a>
+    <a href="changelog.html" data-side="changelog">Changelog</a>
+    <span class="rn-switch-thumb" aria-hidden="true"></span>
+  </nav>
+
+  <footer>
+    <div class="wrap">
+      <div class="fcols">
+        <div><a class="wordmark" href="./"><svg viewBox="66 124 392 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 -6)"><path d="M237.9 188.1A96 96 0 1 0 237.9 323.9" stroke-width="40"/><path d="M170 256H404" stroke-width="36"/><path d="M404 256V316" stroke-width="36"/><path d="M342 256V300" stroke-width="32"/></g></svg>Clavis Encrypt</a><p class="tagline">File encryption that stays on your PC. For Windows and Linux.</p></div>
+        <div><p class="fh">Product</p><a href="./">Home</a><a href="download.html">Download</a><a href="pricing.html">Pricing</a><a href="changelog.html">Changelog</a><a href="teams.html">For teams</a><a href="encrypt.html">Encrypt online</a><a href="open.html">Open a file</a></div>
+        <div><p class="fh">Help</p><a href="help.html">Help centre</a><a href="help-install.html">Installing</a><a href="help-recovery-key.html">Recovery key</a><a href="help-open-files.html">Opening encrypted files</a><a href="blog.html">Guides</a></div>
+        <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
+        <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
+      </div>
+      <div class="legal"><span>© <span data-year>2026</span> Clavis Encryption</span><span><a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a> · version <span data-release="version">3.18.3</span></span></div>
+    </div>
+    <p class="bigmark" aria-hidden="true">Clavis</p>
+  </footer>
+
+  <script src="assets/js/site.js?v=0acef7271f" defer></script>
+</body>
+</html>
