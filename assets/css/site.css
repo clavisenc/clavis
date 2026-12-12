@@ -306,6 +306,22 @@ footer { position: relative; z-index: 2; margin-top: -48px; padding: 72px 0 0; o
 .ctx-arrow::after { content: ""; position: absolute; right: 62px; top: 9px; border: 6px solid transparent; border-right: 10px solid var(--mark); border-left: 0; }
 .ctx-demo figcaption { flex-basis: 100%; margin-top: 22px; font-size: 14.5px; color: var(--ink-2); }
 
+/* the BitLocker recovery screen illustration (blog): real text, so it reflows and stays readable on a phone */
+.bls-fig { margin: 28px 0 30px; }
+.bls { padding: clamp(20px, 4.5vw, 44px) clamp(18px, 4.5vw, 48px); border-radius: 16px; background: #1F66B1; color: #fff;
+  font: 400 clamp(13px, 1.55vw, 15.5px)/1.55 var(--win); box-shadow: var(--sh-card); }
+.post .bls p { margin: 0 0 1.15em; color: #fff; font: inherit; }
+.post .bls .bls-h { margin-bottom: .35em; font-size: 2.1em; font-weight: 300; line-height: 1.15; }
+.post .bls .bls-sub { margin-bottom: .55em; font-size: 1.15em; }
+.bls-input { max-width: 30em; height: 1.9em; margin: 0 0 1.7em; background: #CFCFCF; }
+.bls mark { padding: 0 .2em; border-radius: 3px; background: var(--peach); color: #2A1A12; }
+.bls-id { overflow-wrap: anywhere; }
+.bls-ind { display: inline-block; padding-left: 1em; }
+.bls-n { display: inline-block; width: 1.6em; height: 1.6em; margin-left: .4em; border-radius: 50%; background: #fff; color: #1F66B1;
+  font: 700 .8em/1.6em var(--sans); text-align: center; vertical-align: .1em; }
+.post .bls .bls-keys { margin: 1.9em 0 0; font-size: 1.1em; }
+.bls-fig figcaption { margin-top: 12px; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+
 /* questions: the homepage's FAQ, with the plus drawn in CSS (BuildSite reads these details as they are) */
 .faq details { border-bottom: 1px solid var(--hair); }
 .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0;
@@ -592,7 +608,7 @@ main.cta .h2 { font-size: clamp(40px, 5vw, 64px); }
    ========================================================================== */
 @media (min-width: 1000px) {
   /* wide tables, screenshots and terminals step out of the reading column */
-  .post > .table-wrap, .post > .term, .post > pre, .post > .ctx-demo { margin-left: -60px; margin-right: -60px; }
+  .post > .table-wrap, .post > .term, .post > pre, .post > .ctx-demo, .post > .bls-fig { margin-left: -60px; margin-right: -60px; }
   .help-shot { margin-left: -100px; margin-right: -100px; }
   .help-shot .help-steps { margin-left: 100px; margin-right: 100px; }
 }
