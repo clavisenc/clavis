@@ -66,6 +66,7 @@
       Later, start it from the Start menu or the desktop shortcut.</li>
 </ol>
 <p>Prefer not to install? The <strong>portable ZIP</strong> on the same page runs anywhere: unzip it and start <code>Clavis.exe</code>.</p>
+<p>Use winget (Windows Package Manager)? <code>winget install ClavisEncryption.ClavisEncrypt</code> installs it just for you, without administrator rights, and <code>winget uninstall ClavisEncryption.ClavisEncrypt</code> removes it.</p>
 <p>Use <a href="https://community.chocolatey.org/packages/clavis-encrypt">Chocolatey</a>? In an administrator PowerShell, <code>choco install clavis-encrypt</code> installs the same setup file silently (after checking its SHA-256), and <code>choco uninstall clavis-encrypt</code> removes it.</p>
 <div class="callout"><b>Check your download.</b> The download page lists a SHA-256 checksum for every file. In PowerShell,
 <code>Get-FileHash .\Clavis-Setup.exe</code> should print the same value.</div>
