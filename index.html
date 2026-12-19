@@ -249,6 +249,10 @@ html.has-offer section[id] { scroll-margin-top: calc(84px + var(--offer-h, 38px)
 .hero-cta .facts { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
 .hero-cta .facts a { color: var(--ink); }
 .hero-cta .facts, .closing .cta-inline p { text-wrap: balance; }
+/* the door for offices: one quiet line under the facts, its link as strong as theirs */
+.hero-cta .office { margin: 14px auto 0; max-width: 62ch; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); text-wrap: balance; }
+.hero-cta .office a { display: inline-block; padding: 10px 4px; margin: -10px -4px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: rgba(var(--ink-rgb), .35); text-underline-offset: .25em; white-space: nowrap; }
+.hero-cta .office a:hover { text-decoration-color: var(--ink); }
 
 /* ---------- live app window: a faithful redraw of the real Clavis window, set in a glass frame (Sunlit) ---------- */
 .stage { position: relative; width: min(856px, 100%); margin: 36px auto 0; }
@@ -1025,6 +1029,7 @@ footer a[href="privacy.html#your-choices"] { white-space: nowrap; }
     </ul>
     <p class="facts desk">Windows&nbsp;10 and&nbsp;11 · <span class="nw">64-bit</span> · <span data-release="size" class="nw">43 MB</span> · <span class="nw">version <span data-release="version">3.18.3</span></span><span class="brk"><span class="sep"> · </span><span class="nw">also on the <a href="https://apps.microsoft.com/detail/9PCWJ9HG0TNN">Microsoft Store</a></span> <span class="nw">and <a href="download.html#linux">Linux</a></span></span></p>
     <p class="facts phone">Clavis runs on Windows and <a href="download.html#linux">Linux</a> PCs <span class="brk"><span class="sep">· </span><button class="copy" type="button" data-copy-url="https://clavisenc.com/download.html">Copy link</button> · <a href="download.html">Download anyway</a></span></p>
+    <p class="office">Run a small office? Lock client folders on every PC and in OneDrive, <span class="nw">$34 per person, once.</span> <a href="for-tax-firms.html?ref=home-hero" data-goatcounter-click="home-offices" data-goatcounter-title="Home: Clavis for offices">Clavis for offices&nbsp;&#8594;</a></p>
   </div>
 
   <div class="stage" id="stage">
@@ -1426,15 +1431,15 @@ footer a[href="privacy.html#your-choices"] { white-space: nowrap; }
         <a class="btn-quiet more-link" href="pricing.html#pro">Get Pro <span aria-hidden="true">→</span></a>
       </article>
       <article class="plan rv d2" id="premium">
-        <div class="top"><h3>Premium</h3><span class="tag">For cloud and teams</span></div>
+        <div class="top"><h3>Premium</h3><span class="tag">For offices and teams</span></div>
         <p class="who">Everything in Pro, plus:</p>
         <div class="price">$34 <small>once</small></div>
         <ul>
-          <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.3 5.3 10.5 12 3.8" fill="none" stroke="#4E6146" stroke-width="1.7" stroke-linecap="round"/></svg>Share by Clavis ID: no password to pass along</li>
-          <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.3 5.3 10.5 12 3.8" fill="none" stroke="#4E6146" stroke-width="1.7" stroke-linecap="round"/></svg>Team folders in OneDrive, Google Drive, Dropbox or a network drive, each person with their own key</li>
-          <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.3 5.3 10.5 12 3.8" fill="none" stroke="#4E6146" stroke-width="1.7" stroke-linecap="round"/></svg>Encrypt to cloud folders, and backups</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.3 5.3 10.5 12 3.8" fill="none" stroke="#4E6146" stroke-width="1.7" stroke-linecap="round"/></svg>Send a file to a colleague or client without sharing a password</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.3 5.3 10.5 12 3.8" fill="none" stroke="#4E6146" stroke-width="1.7" stroke-linecap="round"/></svg>One locked client folder for the whole office, in OneDrive, Google Drive, Dropbox or a network drive, each person with their own key</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.3 5.3 10.5 12 3.8" fill="none" stroke="#4E6146" stroke-width="1.7" stroke-linecap="round"/></svg>Encrypt straight into your cloud folder, so the copies there stay locked if a cloud password is phished</li>
           <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.3 5.3 10.5 12 3.8" fill="none" stroke="#4E6146" stroke-width="1.7" stroke-linecap="round"/></svg><span>Command line <small class="iv">installer version</small></span></li>
-          <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.3 5.3 10.5 12 3.8" fill="none" stroke="#4E6146" stroke-width="1.7" stroke-linecap="round"/></svg>Previous versions of edited files</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.3 5.3 10.5 12 3.8" fill="none" stroke="#4E6146" stroke-width="1.7" stroke-linecap="round"/></svg>Undo a bad edit: earlier versions of files you edit, for 90 days</li>
         </ul>
         <a class="btn-quiet more-link" href="pricing.html#premium">Get Premium <span aria-hidden="true">→</span></a>
       </article>
@@ -1445,7 +1450,7 @@ footer a[href="privacy.html#your-choices"] { white-space: nowrap; }
       <span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.3 5.3 10.5 12 3.8" fill="none" stroke="#4E6146" stroke-width="1.7" stroke-linecap="round"/></svg><span><a href="trial.html?ref=index">Get a free 7-day trial key</a> first</span></span>
       <span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.3 5.3 10.5 12 3.8" fill="none" stroke="#4E6146" stroke-width="1.7" stroke-linecap="round"/></svg>Move from Pro to Premium by paying only the difference</span>
     </div>
-    <p class="teams rv">Buying for a team? 15% off <span class="nw">3–9 licences</span>, 25% off <span class="nw">10–24</span>. <a href="teams.html">Team prices →</a></p>
+    <p class="teams rv">Buying for an office? <span class="nw">$28.90 per person</span> from 3 and <span class="nw">$25.50 from 10</span>, with an invoice. <a href="teams.html">Office prices →</a></p>
   </div>
 </section>
 
@@ -1497,7 +1502,7 @@ footer a[href="privacy.html#your-choices"] { white-space: nowrap; }
   <div class="wrap">
     <div class="fcols">
       <div><a class="wordmark" href="./"><svg viewBox="66 124 392 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 -6)"><path d="M237.9 188.1A96 96 0 1 0 237.9 323.9" stroke-width="40"/><path d="M170 256H404" stroke-width="36"/><path d="M404 256V316" stroke-width="36"/><path d="M342 256V300" stroke-width="32"/></g></svg>Clavis Encrypt</a><p class="tagline">File encryption that stays on your PC. For Windows and Linux.</p></div>
-      <div><p class="fh">Product</p><a href="./">Home</a><a href="download.html">Download</a><a href="pricing.html">Pricing</a><a href="changelog.html">Changelog</a><a href="teams.html">For teams</a><a href="encrypt.html">Encrypt online</a><a href="open.html">Open a file</a></div>
+      <div><p class="fh">Product</p><a href="./">Home</a><a href="download.html">Download</a><a href="pricing.html">Pricing</a><a href="changelog.html">Changelog</a><a href="teams.html">For teams</a><a href="for-tax-firms.html">For tax firms</a><a href="encrypt.html">Encrypt online</a><a href="open.html">Open a file</a></div>
       <div><p class="fh">Help</p><a href="help.html">Help centre</a><a href="help-install.html">Installing</a><a href="help-recovery-key.html">Recovery key</a><a href="help-open-files.html">Opening encrypted files</a><a href="blog.html">Guides</a></div>
       <div><p class="fh">Company</p><a href="about.html">About</a><a href="security.html">Security</a><a href="mailto:hello@clavisenc.com">Contact</a></div>
       <div><p class="fh">Legal</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>

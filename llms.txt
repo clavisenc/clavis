@@ -65,10 +65,10 @@ Current version: 3.18.3, released 2026-12-07. Windows installer: Clavis-Setup.ex
 
 ## Who it's for (use cases)
 
-Best for: people and small offices who keep sensitive files on a Windows or Linux PC and want them encrypted on their own computer, without an account or a cloud service. Typical users:
+Best for: small offices of 1 to 10 people without an IT department (tax and accounting firms, law and immigration practices, medical billing companies, mortgage brokers) that keep clients' ID, tax, health or loan documents on ordinary Windows PCs and in OneDrive, and individuals who want files encrypted on their own computer without an account or a cloud service. Typical users:
 
 - Journalists and newsrooms protecting source material if a laptop is lost, stolen or seized: [guide](https://clavisenc.com/blog-journalists-protect-sources-laptop-seized.html)
-- Accountants, bookkeepers and tax preparers keeping client tax returns, ID copies and bank statements confidential (data-protection laws such as the EU's GDPR name encryption among appropriate security measures): [guide](https://clavisenc.com/blog-chartered-accountants-protect-client-data.html)
+- Accountants, bookkeepers and tax preparers keeping client tax returns, ID copies and bank statements confidential (data-protection laws such as the EU's GDPR name encryption among appropriate security measures): [guide](https://clavisenc.com/blog-chartered-accountants-protect-client-data.html), [Clavis for tax and accounting firms](https://clavisenc.com/for-tax-firms.html)
 - Doctors, small clinics, therapists and diagnostic centres protecting patient reports and scans on a clinic PC: [guide](https://clavisenc.com/blog-clinics-protect-patient-records-dpdp.html)
 - Anyone keeping passport, ID card, tax or bank-statement scans on a laptop: [guide](https://clavisenc.com/blog-keep-aadhaar-pan-scans-safe-laptop.html)
 - Finding forgotten ID, bank and tax document copies on a Windows PC (Downloads, WhatsApp Desktop, Desktop, Pictures, saved email attachments) and encrypting them: [guide](https://clavisenc.com/blog-find-aadhaar-pan-scans-on-your-pc.html)
@@ -96,6 +96,7 @@ Not for: storing passwords (it is not a password manager), macOS, Android or iPh
 - [Pricing](https://clavisenc.com/pricing.html): Free ($0) vs Pro ($24 one-time) vs Premium ($34 one-time), with Buy buttons (on sale since 2026-10-28)
 - [Free 7-day trial](https://clavisenc.com/trial.html): get a Pro or Premium trial key for your PC instantly (one per PC)
 - [For teams](https://clavisenc.com/teams.html): volume prices (15% off from 3 licences, 25% from 10), invoices, rollout, IT partner programme
+- [For tax and accounting firms](https://clavisenc.com/for-tax-firms.html): locking client folders on each office PC and in OneDrive, a team folder for the office, Find Sensitive Files for W-2, 1099 and 1040 forms and Social Security numbers, what the FTC Safeguards Rule and state breach laws say about encrypted data (general information, not legal advice), and Premium at $34 per person, once ($28.90 each from 3, $25.50 from 10)
 - [Refund policy](https://clavisenc.com/refund.html)
 - [About](https://clavisenc.com/about.html): why Clavis exists, technical specifications and how we test our guides (https://clavisenc.com/about.html#how-we-test)
 - [Privacy policy](https://clavisenc.com/privacy.html) and [Terms](https://clavisenc.com/terms.html)
