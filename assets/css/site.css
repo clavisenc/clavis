@@ -1416,21 +1416,50 @@ html:not(.js) .pg-office .qty { display: none; }
 .pg-trial .tips-opt { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; line-height: 1.5; color: var(--ink); cursor: pointer; }
 .pg-trial .tips-opt input { margin: 3px 0 0; width: 18px; height: 18px; flex: none; accent-color: var(--dusk); }
 .pg-trial .tips-opt input:focus-visible { outline: 2px solid var(--dusk); outline-offset: 3px; }
-.pg-trial .tips-more { display: grid; gap: 8px; min-width: 0; padding-left: 30px; }
-.pg-trial .tips-more label { font-weight: 600; color: var(--ink); }
-.pg-trial .tips-more input { width: 100%; max-width: 360px; height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--edge); background: #fff;
-  font: 400 17px/1.2 var(--sans); color: var(--ink); }
-.pg-trial .tips-more input:focus-visible { outline: 2px solid var(--dusk); outline-offset: 2px; border-color: transparent; }
 .pg-trial .tips-small { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-3); }
 .pg-trial .tips-small a { color: var(--ink-2); }
 .pg-trial .trial-ok, .pg-trial .trial-done .trial-tips-note, .pg-trial .trial-app-note { margin: 0 0 14px; padding: 12px 16px; border-radius: 12px; background: var(--sage-50); color: var(--sage-ink); font-size: 15px; line-height: 1.55; }
 .pg-trial .trial-ok { margin: 18px 0 0; }
 .pg-trial .trial-app-note { margin: 0; }
+/* Trial page v2: the message next to the code box, the 12-second hint, "Email me this key", the prices, the phone box */
+.trial-form .trial-code-msg { margin: 0; }
+.trial-form input[aria-invalid=true] { border-color: var(--rose-ink); box-shadow: 0 0 0 1px var(--rose-ink); }
+.pg-trial .trial-app-hint p { margin: 0 0 10px; }
+.pg-trial .trial-app-hint p:last-child { margin: 0; }
+.pg-trial .trial-hint-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.pg-trial .trial-hint-actions .btn { height: 44px; padding: 0 18px; font-size: 15px; }
+.pg-trial .trial-mail { display: grid; gap: 8px; min-width: 0; margin: 18px 0 14px; padding: 18px 18px 16px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--hair); }
+.pg-trial .trial-mail[hidden] { display: none; }
+.pg-trial .trial-mail > label { font-weight: 600; color: var(--ink); }
+.pg-trial .trial-opt { font-weight: 400; color: var(--ink-3); }
+.pg-trial .trial-mail-row, .pg-trial .trial-phone-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.pg-trial .trial-mail input[type=email], .pg-trial .trial-phone input[type=email] { flex: 1 1 240px; min-width: 0; max-width: 380px; height: 48px; padding: 0 16px; border-radius: 12px;
+  border: 1px solid var(--edge); background: #fff; font: 400 17px/1.2 var(--sans); color: var(--ink); }
+.pg-trial .trial-mail input[type=email]:focus-visible, .pg-trial .trial-phone input[type=email]:focus-visible { outline: 2px solid var(--dusk); outline-offset: 2px; border-color: transparent; }
+.pg-trial .trial-mail .btn, .pg-trial .trial-phone .btn-primary { height: 48px; padding: 0 20px; font-size: 16px; margin: 0; }
+.pg-trial .trial-mail .trial-tips { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--hair); }
+.pg-trial .trial-mail-msg, .pg-trial .trial-phone-msg { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--sage-50); color: var(--sage-ink); font-size: 15px; line-height: 1.5; }
+.pg-trial .trial-mail-msg[data-kind=error], .pg-trial .trial-phone-msg[data-kind=error] { background: var(--rose-50); color: var(--rose-ink); }
+.pg-trial .trial-buy { margin: 6px 0 4px; padding-top: 16px; border-top: 1px solid var(--hair); }
+.pg-trial .trial-buy-line { margin: 0 0 10px; }
+.pg-trial .trial-buy .btn-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin: 0 0 6px; }
+.pg-trial .trial-buy .plan-cta { white-space: nowrap; }
+.pg-trial .trial-compare { color: var(--ink-2); font-size: 15.5px; }
+.pg-trial .trial-phone { display: grid; gap: 10px; min-width: 0; margin: 18px 0 4px; padding: 18px 18px 16px; border-radius: 16px; background: var(--light); box-shadow: inset 0 0 0 1px var(--hair); }
+.pg-trial .trial-phone[hidden] { display: none; }
+.pg-trial .trial-phone .signup-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.pg-trial .trial-phone .signup-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pg-trial .trial-phone-title { margin: 0; font-size: 16.5px; line-height: 1.5; color: var(--ink); }
+.pg-trial .trial-phone-opt { font-size: 14.5px; }
 @media (max-width: 600px) {
   .post .trial-card { padding: 24px 20px 20px; }
   .trial-form fieldset { grid-template-columns: 1fr; }
   .trial-form .btn-primary, .post .trial-done .btn-row > * { width: 100%; }
-  .pg-trial .tips-more { padding-left: 0; }
+  .pg-trial .trial-mail { padding: 16px 14px 14px; }
+  .pg-trial .trial-mail input[type=email], .pg-trial .trial-phone input[type=email], .pg-trial .trial-mail .btn, .pg-trial .trial-phone .btn-primary { flex: 1 1 100%; max-width: none; width: 100%; }
+  .pg-trial .trial-buy .btn-row { display: grid; justify-items: stretch; }
+  .pg-trial .trial-compare { text-align: center; }
+  .pg-trial .trial-hint-actions .btn { flex: 1 1 100%; }
 }
 
 /* ── Analytics consent and "Cookie settings" (site.js). The same block is in site.css, index.html,

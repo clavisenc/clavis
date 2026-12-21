@@ -913,7 +913,11 @@
     document.head.appendChild(s);
   };
 
-  const loadClarity = () => {
+  // Clarity starts only after a real visit: the first scroll, pointer press or key press on the page. Email link
+  // scanners open pages without any of those, and made most of the recordings. The consent rules are unchanged:
+  // loadClarity() still asks clarityAllowed() (and, in the regions we ask, waits for Allow) before anything is armed,
+  // and startClarity() asks again, so a "No thanks" given meanwhile is obeyed.
+  const startClarity = () => {
     if (state.clarity || !clarityAllowed() || window.clavisFirmVisit) return;   // email visits: links carry the code
     state.clarity = true;
     // Loaded only once it may run with consent: Clarity's servers set Microsoft cookies (MUID) even in its
@@ -925,6 +929,19 @@
     s.async = true;
     s.src = "https://www.clarity.ms/tag/" + CLARITY_ID;
     document.head.appendChild(s);
+  };
+  let clarityWaiting = false;
+  const loadClarity = () => {
+    if (state.clarity || clarityWaiting || !clarityAllowed() || window.clavisFirmVisit) return;
+    clarityWaiting = true;
+    const EVENTS = ["scroll", "pointerdown", "keydown"];
+    const go = e => {
+      if (e && e.isTrusted === false) return;       // a script's own event is not a visitor
+      EVENTS.forEach(t => removeEventListener(t, go, true));
+      clarityWaiting = false;
+      startClarity();
+    };
+    EVENTS.forEach(t => addEventListener(t, go, { capture: true, passive: true }));
   };
 
   /** Sends one event to Google Analytics and Clarity, when they're on. */
@@ -947,7 +964,7 @@
     loadGA();
     window["ga-disable-" + GA_ID] = false;
     gtag("consent", "update", { analytics_storage: "granted" });
-    if (state.clarity) window.clarity("consentv2", GRANTED); else loadClarity();   // loadClarity grants as it loads
+    if (state.clarity) window.clarity("consentv2", GRANTED); else startClarity();   // pressing Allow is itself a real interaction; startClarity grants as it loads
   };
 
   window.clavisAnalytics = {
@@ -989,7 +1006,7 @@
     if (state.clarity && clarityAllowed()) window.clarity("event", name);
     if (/^download-/.test(name) && name !== "download-trial") window.clavisTrack("download_click", { button: name });
     const buy = /^buy-(pro|premium)$/.exec(name);
-    if (buy) window.clavisTrack("checkout_start", { source: "pricing", plan: buy[1] });
+    if (buy) window.clavisTrack("checkout_start", { source: /\/trial(\.html)?$/.test(location.pathname) ? "trial" : "pricing", plan: buy[1] });
   }, true);
 
   // Only a payment Dodo reports as succeeded (the top block kept its status); a reload has none, so it isn't counted twice.

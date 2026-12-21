@@ -22,8 +22,8 @@
     try { if (Date.now() <= new Date("2026-11-30T23:59:59").getTime() && sessionStorage.getItem("offer-closed") !== "1") d.classList.add("has-offer"); } catch (e) {} })(document.documentElement);</script>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-roman-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-normal-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=6b26f0aedc">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens when the 7 days end?","acceptedAnswer":{"@type":"Answer","text":"Clavis goes back to Free. Your encrypted files and vaults stay exactly as they are, and Free still encrypts and decrypts your files with the same encryption. To keep the Pro or Premium features, buy a licence: it's a one-time purchase with no subscription."}},{"@type":"Question","name":"Can I try both Pro and Premium?","acceptedAnswer":{"@type":"Answer","text":"Each PC gets one free trial. Premium includes everything in Pro, so choose Premium to try it all."}},{"@type":"Question","name":"Do I need an account or an email address?","acceptedAnswer":{"@type":"Answer","text":"No. You only paste your PC's code. It's a short code made from your PC's Windows or Linux ID: it says nothing about you or your files, and the key works only on that PC. You can leave an email for 3 short tips if you like; it's optional."}},{"@type":"Question","name":"Where do I find my PC's code?","acceptedAnswer":{"@type":"Answer","text":"Open Clavis Encrypt and go to Settings → License: it's shown as This PC's code. The code is 8 characters, for example K7Q2-M9XD (yours is different). It isn't a licence key, so Clavis won't accept it as one: paste it on this page and you get your key. If you don't see it, update Clavis (Settings → Updates → Check now). Clavis 3.18.3 or later can fill in the code for you: press Fill in from Clavis."}},{"@type":"Question","name":"I'm trying it for my team. Can several PCs have a trial?","acceptedAnswer":{"@type":"Answer","text":"Yes, each PC can get its own 7-day trial key here. For team prices and invoices, see Clavis for teams."}}]}</script>
+  <link rel="stylesheet" href="assets/css/site.css?v=e8ebddf027">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens when the 7 days end?","acceptedAnswer":{"@type":"Answer","text":"Clavis goes back to Free. Your encrypted files and vaults stay exactly as they are, and Free still encrypts and decrypts your files with the same encryption. To keep the Pro or Premium features, buy a licence: it's a one-time purchase with no subscription."}},{"@type":"Question","name":"Can I try both Pro and Premium?","acceptedAnswer":{"@type":"Answer","text":"Each PC gets one free trial. Premium includes everything in Pro, so choose Premium to try it all."}},{"@type":"Question","name":"Do I need an account or an email address?","acceptedAnswer":{"@type":"Answer","text":"No. You only paste your PC's code. It's a short code made from your PC's Windows or Linux ID: it says nothing about you or your files, and the key works only on that PC. After you get your key you can leave an email to have it sent to you, and to get 3 short tips if you like; both are optional."}},{"@type":"Question","name":"Where do I find my PC's code?","acceptedAnswer":{"@type":"Answer","text":"Open Clavis Encrypt and go to Settings → License: it's shown as This PC's code. The code is 8 characters, for example K7Q2-M9XD (yours is different). It isn't a licence key, so Clavis won't accept it as one: paste it on this page and you get your key. If you don't see it, update Clavis (Settings → Updates → Check now). Clavis 3.18.3 or later can fill in the code for you: press Fill in from Clavis."}},{"@type":"Question","name":"I'm trying it for my team. Can several PCs have a trial?","acceptedAnswer":{"@type":"Answer","text":"Yes, each PC can get its own 7-day trial key here. For team prices and invoices, see Clavis for teams."}}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -63,27 +63,38 @@
 
           <p id="trial-confirmed" class="trial-ok" role="status" hidden>Thanks, you're confirmed. Your first tips email is on its way, usually within 15 minutes.</p>
 
+          <form id="trial-phone-form" class="trial-phone" data-clarity-mask="True" hidden data-gate action="https://94ecc37e.sibforms.com/serve/MUIFAODh8yM-0OEUwziXyrPNw4kpzT7bHTSADiC84_5zFwjzX2fUgCBFBU4r4JueOJjNYSUH8d6eCTMR_2Ki_KfVzYmofwCwModeDBUfGA9SxeN22TEnZG8E3ymq1sKP7NxpC86mSHewfDShuBvMDMZlGaYFIbexM7Z98H7TTPsuOyHu4BEdBws5pk4OM4VmCZ88eg1bjLjkIJvEWA==" data-action="https://94ecc37e.sibforms.com/serve/MUIFAODh8yM-0OEUwziXyrPNw4kpzT7bHTSADiC84_5zFwjzX2fUgCBFBU4r4JueOJjNYSUH8d6eCTMR_2Ki_KfVzYmofwCwModeDBUfGA9SxeN22TEnZG8E3ymq1sKP7NxpC86mSHewfDShuBvMDMZlGaYFIbexM7Z98H7TTPsuOyHu4BEdBws5pk4OM4VmCZ88eg1bjLjkIJvEWA==" method="POST" novalidate aria-labelledby="trial-phone-title">
+            <p class="trial-phone-title" id="trial-phone-title"><b>On your phone?</b> Clavis runs on Windows and Linux PCs. We'll email you the download link so you can open it on your PC.</p>
+            <div class="trial-phone-row">
+              <label class="signup-sr" for="trial-phone-email">Email address</label>
+              <input type="email" id="trial-phone-email" name="EMAIL" required autocomplete="email" inputmode="email" maxlength="254" spellcheck="false" placeholder="you@example.com">
+              <button class="btn-primary" type="submit">Email me the link</button>
+            </div>
+            <label class="tips-opt trial-phone-opt"><input type="checkbox" name="OPT_IN" value="1"><span>Also send me the occasional update: new versions and offers. Optional, unsubscribe any time (<a href="privacy.html#emails">privacy</a>).</span></label>
+            <p class="tips-small">We'll email you a link to confirm your address, then the download link. Emails come from <a href="mailto:hello@clavisenc.com">hello@clavisenc.com</a>; if you use Outlook or Hotmail, check Junk.</p>
+            <input type="text" name="email_address_check" value="" class="signup-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="locale" value="en">
+            <p id="trial-phone-msg" class="trial-phone-msg" role="status" aria-live="polite" hidden></p>
+          </form>
+
           <form id="trial-form" class="trial-form" novalidate data-clarity-mask="True">
             <label for="trial-code">Your PC's code</label>
             <div class="trial-code-row">
-              <input id="trial-code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="Example: K7Q2-M9XD" required>
+              <input id="trial-code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" placeholder="Example: K7Q2-M9XD" aria-describedby="trial-code-msg" required>
               <button id="trial-paste" class="btn btn-ghost trial-paste" type="button" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="10" height="13" rx="2"/><path d="M8 4V3h4v1M8 9h4M8 12h4"/></svg>Paste</button>
               <button id="trial-from-app" class="btn btn-ghost trial-from-app" type="button" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 7.5h14M10 9.5v4M8.2 11.8 10 13.6l1.8-1.8"/></svg>Fill in from Clavis</button>
             </div>
-            <p id="trial-app-note" class="trial-app-note" role="status" hidden>Clavis will open this page again in a new tab with your PC's code filled in. Nothing happened? It needs Clavis 3.18.3 or later: update Clavis, or copy the code from Settings → License.</p>
+            <p id="trial-code-msg" class="trial-msg trial-code-msg" role="alert" hidden></p>
+            <p id="trial-app-note" class="trial-app-note" role="status" hidden>Waiting for Clavis. If your browser asks, let it open Clavis Encrypt: your PC's code then appears in the box above.</p>
+            <div id="trial-app-hint" class="trial-app-note trial-app-hint" hidden>
+              <p>Nothing yet? Let your browser open Clavis Encrypt. Clavis 3.18.4 or older opens a new tab instead.</p>
+              <p class="trial-hint-actions"><button id="trial-old-way" class="btn btn-ghost" type="button">Use the older way</button><button id="trial-paste-2" class="btn btn-ghost" type="button" hidden>Paste</button></p>
+            </div>
             <fieldset>
               <legend>Plan to try</legend>
               <label class="plan-opt"><input type="radio" name="plan" value="pro"><span><b>Pro</b><small>Whole folders, find sensitive files, watch folders, Clavis on a USB stick</small></span></label>
               <label class="plan-opt"><input type="radio" name="plan" value="premium" checked><span><b>Premium</b><small>Everything in Pro, plus encrypting into OneDrive, Google Drive or Dropbox, sharing and team folders</small></span></label>
             </fieldset>
-            <div class="trial-tips" data-trial-tips>
-              <label class="tips-opt"><input type="checkbox" id="trial-tips" aria-controls="trial-tips-more" aria-expanded="false"><span>Email me 3 short tips during my trial and, before it ends, a reminder with prices and how to keep Pro or Premium. Unsubscribe any time.</span></label>
-              <div id="trial-tips-more" class="tips-more" hidden>
-                <label for="trial-email">Your email</label>
-                <input id="trial-email" type="email" autocomplete="email" inputmode="email" maxlength="254" spellcheck="false" aria-describedby="trial-tips-small">
-                <p id="trial-tips-small" class="tips-small">Optional. Sent by Clavis Encrypt through Brevo; we'll email you a link to confirm first. We take your address off the trial list 3 days after your trial ends. <a href="privacy.html#trial-emails">Privacy</a></p>
-              </div>
-            </div>
             <button class="btn-primary" type="submit">Get my 7-day key</button>
             <p id="trial-msg" class="trial-msg" role="alert" hidden></p>
           </form>
@@ -97,8 +108,31 @@
               <li>In Clavis, go to <b>Settings → License</b>.</li>
               <li>Paste the key and press <b>Activate</b>.</li>
             </ol>
-            <p>It works on this PC only, until <b data-expires></b>. Then Clavis goes back to Free, and your encrypted files and vaults stay exactly as they are. Like it? <a href="pricing.html?ref=trial">Buy Pro or Premium</a>, one-time, no subscription.</p>
+            <p>It works on this PC only, until <b data-expires></b>. Then Clavis goes back to Free, and your encrypted files and vaults stay exactly as they are.</p>
+
+            <form id="trial-mail-form" class="trial-mail" novalidate hidden>
+              <label for="trial-mail-email">Your email <span class="trial-opt">(optional)</span></label>
+              <div class="trial-mail-row">
+                <input id="trial-mail-email" type="email" autocomplete="email" inputmode="email" maxlength="254" spellcheck="false" aria-describedby="trial-mail-line">
+                <button id="trial-mail-send" class="btn btn-ghost" type="submit">Email me this key</button>
+              </div>
+              <p id="trial-mail-line" class="tips-small">So you don't lose it. We'll send only this key.</p>
+              <div class="trial-tips" data-trial-tips>
+                <label class="tips-opt"><input type="checkbox" id="trial-tips" aria-describedby="trial-tips-small"><span>Email me 3 short tips during my trial and, before it ends, a reminder with prices and how to keep Pro or Premium. Unsubscribe any time.</span></label>
+                <p id="trial-tips-small" class="tips-small">Optional. Sent by Clavis Encrypt through Brevo; we'll email you a link to confirm first. We take your address off the trial list 3 days after your trial ends. <a href="privacy.html#trial-emails">Privacy</a></p>
+              </div>
+              <p id="trial-mail-msg" class="trial-mail-msg" role="status" aria-live="polite" hidden></p>
+            </form>
             <p class="trial-tips-note" data-tips-note role="status" hidden></p>
+
+            <div class="trial-buy" id="trial-buy">
+              <p class="trial-buy-line"><b>Keep it after 7 days:</b> Pro $24 or Premium $34, once, per person.</p>
+              <p class="btn-row">
+                <a class="btn-quiet plan-cta" id="trial-buy-pro" hidden href="https://checkout.dodopayments.com/buy/pdt_0NqfTIdpi6He6Vuuw1lYt?quantity=1&amp;redirect_url=https://clavisenc.com/thanks.html" data-goatcounter-click="buy-pro" data-goatcounter-title="Trial: Buy Pro">Buy Pro — $24</a>
+                <a class="btn-primary plan-cta" id="trial-buy-premium" href="https://checkout.dodopayments.com/buy/pdt_0NqfThLllRtq1wiHbBWZt?quantity=1&amp;redirect_url=https://clavisenc.com/thanks.html" data-goatcounter-click="buy-premium" data-goatcounter-title="Trial: Buy Premium">Buy Premium — $34</a>
+                <a class="trial-compare" href="pricing.html?ref=trial-key" data-goatcounter-click="trial-compare-plans" data-goatcounter-title="Trial: compare plans">Compare plans</a>
+              </p>
+            </div>
           </div>
 
           <div id="trial-used" class="trial-used" hidden tabindex="-1" data-clarity-mask="True">
@@ -114,7 +148,7 @@
         <div class="faq">
           <details><summary>What happens when the 7 days end?</summary><p>Clavis goes back to Free. Your encrypted files and vaults stay exactly as they are, and Free still encrypts and decrypts your files with the same encryption. To keep the Pro or Premium features, buy a licence: it's a one-time purchase with no subscription.</p></details>
           <details><summary>Can I try both Pro and Premium?</summary><p>Each PC gets one free trial. Premium includes everything in Pro, so choose Premium to try it all.</p></details>
-          <details><summary>Do I need an account or an email address?</summary><p>No. You only paste your PC's code. It's a short code made from your PC's Windows or Linux ID: it says nothing about you or your files, and the key works only on that PC. You can leave an email for 3 short tips if you like; it's optional.</p></details>
+          <details><summary>Do I need an account or an email address?</summary><p>No. You only paste your PC's code. It's a short code made from your PC's Windows or Linux ID: it says nothing about you or your files, and the key works only on that PC. After you get your key you can leave an email to have it sent to you, and to get 3 short tips if you like; both are optional.</p></details>
           <details><summary>Where do I find my PC's code?</summary><p>Open Clavis Encrypt and go to Settings → License: it's shown as This PC's code. The code is 8 characters, for example K7Q2-M9XD (yours is different). It isn't a licence key, so Clavis won't accept it as one: paste it on this page and you get your key. If you don't see it, update Clavis (Settings → Updates → Check now). Clavis 3.18.3 or later can fill in the code for you: press Fill in from Clavis.</p></details>
           <details><summary>I'm trying it for my team. Can several PCs have a trial?</summary><p>Yes, each PC can get its own 7-day trial key here. For team prices and invoices, see <a href="teams.html">Clavis for teams</a>.</p></details>
         </div>
@@ -138,7 +172,7 @@
     <p class="bigmark" aria-hidden="true">Clavis</p>
   </footer>
 
-  <script src="assets/js/site.js?v=0acef7271f" defer></script>
-  <script src="assets/js/trial.js?v=921444412f" defer></script>
+  <script src="assets/js/site.js?v=fa8df29cac" defer></script>
+  <script src="assets/js/trial.js?v=d95ed2ca3a" defer></script>
 </body>
 </html>
